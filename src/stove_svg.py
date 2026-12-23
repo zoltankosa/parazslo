@@ -26,14 +26,16 @@ def tile(i, r, c):
             f'</g></g></g>')
 
 
-def svg():
+def svg(pid='a', label='Cserépkályha'):
     tiles, i = [], 0
     for r in range(ROWS):
+        row = []
         for c in range(COLS):
             if (r, c) in DOOR:
                 continue
-            tiles.append(tile(i, r, c)); i += 1
-    return f'''<svg class="stove-svg" viewBox="0 0 360 640" role="img" aria-label="Cserépkályha, amelyet lépésről lépésre te raksz össze">
+            row.append(tile(i, r, c)); i += 1
+        tiles.append(f'<g class="row" data-r="{r}"><g class="row-in">' + ''.join(row) + '</g></g>')
+    out = f'''<svg class="stove-svg" viewBox="0 0 360 640" role="img" aria-label="ARIA">
 <defs>
   <linearGradient id="bevel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
   <radialGradient id="pillow" cx=".34" cy=".28" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient>
@@ -50,6 +52,14 @@ def svg():
 </defs>
 <ellipse cx="180" cy="636" rx="190" ry="10" fill="#000" opacity=".35"/>
 
+<g class="bp" fill="none" stroke="#F2A65A" stroke-width="1.2" stroke-dasharray="5 5" opacity=".75">
+  <rect x="6" y="598" width="348" height="40"/>
+  <rect x="30" y="71" width="300" height="525"/>
+  <path d="M30 146H330M30 221H330M30 296H330M30 371H330M30 446H105M255 446H330M30 521H105M255 521H330M105 71V446M180 71V446M255 71V446"/>
+  <rect x="105" y="446" width="150" height="150"/>
+  <rect x="10" y="18" width="340" height="53"/>
+  <text x="180" y="340" text-anchor="middle" font-family="Inter Tight, Arial" font-size="15" letter-spacing="3" fill="#F2A65A" stroke="none" opacity=".9">TERVRAJZ</text>
+</g>
 <g class="pt pt-base">
   <rect x="6" y="602" width="348" height="38" fill="#2E2925"/>
   <rect x="2" y="596" width="356" height="8" fill="#48403A"/>
@@ -109,3 +119,6 @@ def svg():
 <g class="callout" transform="translate(180 300)"><rect x="-70" y="-15" width="140" height="30" rx="15" fill="#F7EFE3"/><text x="0" y="5" text-anchor="middle" font-family="Inter Tight, Arial" font-size="13" font-weight="500" fill="#161412"></text></g>
 <g class="smoke"><circle cx="180" cy="10" r="9"/><circle cx="180" cy="10" r="9"/><circle cx="180" cy="10" r="9"/><circle cx="180" cy="10" r="9"/></g>
 </svg>'''
+    for k in ['bevel', 'pillow', 'band', 'brick', 'iron', 'fire', 'glowin', 'heat', 'shine', 'win', 'coreclip', 'body']:
+        out = out.replace(f'id="{k}"', f'id="{pid}-{k}"').replace(f'url(#{k})', f'url(#{pid}-{k})')
+    return out.replace('ARIA', label)
