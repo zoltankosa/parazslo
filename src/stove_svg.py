@@ -12,7 +12,7 @@ MOTIF = ('<path d="M37.5 14C44 24 44 31 37.5 37.5C31 31 31 24 37.5 14Z'
 
 def tile(i, r, c):
     x, y = X0 + c * TS, Y0 + r * TS
-    return (f'<g class="tile" data-i="{i}" transform="translate({x} {y})">'
+    return (f'<g class="tile" data-i="{i}" data-r="{r}" style="--d:{c*55}ms" transform="translate({x} {y})">'
             f'<rect class="slot" x="4" y="4" width="67" height="67" rx="2"/>'
             f'<g class="t-body"><g class="t-scale">'
             f'<rect x=".5" y=".5" width="74" height="74" fill="currentColor"/>'
@@ -49,13 +49,6 @@ def svg():
   <clipPath id="body"><rect x="30" y="71" width="300" height="525"/></clipPath>
 </defs>
 <ellipse cx="180" cy="636" rx="190" ry="10" fill="#000" opacity=".35"/>
-
-<g class="ghosts">
-  <rect class="gh" data-g="0" x="6" y="596" width="348" height="44" rx="2"/>
-  <rect class="gh" data-g="1" x="30" y="71" width="300" height="525" rx="2"/>
-  <rect class="gh" data-g="3" x="105" y="446" width="150" height="150" rx="2"/>
-  <rect class="gh" data-g="4" x="10" y="18" width="340" height="53" rx="2"/>
-</g>
 
 <g class="pt pt-base">
   <rect x="6" y="602" width="348" height="38" fill="#2E2925"/>
@@ -95,6 +88,7 @@ def svg():
       <path class="fl f2" d="M176 556C170 528 188 512 186 484C204 504 210 528 204 556Z" fill="url(#fire)"/>
       <path class="fl f3" d="M198 556C194 536 206 526 204 508C216 520 220 540 214 556Z" fill="url(#fire)"/>
     </g>
+    <g class="sparks">{''.join(f'<circle cx="{150+k*9}" cy="540" r="{1.2+(k%3)*.5}" style="--sd:{(k*0.37)%1.6:.2f}s;--sx:{(k%5-2)*6}px" fill="#FFC27A"/>' for k in range(9))}</g>
     <g class="embers"><circle cx="160" cy="553" r="2" fill="#FFB25A"/><circle cx="184" cy="555" r="2.4" fill="#FF8A3A"/><circle cx="204" cy="552" r="1.8" fill="#FFC27A"/></g>
     <path d="M128 470L162 470L130 520Z" fill="#fff" opacity=".05"/>
   </g>
@@ -111,5 +105,7 @@ def svg():
   <g fill="rgba(0,0,0,.22)">{''.join(f'<rect x="{x}" y="40" width="8" height="8"/>' for x in range(26, 340, 22))}</g>
 </g>
 
+<g class="shimmer" fill="none" stroke="rgba(255,190,130,.5)" stroke-width="1.5" stroke-linecap="round"><path d="M110 12c6-6 6-12 0-18s-6-12 0-18"/><path d="M180 12c6-6 6-12 0-18s-6-12 0-18"/><path d="M250 12c6-6 6-12 0-18s-6-12 0-18"/></g>
+<g class="callout" transform="translate(180 300)"><rect x="-70" y="-15" width="140" height="30" rx="15" fill="#F7EFE3"/><text x="0" y="5" text-anchor="middle" font-family="Inter Tight, Arial" font-size="13" font-weight="500" fill="#161412"></text></g>
 <g class="smoke"><circle cx="180" cy="10" r="9"/><circle cx="180" cy="10" r="9"/><circle cx="180" cy="10" r="9"/><circle cx="180" cy="10" r="9"/></g>
 </svg>'''

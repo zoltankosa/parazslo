@@ -9,6 +9,17 @@ STOPS = [
     ('Ma', 'Újra az otthonban', 'Kevés a mester. A tudást újra kézről kézre kell adni, és ezért készül ez a füzet.', 'kezdokep-1200.jpg', 'Zöld cserépkályha egy mai nappaliban', 'A parazslo.hu kezdőképe', True),
 ]
 
+W = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/'
+ERAS = [
+    ('1400', 'körül', 'Gótika · Buda', 'A királyi palotában mázas, domborműves csempékből rakott kályhák fűtenek. Ezen angyal tartja a város címerét.', W + '1/11/Glazed_tile_with_the_coat_of_arms_of_Buda.jpg/500px-Glazed_tile_with_the_coat_of_arms_of_Buda.jpg', 'Címeres kályhacsempe a budai palotából', 'Budapesti Történeti Múzeum · fotó: Szilas, CC0', 'https://commons.wikimedia.org/wiki/File:Glazed_tile_with_the_coat_of_arms_of_Buda.jpg'),
+    ('1480', '', 'Mátyás udvara', 'A király maga ül a csempén, jogarral és országalmával. Zöld és barna máz, mély dombormű.', W + '9/93/This_stove_tile_depicts_King_Matthias_from_Buda_castle_1480.jpg/500px-This_stove_tile_depicts_King_Matthias_from_Buda_castle_1480.jpg', 'Mátyás királyt ábrázoló kályhacsempe, budai vár', 'Wikimedia Commons, CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:This_stove_tile_depicts_King_Matthias_from_Buda_castle_1480.jpg'),
+    ('1637', '', 'Erdély · Székelyföld', 'Lovas alak, zászlós kopja, a névbetűi a feje mellett. A fazekas a megrendelőt is ráfaragta a csempére.', W + '6/64/Homor%C3%B3dszentm%C3%A1rtoni_B%C3%ADr%C3%B3_Imre_%28K%C3%A1lyhacsempe_1%29.jpg/500px-Homor%C3%B3dszentm%C3%A1rtoni_B%C3%ADr%C3%B3_Imre_%28K%C3%A1lyhacsempe_1%29.jpg', 'Homoródszentmártoni Bíró Imre lovas kályhacsempéje, rajz', 'Fazakas Mihály csempéje, rajz: Benkő–Ughy · közkincs', 'https://commons.wikimedia.org/wiki/File:Homor%C3%B3dszentm%C3%A1rtoni_B%C3%ADr%C3%B3_Imre_(K%C3%A1lyhacsempe_1).jpg'),
+    ('1699', '', 'A habánok', 'Fehér ónmáz, kék, sárga és zöld festés. A habán fazekasok stílusa a magyar népi kerámiát is formálta.', W + 'a/a9/Budapest%2C_Hungarian_National_Museum%2C_haban_pitcher.jpg/500px-Budapest%2C_Hungarian_National_Museum%2C_haban_pitcher.jpg', 'Habán korsó 1699-ből', 'Magyar Nemzeti Múzeum · fotó: Dguendel, CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Budapest,_Hungarian_National_Museum,_haban_pitcher.jpg'),
+    ('1890', 'körül', 'A polgári szalon', 'Tornyos, majolikacsempés díszkályha. A kályha már nemcsak fűt: a szoba ékszere lesz.', W + '6/6a/Ceramic_stove_-_East_Slovak_Museum%2C_2018-05-24-2.jpg/500px-Ceramic_stove_-_East_Slovak_Museum%2C_2018-05-24-2.jpg', 'Majolikacsempés díszkályha', 'Kelet-szlovákiai Múzeum, Kassa · közkincs', 'https://commons.wikimedia.org/wiki/File:Ceramic_stove_-_East_Slovak_Museum,_2018-05-24-2.jpg'),
+    ('1936', '', 'Otthon', 'Egy budapesti lakás sarkában. Aki ilyen mellett nőtt fel, emlékszik a melegére.', W + '2/23/Tile_stove_Fortepan_73159.jpg/500px-Tile_stove_Fortepan_73159.jpg', 'Nő a cserépkályha mellett, 1936', 'Fortepan 73159 · CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Tile_stove_Fortepan_73159.jpg'),
+    ('Ma', '', 'Újra a nappaliban', 'Kevés a mester. A tudást újra kézről kézre kell adni, és ezért készül ez a füzet.', '{P}assets/img/kezdokep-1200.jpg', 'Zöld cserépkályha egy mai nappaliban', 'A parazslo.hu kezdőképe', ''),
+]
+
 GAL = [('zold-nappali', 'Zöld csempés kályha egy nagy ablakos nappaliban', 1.5), ('domboru-csempe', 'Domború mintás fehér csempe az égő tűztér mellett', .667),
        ('kekeszold-lepcso', 'Kékeszöld kályha lépcső alatt, égő tűzzel', 1.333), ('zold-mazas', 'Zöld mázas, régi formájú kályha egy világos szobában', .75),
        ('feher-domboru', 'Fehér, domború csempés kályha egy nappaliban', 1.5), ('bezs-magas', 'Bézs kályha egy magas belterű szobában', .75),
@@ -22,6 +33,11 @@ def build(g):
         for n, t, h, tz in ISSUE)
     quote = '<p class="hero-quote">„Kályhás tanonc vagyok. Ezt a füzetet azért írom, hogy amit a mesterségről tanulok, ne csak az enyém legyen.” <span>— Zoltán</span></p>'
 
+    eras = ''.join(
+        f'<article class="era{" on" if i == 0 else ""}" data-i="{i}"><figure class="era-pic"><img src="{img}" alt="{alt}" loading="{"eager" if i < 2 else "lazy"}" decoding="async"><span class="era-year">{y}<small>{sm}</small></span></figure>'
+        f'<div class="era-body"><p class="era-place">{place}</p><p class="era-txt">{t}</p><p class="era-cred">' + (f'<a href="{src}" rel="noopener">{cred}</a>' if src else cred) + '</p></div></article>'
+        for i, (y, sm, place, t, img, alt, cred, src) in enumerate(ERAS))
+    dots = ''.join(f'<button type="button" class="era-dot" data-i="{i}" style="left:{i/(len(ERAS)-1)*100:.3f}%" aria-label="{y} · {place}"><span>{y}</span></button>' for i, (y, sm, place, *_r) in enumerate(ERAS))
     import json as _j
     stops_json = _j.dumps([{'y': y, 'meta': f'0{i+1} / 06 · {place}', 'txt': t} for i, (y, place, t, *_r) in enumerate(STOPS)], ensure_ascii=False)
     notches = ''.join(f'<span class="notch" style="left:{i*20}%"></span>' for i in range(6))
@@ -87,55 +103,50 @@ def build(g):
   <div class="wrap">
     <div class="act-head grid">
       <p class="label ink">I. felvonás · Hatszáz év</p>
-      <h2 class="h2" id="act1-title">Hatszáz év,<br><em>egy húzással.</em></h2>
+      <div class="act1-title"><h2 class="h2" id="act1-title">Hatszáz év,<br><em>hét kép.</em></h2><p class="sub">Lapozz végig a kályha történetén. Minden kép a saját korából való.</p></div>
     </div>
-    <div class="act1-row grid">
-      <div class="act1-text" aria-live="polite">
-        <p class="meta" data-meta></p>
-        <p class="year" data-year aria-hidden="true"></p>
-        <p class="txt" data-txt></p>
-        <a class="link act1-more" href="{{P}}tudastar/a-palotatol-a-paraszthazig/">A teljes történet {ARROW}</a>
-      </div>
-      <div class="act1-pics" data-swipe>{pics}<p class="swipe-hint" aria-hidden="true">← lapozz →</p></div>
+  </div>
+  <div class="eras" data-eras>
+    <div class="era-track" tabindex="0" aria-label="Korszakok, vízszintesen lapozható">{eras}</div>
+  </div>
+  <div class="wrap">
+    <div class="era-nav">
+      <button class="era-arrow" type="button" data-prev aria-label="Előző korszak">←</button>
+      <div class="era-line" role="group" aria-label="Évszámok"><span class="era-fill"></span>{dots}</div>
+      <button class="era-arrow" type="button" data-next aria-label="Következő korszak">→</button>
     </div>
-    <div class="scrub">
-      <div class="rail" role="slider" tabindex="0" aria-label="Időgép: válassz korszakot" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
-        <span class="line"></span><span class="fill"></span>{notches}<span class="knob"><i></i></span>
-      </div>
-      <div class="ticks">{ticks}</div>
-      <p class="hint" aria-hidden="true"><span>Húzd a parazsat</span> végig a hatszáz éven</p>
-    </div>
-    <script type="application/json" id="stops-data">{stops_json}</script>
+    <a class="link act1-more" href="{{P}}tudastar/a-palotatol-a-paraszthazig/">A teljes történet {ARROW}</a>
   </div>
 </section>
 
 <section class="act2 on-dark" id="kalyha" aria-labelledby="act2-title">
-  <div class="act2-glow" aria-hidden="true"></div>
+  <div class="act2-glow" aria-hidden="true"></div><div class="flash" aria-hidden="true"></div>
   <div class="wrap act2-in">
     <div class="act-head grid">
       <p class="label amber">II. felvonás · Műhely</p>
       <div class="act2-title">
         <h2 class="h2" id="act2-title">Rakd össze,<br><em>aztán gyújts be.</em></h2>
-        <p class="sub">A kályhát te építed: koppints a helyére minden résznek. Nem kell sietni, a kályha sem siet.</p>
+        <p class="sub">Három lépés: felépíted, választasz fát, begyújtasz. Aztán megnézed, meddig tart a meleg.</p>
       </div>
     </div>
     <div class="ws grid">
-      <ol class="quest" aria-label="Lépések">{quest}</ol>
-      <div class="ws-stage"><div class="stove" data-step="0" style="color:#2F5246">{stove}</div></div>
+      <div class="ws-stage"><div class="stove" data-stage="build" style="color:#2F5246">{stove}</div></div>
       <div class="ws-panel">
-        <p class="ws-step" aria-hidden="true"><b data-n>1</b> / 8 · <span data-name>Lábazat</span></p>
+        <ol class="stepper" aria-label="Lépések"><li data-s="build" class="now">1 · Építés</li><li data-s="wood">2 · Fa</li><li data-s="fire">3 · Tűz</li></ol>
         <p class="ws-say" data-say aria-live="polite"></p>
-        <div class="ws-ctrl">
-          <button class="act-btn" type="button" data-act><span data-actlabel>Lerakom</span></button>
-          <div class="palette" role="group" aria-label="Máz színe" hidden>{swatches}</div>
-          <div class="woods" role="group" aria-label="Tűzifa" hidden>{woods}</div>
-          <button class="hold" type="button" data-hold hidden><svg class="ring" aria-hidden="true" viewBox="0 0 56 56"><circle cx="28" cy="28" r="25"/><circle class="prog" cx="28" cy="28" r="25"/></svg><span>Tartsd lenyomva</span></button>
-          <div class="time" hidden>
-            <dl class="figs"><div><dt>Eltelt idő</dt><dd data-hours>0 óra</dd></div><div><dt>Csempe felszíne</dt><dd data-temp>20 °C</dd></div></dl>
-            <label class="time-lbl" for="time-range">Húzd az órát</label>
-            <input id="time-range" type="range" min="0" max="24" step="0.25" value="0">
-            <svg class="chart" aria-hidden="true" viewBox="0 0 320 120"><path d="M0 110H320" stroke="rgba(239,230,216,.18)"/><polyline data-curve-all fill="none" stroke="rgba(242,166,90,.3)" stroke-width="1.2" points="0,110"/><polyline data-curve fill="none" stroke="#F2A65A" stroke-width="2.2" points="0,110"/><circle data-dot r="4" cx="0" cy="110" fill="#F7EFE3"/></svg>
-          </div>
+        <div class="ctl" data-ctl="build">
+          <label class="big-lbl" for="build-range">Húzd jobbra, és felépül a kályha</label>
+          <input class="big-range" id="build-range" type="range" min="0" max="100" step="1" value="0">
+          <div class="palette" role="group" aria-label="Máz színe"><span class="pal-lbl">Máz:</span>{swatches}</div>
+        </div>
+        <div class="ctl" data-ctl="wood" hidden><div class="woods" role="group" aria-label="Tűzifa">{woods}</div></div>
+        <div class="ctl" data-ctl="fire" hidden>
+          <button class="act-btn big" type="button" data-light><svg aria-hidden="true" width="16" height="20" viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1C9 5 13 7 13 11.5C13 15 10.3 17 7 17C3.7 17 1 15 1 11.5C1 9 2.5 7.5 3.5 6.5C3.8 8.5 5 9.5 6 9.5C5 6.5 5.5 3.5 7 1Z"/></svg>Gyújtsd be</button>
+        </div>
+        <div class="ctl" data-ctl="time" hidden>
+          <dl class="figs"><div><dt>Eltelt idő</dt><dd data-hours>0 óra</dd></div><div><dt>Csempe</dt><dd data-temp>20 °C</dd></div></dl>
+          <label class="big-lbl" for="time-range">Húzd az órát</label>
+          <input class="big-range" id="time-range" type="range" min="0" max="24" step="0.25" value="0">
           <div class="result" data-result hidden></div>
         </div>
       </div>
