@@ -265,3 +265,5 @@
 .chap a:hover span,.chap a:focus-visible span{ opacity:1; transform:none; }
 .chap a.on i{ background:#E8924A; border-color:#E8924A; transform:scale(1.4); }
 @media (max-width:1100px){ .chap{ display:none; } }
+
+@media (max-width:900px){ .to-top{ display:none; } }

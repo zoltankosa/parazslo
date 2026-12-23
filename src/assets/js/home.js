@@ -101,14 +101,21 @@
     if (label) calloutTimer = setTimeout(function () { callout.classList.remove('on'); }, 1400);
   }
   build.classList.add('idle');
-  build.addEventListener('input', function () { build.classList.remove('idle'); fill(build); renderBuild(+build.value); });
-  build.addEventListener('change', function () {
+  var doneTimer = 0;
+  build.addEventListener('input', function () {
+    build.classList.remove('idle'); fill(build); renderBuild(+build.value);
+    clearTimeout(doneTimer); if (+build.value >= 97) doneTimer = setTimeout(finishBuild, 700);
+  });
+  build.addEventListener('change', finishBuild);
+  function finishBuild() {
+    clearTimeout(doneTimer);
     if (+build.value >= 97 && stage === 'build') {
       build.value = 100; fill(build); renderBuild(100);
       if (!reduce) { stove.classList.add('celebrate'); setTimeout(function () { stove.classList.remove('celebrate'); }, 1200); }
+      stage = 'done';
       setTimeout(function () { setStage('wood'); sayIt('Mivel fűtesz?', 'Válassz fát. Az egyik nem kerülhet a tűzre.'); }, reduce ? 0 : 1300);
     }
-  });
+  }
   // máz: az egész kályha átszíneződik, hullámban
   $$('.sw').forEach(function (b) {
     b.addEventListener('click', function () {

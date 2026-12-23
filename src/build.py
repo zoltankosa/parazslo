@@ -80,8 +80,10 @@ def issue_foot(p, current_href):
 def page(path, title, desc, body, css=(), js=(), dark_header=False, current='', header_inside=False):
     depth = path.count('/') + 1 if path else 0
     p = '../' * depth
-    css_links = ''.join(f'<link rel="stylesheet" href="{p}assets/css/{c}">' for c in ('site.css',) + tuple(css))
-    js_tags = ''.join(f'<script src="{p}assets/js/{j}" defer></script>' for j in ('site.js',) + tuple(js))
+    import hashlib
+    ver = lambda rel: hashlib.md5((ROOT / 'assets' / rel).read_bytes()).hexdigest()[:8]
+    css_links = ''.join(f'<link rel="stylesheet" href="{p}assets/css/{c}?v={ver("css/" + c)}">' for c in ('site.css',) + tuple(css))
+    js_tags = ''.join(f'<script src="{p}assets/js/{j}?v={ver("js/" + j)}" defer></script>' for j in ('site.js',) + tuple(js))
     head = '' if header_inside else f'<div class="wrap">{header(p, dark_header, current)}</div>'
     doc = f'''<!doctype html>
 <html lang="hu">
