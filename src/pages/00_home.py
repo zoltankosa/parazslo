@@ -28,9 +28,10 @@ GAL = [('zold-nappali', 'Zöld csempés kályha egy nagy ablakos nappaliban', 1.
 
 def build(g):
     ISSUE, ARROW, header = g['ISSUE'], g['ARROW'], g['header']
+    _items = [x for x in ISSUE if not x[2].startswith('tudastar/a-palotatol')]
     contents = ''.join(
-        f'<li><a href="{{P}}{h}"><span class="n">{n}</span><span><span class="t">{t}</span><span class="tease">{tz}</span></span>{ARROW}</a></li>'
-        for n, t, h, tz in ISSUE)
+        f'<li><a href="{{P}}{h}"><span class="n">{["I.", "II.", "III.", "IV.", "V."][k]}</span><span><span class="t">{t}</span><span class="tease">{tz}</span></span>{ARROW}</a></li>'
+        for k, (n, t, h, tz) in enumerate(_items))
     quote = '<p class="hero-quote">„Kályhás tanonc vagyok. Ezt a füzetet azért írom, hogy amit a mesterségről tanulok, ne csak az enyém legyen.” <span>— Zoltán</span></p>'
 
     eras = ''.join(
@@ -81,7 +82,6 @@ def build(g):
         <p class="label amber">Füzetek a cserépkályháról · I. szám · 2026 tél</p>
         <h1 class="h1" id="hero-title">Hatszáz év<br><em>melegség.</em></h1>
         <p class="lead">Királyi paloták dísze volt, aztán a parasztházak szíve lett. Kalauz egy tárgyhoz, amely lassan ad, és sokáig emlékezik.</p>
-        <a class="link" href="{{P}}tudastar/a-palotatol-a-paraszthazig/">Vezércikk olvasása {ARROW}</a>
       </div>
       <div class="hero-side">
         <p class="contents-label">Ebben a számban</p>
