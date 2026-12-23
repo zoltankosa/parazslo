@@ -145,3 +145,4 @@ if __name__ == '__main__':
     # A CNAME fájl (parazslo.hu) csak a domain átállításakor kerül be,
     # különben a teszt cím a még Hostingerre mutató domainre irányítana.
     (BUILD / '.nojekyll').write_text('')
+    (BUILD / 'CNAME').write_text('parazslo.hu\n')
