@@ -206,6 +206,7 @@ def build(g):
 <section class="more" aria-labelledby="more-title">
   <div class="wrap grid">
     <p class="label" id="more-title">Tovább a füzetben</p>
+    <p data-fuzet aria-live="polite"></p>
     <ul class="contents light">{contents}</ul>
   </div>
 </section>

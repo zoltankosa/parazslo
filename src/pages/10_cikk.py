@@ -11,7 +11,22 @@ TL = [('1340–50', 'Visegrád', 'A palota egyik korai kályhája, az áttört l
       ('Ma', 'A műhelyben', 'Kevés a mester; a tudást újra kézről kézre kell adni.', 'ma')]
 
 
+def _figs():
+    import importlib.util as _iu
+    sp = _iu.spec_from_file_location('home', pathlib.Path(__file__).parent / '00_home.py'); h = _iu.module_from_spec(sp); sp.loader.exec_module(h)
+    E = {e[0]: e for e in h.ERAS}
+    loc = lambda f, alt, cred: ('{P}assets/img/' + f, alt, cred, '')
+    return {
+        'fazekbol-csempe': loc('mintakonyv-1879-02-korai-gotikus-kalyhak.jpg', 'Korai gótikus kályha metszete', 'Korai gótikus kályha · Hausleiter & Eisenbeis mintakönyve, Frankfurt, 1879'),
+        'kiralyi-kalyhak': (E['1480'][4].replace('/500px-', '/960px-'), E['1480'][5], E['1480'][6], E['1480'][7]),
+        'le-a-palotabol': loc('mintakonyv-1879-04-nemet-reneszansz-kalyhak.jpg', 'Reneszánsz cserépkályhák metszete', 'Német reneszánsz kályhák · Hausleiter & Eisenbeis mintakönyve, 1879'),
+        'erdely': (E['1637'][4], E['1637'][5], E['1637'][6], E['1637'][7]),
+        'ma': (E['1936'][4], E['1936'][5], E['1936'][6], E['1936'][7]),
+    }
+
+
 def article_html():
+    FIG = _figs()
     body = SRC.split('Words between *stars* are italic.')[1].split('4. SOURCES')[0].strip()
     out = []
     for para in [p.strip() for p in body.split('\n\n') if p.strip()]:
@@ -20,6 +35,11 @@ def article_html():
         if para.startswith('## '):
             t = para[3:]
             out.append(f'<h2 id="{IDS[t]}" class="reveal">{t}</h2>')
+            fg = FIG.get(IDS[t])
+            if fg:
+                src, alt, cred, link = fg
+                c = f'<a href="{link}" rel="noopener">{html.escape(cred)}</a>' if link else html.escape(cred)
+                out.append(f'<figure class="art-fig reveal"><img src="{src}" alt="{html.escape(alt)}" loading="lazy" decoding="async" data-zoom><figcaption>{c}</figcaption></figure>')
         else:
             out.append(f'<p class="reveal">{para}</p>')
     return '\n'.join(out)

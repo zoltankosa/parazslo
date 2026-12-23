@@ -11,7 +11,8 @@ def build(g):
   <header class="page-head">
     <p class="label">Tudástár</p>
     <h1 class="h1">Tudás<em>tár</em></h1>
-    <p class="lead">Minden, amit eddig összegyűjtöttem a cserépkályháról: történet, működés, fűtés és régi minták.</p>
+    <p class="lead">Minden, amit eddig összegyűjtöttem a cserépkályháról: történet, működés, fűtés és régi minták. Ajánlott sorrendben.</p>
+    <p data-fuzet aria-live="polite"></p>
   </header>
   <ul class="arch">{items}</ul>
 </div>

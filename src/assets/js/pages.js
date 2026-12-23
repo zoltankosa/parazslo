@@ -141,6 +141,34 @@
     });
     sres.addEventListener('click', function () { need = 0; layers.forEach(function (l) { l.classList.remove('on'); }); ssvg.classList.remove('lit'); tb.forEach(function (x) { x.classList.remove('used', 'nope'); }); sres.hidden = true; sset(NEXT[0]); });
   }
+
+  /* olvasási csík és képnagyítás a cikkben */
+  var art = $('.article-body');
+  if (art) {
+    var rb = document.createElement('div'); rb.className = 'read-bar'; document.body.appendChild(rb);
+    var rq = 0, upd = function () { rq = 0; var r = art.getBoundingClientRect(), tot = r.height - innerHeight * 0.6; rb.style.transform = 'scaleX(' + Math.max(0, Math.min(1, -r.top / Math.max(1, tot))).toFixed(3) + ')'; };
+    addEventListener('scroll', function () { if (!rq) rq = requestAnimationFrame(upd); }, { passive: true }); upd();
+  }
+  $$('img[data-zoom]').forEach(function (im) {
+    im.addEventListener('click', function () {
+      var ov = document.createElement('div'); ov.className = 'zoom-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', im.alt);
+      var big = new Image(); big.src = im.currentSrc || im.src; big.alt = im.alt; ov.appendChild(big); document.body.appendChild(ov);
+      requestAnimationFrame(function () { ov.classList.add('on'); });
+      var close = function () { ov.classList.remove('on'); setTimeout(function () { ov.remove(); }, 250); removeEventListener('keydown', esc); };
+      var esc = function (e) { if (e.key === 'Escape') close(); };
+      ov.addEventListener('click', close); addEventListener('keydown', esc);
+    });
+  });
+
+  /* szerszámos láda */
+  var tls = $$('.tool');
+  if (tls.length) {
+    var tp = $('.tool-panel');
+    tls.forEach(function (b) { b.addEventListener('click', function () {
+      tls.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      tp.innerHTML = '<h3>' + b.dataset.t + '</h3><p>' + b.dataset.d + '</p>'; tp.classList.remove('in'); void tp.offsetWidth; tp.classList.add('in');
+    }); });
+  }
   var seg = $('.seg');
   if (seg) {
     var sbtns = $$('button', seg);

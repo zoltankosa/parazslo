@@ -146,3 +146,8 @@ ul,ol{ padding:0; list-style:none; }
   .site-footer .f-line{ font-size:30px; }
   .menu-panel nav a{ font-size:32px; }
 }
+.seen-m{ display:inline-block; margin-left:10px; font-family:var(--sans); font-style:normal; font-size:11px; font-weight:500; letter-spacing:.06em; color:#1F7A4C; vertical-align:middle; }
+[data-fuzet]{ display:block; margin-top:24px; max-width:420px; }
+.fz-bar{ display:block; height:4px; background:var(--line); }
+.fz-bar i{ display:block; height:100%; background:linear-gradient(90deg,#B0102A,#E8924A); transition:width .6s; }
+.fz-t{ display:block; margin-top:10px; font-size:13px; color:var(--grey); }

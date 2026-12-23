@@ -7,6 +7,9 @@ ENTRIES = [
 TAGS = ['Agyag', 'Csempe', 'Tűztér', 'Szerszám', 'Hiba', 'Történet']
 
 def build(g):
+    import importlib.util as _iu, pathlib as _pl
+    _sp = _iu.spec_from_file_location('tools_svg', _pl.Path(__file__).parent.parent / 'tools_svg.py'); _t = _iu.module_from_spec(_sp); _sp.loader.exec_module(_t)
+    tools = _t.html()
     tags = '<button type="button" data-tag="*" aria-pressed="true">Összes</button>' + ''.join(f'<button type="button" data-tag="{t}" aria-pressed="false">{t}</button>' for t in TAGS)
     rows = ''
     for i, e in enumerate(ENTRIES):
@@ -31,6 +34,7 @@ def build(g):
   </section>
   <div class="tags" role="group" aria-label="Szűrés címke szerint">{tags}</div>
   <div class="entries">{rows}</div>
+  {tools}
 </div>
 {g['issue_foot']('{P}', 'tanoncnaplo/')}
 '''

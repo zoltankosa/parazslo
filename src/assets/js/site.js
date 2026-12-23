@@ -24,6 +24,22 @@ document.documentElement.classList.add('js');
     top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' }); });
   }
 
+
+  // a füzet: melyik fejezetet láttad már
+  var CH = ['tudastar/a-palotatol-a-paraszthazig/', 'tudastar/hogyan-mukodik/', 'tudastar/ot-szabaly/', 'csempetar/', 'tanoncnaplo/'];
+  var seen = [];
+  try { seen = JSON.parse(localStorage.getItem('parazslo-fuzet') || '[]'); } catch (e) {}
+  var here = location.pathname.replace(/index\.html$/, '');
+  CH.forEach(function (c) { if (here.slice(-c.length) === c && seen.indexOf(c) < 0) seen.push(c); });
+  try { localStorage.setItem('parazslo-fuzet', JSON.stringify(seen)); } catch (e) {}
+  document.querySelectorAll('.issue-list a, .arch a, .contents a').forEach(function (a) {
+    var pth = a.pathname.replace(/index\.html$/, '');
+    CH.forEach(function (c) { if (pth.slice(-c.length) === c && seen.indexOf(c) >= 0) { a.classList.add('seen'); if (!a.querySelector('.seen-m')) { var m = document.createElement('span'); m.className = 'seen-m'; m.textContent = '✓ olvastad'; (a.querySelector('.t') || a.querySelector('h2') || a).appendChild(m); } } });
+  });
+  document.querySelectorAll('[data-fuzet]').forEach(function (el) {
+    var n = seen.length; el.innerHTML = '<span class="fz-bar"><i style="width:' + (n / CH.length * 100) + '%"></i></span><span class="fz-t">' + (n ? n + ' / ' + CH.length + ' fejezetet olvastál' + (n === CH.length ? ' · végigértél a füzeten!' : '') : 'Még egy fejezetet sem olvastál. Kezdd az elsővel!') + '</span>';
+  });
+
   // megjelenés görgetéskor
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduce.matches) {
