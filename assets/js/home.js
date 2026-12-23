@@ -88,6 +88,8 @@
     pn.textContent = 0; pname.textContent = 'Tervrajz'; pfill.style.width = '0%';
     showFact('Ez a tervrajz.', 'Koppints a kályhára, vagy a gombra. Hét koppintás, és áll a kályhád.');
     if (window.__b3) window.__b3.reset();
+    if (phFire && !phFire.hidden) { phFire.hidden = true; phBuild.hidden = false; btnStove.classList.remove('firing'); }
+    if (phs) fstage('build');
     go.hidden = false; go.textContent = 'Koppints a kályhára'; buildRes.hidden = true; placeRing([180, 618]);
   }
   function stepA() {
@@ -101,12 +103,12 @@
     if (bStep === STEPS.length) {
       go.hidden = true;
       if (!reduce) { btnStove.classList.add('celebrate'); setTimeout(function () { btnStove.classList.remove('celebrate'); }, 1200); }
-      buildRes.innerHTML = '<b>Kész a kályhád.</b> Lábazat, samott mag, füstjárat, csempék, ajtó, párkány, kémény. Most már tudod, mi van a csempék mögött.<br>' + (window.__b3 ? '<button class="linkbtn" type="button" data-xray aria-pressed="false">Nézz bele</button>' : '') + '<button class="linkbtn" type="button" data-to-fire>Tovább: gyújts be ↓</button><button class="linkbtn" type="button" data-again>Újra</button>';
+      buildRes.innerHTML = '<b>Kész a kályhád.</b> Lábazat, samott mag, füstjárat, csempék, ajtó, párkány, kémény. Most már tudod, mi van a csempék mögött. Gyújtsunk be!<button class="act-btn big" type="button" data-to-fire>Gyújts be <span aria-hidden="true">→</span></button>' + (window.__b3 ? '<button class="linkbtn" type="button" data-xray aria-pressed="false">Nézz bele</button>' : '') + '<button class="linkbtn" type="button" data-again>Újra építem</button>';
       buildRes.hidden = false;
       var xb = $('[data-xray]', buildRes);
       if (xb) xb.addEventListener('click', function () { var on = xb.getAttribute('aria-pressed') !== 'true'; xb.setAttribute('aria-pressed', on ? 'true' : 'false'); xb.textContent = on ? 'Csempék vissza' : 'Nézz bele'; window.__b3.setXray(on); });
       $('[data-again]', buildRes).addEventListener('click', resetA);
-      $('[data-to-fire]', buildRes).addEventListener('click', function () { document.getElementById('tuz').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
+      $('[data-to-fire]', buildRes).addEventListener('click', toFire);
     }
   }
   // a következő rész helye, ahová a jel mutat
@@ -116,15 +118,22 @@
   window.addEventListener('resize', function () { placeRing(bStep < STEPS.length ? nextPoint() : null); });
 
   /* ---------- III. felvonás: tűz ---------- */
-  var act3 = $('.act3'), stoveB = $('[data-stove="b"]'), SB = setupStove($('svg', stoveB));
-  SB.rows.forEach(function (r) { r.classList.add('on'); }); [SB.base, SB.door, SB.crown, SB.core].forEach(function (x) { x.classList.add('on'); }); coreTo(SB, 1); SB.bp.style.opacity = 0;
-  colorStove(SA, glaze); colorStove(SB, glaze);
-  var fsay = $('[data-fsay]'), fsteps = $$('.stepper li', act3), wood = null, holdFails = 0, autoT = 0, resultShown = false;
+  var act3 = act2, stoveB = btnStove, SB = SA;
+  colorStove(SA, glaze);
+  var phBuild = $('.phase-build', act2), phFire = $('.phase-fire', act2), phs = $$('.phases li', act2);
+  var fsay = $('[data-fsay]'), wood = null, holdFails = 0, autoT = 0, resultShown = false;
   function fstage(st) {
     $$('.ctl', act3).forEach(function (c) { c.hidden = c.dataset.ctl !== st; });
-    var k = ['wood', 'fire', 'time'].indexOf(st);
-    fsteps.forEach(function (li, i) { li.classList.toggle('now', i === k); li.classList.toggle('done', i < k); });
+    var k = ['build', 'wood', 'fire', 'time'].indexOf(st);
+    phs.forEach(function (li, i) { li.classList.toggle('now', i === k); li.classList.toggle('done', i < k); });
   }
+  function toFire() {
+    if (window.__b3) window.__b3.setXray(false);
+    phBuild.hidden = true; phFire.hidden = false; btnStove.classList.add('firing'); resetB();
+    phFire.classList.remove('in'); void phFire.offsetWidth; phFire.classList.add('in');
+    var ws = $('.ws', act2), r = ws.getBoundingClientRect(); if (r.top < -4 || r.top > innerHeight * 0.4) ws.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+  function toBuild() { clearInterval(autoT); resetB(); phFire.hidden = true; phBuild.hidden = false; btnStove.classList.remove('firing'); fstage('build'); }
   $$('.wood', act3).forEach(function (b) {
     b.addEventListener('click', function () {
       if (b.dataset.wood === 'festett') {
@@ -132,7 +141,7 @@
         sayIt(fsay, 'Ezt ne.', 'A festék és a lakk füstje mérgező, és a kéményt is tönkreteszi. Válassz mást.'); return;
       }
       wood = b.dataset.wood; stoveB.classList.add('loaded'); stoveB.classList.toggle('wet', wood === 'friss');
-      if (window.__f3) window.__f3.fire({ loaded: true, wet: wood === 'friss', flame: 0, heat: 0, core: 0 });
+      if (window.__b3) window.__b3.fire({ loaded: true, wet: wood === 'friss', flame: 0, heat: 0, core: 0 });
       $$('.wood', act3).forEach(function (x) { if (x !== b) x.removeAttribute('aria-pressed'); }); b.setAttribute('aria-pressed', 'true');
       sayIt(fsay, wood === 'friss' ? 'Friss fa került be.' : 'Száraz bükk került be.', wood === 'friss' ? 'Égni fog, de a hő egy része a víz elpárologtatására megy el. Figyeld a füstöt.' : 'Két nyáron át száradt: forrón és tisztán ég.');
       setTimeout(function () { fstage('fire'); sayIt(fsay, 'Gyújtsd meg felülről.', 'Tartsd lenyomva a gombot, amíg a kör körbeér és a láng felcsap.'); }, reduce ? 0 : 1100);
@@ -146,7 +155,7 @@
     (function f(t) {
       if (!holding) return;
       var k = Math.min(1, (performance.now() - h0) / 1000); prog.style.strokeDashoffset = CIRC * (1 - k); act3.style.setProperty('--flame', (k * .7).toFixed(2));
-      if (window.__f3) window.__f3.fire({ loaded: true, wet: wood === 'friss', flame: k * .7, heat: 0, core: 0 });
+      if (window.__b3) window.__b3.fire({ loaded: true, wet: wood === 'friss', flame: k * .7, heat: 0, core: 0 });
       if (k >= 1) { holding = false; ignite(); return; }
       hRaf = requestAnimationFrame(f);
     })(h0);
@@ -177,7 +186,7 @@
     act3.style.setProperty('--flame', flame(h).toFixed(2));
     act3.style.setProperty('--ember', h > 1 && h < 5 ? (.35 * (1 - Math.abs(h - 2.5) / 2.5)).toFixed(2) : 0);
     stoveB.classList.toggle('smoky', wood === 'friss' ? h < 2.5 : h < .5);
-    if (window.__f3) window.__f3.fire({ loaded: true, wet: wood === 'friss', flame: flame(h), heat: Math.max(0, Math.min(1, (t - 20) / 50)), core: Math.min(1, 1.6 * (1 - Math.exp(-h / .7)) * Math.exp(-h / 5)) });
+    if (window.__b3) window.__b3.fire({ loaded: true, wet: wood === 'friss', flame: flame(h), heat: Math.max(0, Math.min(1, (t - 20) / 50)), core: Math.min(1, 1.6 * (1 - Math.exp(-h / .7)) * Math.exp(-h / 5)) });
   }
   function goHour(H) {
     H = Math.max(0, Math.min(24, Math.round(H))); range.value = H; range.style.setProperty('--p', (H / 24 * 100) + '%');
@@ -191,13 +200,13 @@
     if (H >= 24 && !resultShown) showResult();
   }
   function showResult() {
-    resultShown = true; fsteps.forEach(function (li) { li.classList.add('done'); li.classList.remove('now'); });
+    resultShown = true; phs.forEach(function (li) { li.classList.add('done'); li.classList.remove('now'); });
     var t12 = Math.round(T(12, wood)), extra = wood === 'friss' ? ' Száraz fával ' + Math.round(T(12, 'szaraz')) + ' °C lenne.' : '';
-    resultEl.innerHTML = '<b>12 óra múlva is ' + t12 + ' °C</b> a csempe, pedig a tűz 4 óra után kialudt.' + extra + '<br><button class="linkbtn" type="button" data-fagain>Újra begyújtok</button>';
-    resultEl.hidden = false; $('[data-fagain]', resultEl).addEventListener('click', resetB);
+    resultEl.innerHTML = '<b>12 óra múlva is ' + t12 + ' °C</b> a csempe, pedig a tűz 4 óra után kialudt.' + extra + ' Ezért fűt még másnap is: a rövid, forró tűz a tömegbe kerül, és a csempék órákon át lassan adják vissza.<br><button class="linkbtn" type="button" data-fagain>Újra begyújtok</button><button class="linkbtn" type="button" data-rebuild>Újra építem</button>';
+    resultEl.hidden = false; $('[data-fagain]', resultEl).addEventListener('click', resetB); $('[data-rebuild]', resultEl).addEventListener('click', function () { toBuild(); resetA(); });
   }
   function ignite() {
-    holding = false; stoveB.classList.add('lit'); fstage('time'); if ($('[data-fxray]')) $('[data-fxray]').hidden = !window.__f3;
+    holding = false; stoveB.classList.add('lit'); fstage('time'); if ($('[data-fxray]')) $('[data-fxray]').hidden = !window.__b3;
     if (!reduce) { act3.classList.remove('burst'); void act3.offsetWidth; act3.classList.add('burst'); }
     curveAll.setAttribute('points', line(wood, 24));
     curveRef.setAttribute('points', wood === 'friss' ? line('szaraz', 24) : '0,150');
@@ -208,14 +217,14 @@
   range.addEventListener('input', function () { clearInterval(autoT); goHour(+range.value); });
   var fx = $('[data-fxray]');
   if (fx) { fx.hidden = true;
-    fx.addEventListener('click', function () { var on = fx.getAttribute('aria-pressed') !== 'true'; fx.setAttribute('aria-pressed', on ? 'true' : 'false'); fx.textContent = on ? 'Csempék vissza' : 'Nézz bele: hol van most a hő?'; if (window.__f3) window.__f3.setXray(on); }); }
+    fx.addEventListener('click', function () { var on = fx.getAttribute('aria-pressed') !== 'true'; fx.setAttribute('aria-pressed', on ? 'true' : 'false'); fx.textContent = on ? 'Csempék vissza' : 'Nézz bele: hol van most a hő?'; if (window.__b3) window.__b3.setXray(on); }); }
   function resetB() {
     clearInterval(autoT); cancelAnimationFrame(tw);
     stoveB.classList.remove('loaded', 'lit', 'smoky', 'wet'); act3.classList.remove('burst');
     ['--flame', '--heat', '--ember'].forEach(function (v) { act3.style.setProperty(v, 0); });
     $$('.wood', act3).forEach(function (x) { x.classList.remove('no'); x.removeAttribute('aria-disabled'); x.removeAttribute('aria-pressed'); });
     prog.style.strokeDashoffset = CIRC; holdFails = 0; wood = null; resultShown = false; resultEl.hidden = true;
-    if (window.__f3) { window.__f3.fire({ loaded: false, flame: 0, heat: 0, core: 0 }); window.__f3.setXray(false); }
+    if (window.__b3 && !phFire.hidden) { window.__b3.fire({ loaded: false, flame: 0, heat: 0, core: 0 }); window.__b3.setXray(false); }
     fstage('wood'); sayIt(fsay, 'Mivel fűtesz?', 'Válassz fát. Az egyik nem kerülhet a tűzre.');
   }
   resetA();
@@ -241,7 +250,7 @@
   }
 
   /* ---------- fejezetsáv ---------- */
-  var CH = [['hatszaz-ev', 'I. Honnan jön'], ['kalyha', 'II. Miből áll'], ['tuz', 'III. Hogyan működik'], ['csempe', 'IV. Milyen szép lehet'], ['tanonc', 'A tanonc'], ['kapcsolat', 'Kapcsolat']];
+  var CH = [['hatszaz-ev', 'I. Honnan jön'], ['kalyha', 'II. Hogyan működik'], ['csempe', 'III. Milyen szép lehet'], ['tanonc', 'A tanonc']];
   var nav = document.createElement('nav'); nav.className = 'chap'; nav.setAttribute('aria-label', 'Fejezetek');
   nav.innerHTML = CH.map(function (c) { return '<a href="#' + c[0] + '"><span>' + c[1] + '</span><i aria-hidden="true"></i></a>'; }).join('');
   document.body.appendChild(nav);

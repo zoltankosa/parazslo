@@ -28,7 +28,7 @@ GAL = [('zold-nappali', 'Zöld csempés kályha egy nagy ablakos nappaliban', 1.
 
 def build(g):
     ISSUE, ARROW, header = g['ISSUE'], g['ARROW'], g['header']
-    _items = [x for x in ISSUE if not x[2].startswith('tudastar/a-palotatol')]
+    _items = list(ISSUE)
     contents = ''.join(
         f'<li><a href="{{P}}{h}"><span class="n">·</span><span><span class="t">{t}</span><span class="tease">{tz}</span></span>{ARROW}</a></li>'
         for k, (n, t, h, tz) in enumerate(_items))
@@ -49,7 +49,7 @@ def build(g):
     swatches = ''.join(f'<button type="button" class="sw" data-c="{c}" data-n="{n}" aria-pressed="{"true" if i == 0 else "false"}" aria-label="{n} máz" style="--c:{c}"><span></span></button>' for i, (n, c) in enumerate(GL))
     import importlib.util as _iu, pathlib as _pl
     _sp = _iu.spec_from_file_location('stove_svg', _pl.Path(__file__).parent.parent / 'stove_svg.py'); _m = _iu.module_from_spec(_sp); _sp.loader.exec_module(_m)
-    stoveA = _m.svg('a', 'Cserépkályha, amelyet te raksz össze'); stoveB = _m.svg('b', 'A felépített cserépkályha')
+    stoveA = _m.svg('a', 'Cserépkályha, amelyet te raksz össze')
     WOODS = [('szaraz', 'Száraz bükk', 'két nyáron át száradt'), ('friss', 'Friss fa', 'ősszel vágták'), ('festett', 'Festett deszka', 'régi ablakkeret')]
     woods = ''.join(f'<button type="button" class="wood" data-wood="{k}"><span class="wn">{n}</span><span class="wd">{d}</span></button>' for k, n, d in WOODS)
     stops = ''.join(
@@ -81,8 +81,8 @@ def build(g):
       <div class="hero-main">
         <p class="label amber">Egy kályhás tanonc füzete · 2026 tél</p>
         <h1 class="h1" id="hero-title">Miért fűt<br><em>még másnap is?</em></h1>
-        <p class="lead">A cserépkályha egyszer, rövid tűzzel kap meleget, aztán egy egész napon át adja vissza. Négy fejezetben járunk utána: honnan jön, miből áll, hogyan működik, és milyen szép lehet.</p>
-        <a class="hero-go" href="#hatszaz-ev">Járjunk utána <span aria-hidden="true">↓</span></a>
+        <p class="lead">A cserépkályha egyszer, rövid tűzzel kap meleget, aztán egy egész napon át adja vissza. Három fejezetben járunk utána: honnan jön, hogyan működik, és milyen szép lehet.</p>
+        <a class="hero-go" href="#hatszaz-ev">Kezdjük az elején <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </div>
@@ -104,46 +104,33 @@ def build(g):
       <div class="era-line" role="group" aria-label="Évszámok"><span class="era-fill"></span>{dots}</div>
       <button class="era-arrow" type="button" data-next aria-label="Következő korszak">→</button>
     </div>
-    <div class="handoff"><p>Hatszáz év alatt sok minden változott a kályhán. Ami nem: belül ugyanaz a gondolat. Nézzük meg, mi van a csempék mögött.</p><a class="hand-btn" href="#kalyha">II. Miből áll <span aria-hidden="true">↓</span></a><a class="link" href="{{P}}tudastar/a-palotatol-a-paraszthazig/">A teljes történet {ARROW}</a></div>
+    <p class="era-more"><a class="link" href="{{P}}tudastar/a-palotatol-a-paraszthazig/">A teljes történet a füzetben {ARROW}</a></p>
+    <a class="next-line" href="#kalyha"><span>Következik · II. fejezet</span>Mi van a csempék mögött? <i aria-hidden="true">↓</i></a>
   </div>
 </section>
 
-<section class="act2 on-dark" id="kalyha" aria-labelledby="act2-title">
+<section class="act2 act3 on-dark" id="kalyha" aria-labelledby="act2-title">
+  <div class="act3-glow" aria-hidden="true"></div><div class="flash" aria-hidden="true"></div>
   <div class="wrap act2-in">
     <div class="act-head grid">
-      <p class="label amber">II. fejezet · Miből áll</p>
+      <p class="label amber">II. fejezet · Hogyan működik</p>
       <div class="act2-title">
-        <h2 class="h2" id="act2-title">Koppints,<br><em>és felépül.</em></h2>
-        <p class="sub">Minden koppintás egy új rész. Közben megtudod, miből áll a cserépkályha, és miért fűt még másnap is.</p>
+        <h2 class="h2" id="act2-title">Építsd fel,<br><em>aztán gyújts be.</em></h2>
+        <p class="sub">Hét koppintás, és áll a kályhád. Aztán begyújtasz, és végignézel egy napot: hová megy a hő, és miért fűt még másnap is.</p>
       </div>
     </div>
     <div class="ws grid">
       <div class="ws-stage"><button class="stove tap" type="button" data-stove="a" aria-label="Következő rész felépítése" style="color:#2F5246">{stoveA}<span class="tap-ring" aria-hidden="true"></span></button></div>
       <div class="ws-panel">
-        <div class="prog-bar" aria-hidden="true"><i data-pfill></i></div>
-        <p class="ws-count" aria-hidden="true"><b data-pn>0</b> / 7 · <span data-pname>Tervrajz</span></p>
-        <div class="fact" data-fact aria-live="polite"></div>
-        <button class="act-btn big" type="button" data-go>Koppints a kályhára</button>
-        <div class="result" data-buildresult hidden></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="act3 on-dark" id="tuz" aria-labelledby="act3-title">
-  <div class="act3-glow" aria-hidden="true"></div><div class="flash" aria-hidden="true"></div>
-  <div class="wrap act2-in">
-    <div class="act-head grid">
-      <p class="label amber">III. fejezet · Hogyan működik</p>
-      <div class="act2-title">
-        <h2 class="h2" id="act3-title">Gyújts be,<br><em>és figyeld a hőt.</em></h2>
-        <p class="sub">Itt a válasz a kérdésre. Válassz fát, gyújtsd meg, aztán lépkedj végig a napon óráról órára, és nézd, hogyan vándorol a hő a tűztől a magon át a csempékig.</p>
-      </div>
-    </div>
-    <div class="ws grid">
-      <div class="ws-stage"><div class="stove" data-stove="b" style="color:#2F5246">{stoveB}</div></div>
-      <div class="ws-panel">
-        <ol class="stepper" aria-label="Lépések"><li data-s="wood" class="now">1 · Fa</li><li data-s="fire">2 · Gyújtás</li><li data-s="time">3 · Egy nap</li></ol>
+        <ol class="phases" aria-label="Lépések"><li class="now" data-ph="build">Építés</li><li data-ph="wood">Fa</li><li data-ph="fire">Gyújtás</li><li data-ph="time">Egy nap</li></ol>
+        <div class="phase-build">
+          <div class="prog-bar" aria-hidden="true"><i data-pfill></i></div>
+          <p class="ws-count" aria-hidden="true"><b data-pn>0</b> / 7 · <span data-pname>Tervrajz</span></p>
+          <div class="fact" data-fact aria-live="polite"></div>
+          <button class="act-btn big" type="button" data-go>Koppints a kályhára</button>
+          <div class="result" data-buildresult hidden></div>
+        </div>
+        <div class="phase-fire" hidden>
         <p class="ws-say" data-fsay aria-live="polite">Mivel fűtesz?<small>Válassz fát. Az egyik nem kerülhet a tűzre.</small></p>
         <div class="ctl" data-ctl="wood"><div class="woods" role="group" aria-label="Tűzifa">{woods}</div></div>
         <div class="ctl" data-ctl="fire" hidden>
@@ -165,16 +152,17 @@ def build(g):
           <button class="linkbtn" type="button" data-fxray aria-pressed="false">Nézz bele: hol van most a hő?</button>
           <div class="result" data-result hidden></div>
         </div>
+        </div>
       </div>
     </div>
-    <div class="handoff on-dark"><p>Ezért fűt még másnap is: a rövid, forró tűz a tömegbe kerül, és a csempék órákon át lassan adják vissza. Ennyit tud. De milyen szép lehet?</p><a class="hand-btn" href="#csempe">IV. Milyen szép lehet <span aria-hidden="true">↓</span></a><a class="link" href="{{P}}tudastar/ot-szabaly/">Öt szabály a helyes fűtéshez {ARROW}</a></div>
+    <a class="next-line on-dark" href="#csempe"><span>Következik · III. fejezet</span>Milyen szép lehet <i aria-hidden="true">↓</i></a>
   </div>
 </section>
 
 <section class="ch4" id="csempe" aria-labelledby="ch4-title">
   <div class="wrap">
     <div class="act-head grid">
-      <p class="label ink">IV. fejezet · Milyen szép lehet</p>
+      <p class="label ink">III. fejezet · Milyen szép lehet</p>
       <div class="act1-title"><h2 class="h2" id="ch4-title">Hatszáz év<br><em>csempéi.</em></h2><p class="sub">A kályha a szoba ékszere is. Gótikus mérművek, lovagok, festett tájak. Tegyél egy próbát: melyik századból való ez a csempe?</p></div>
     </div>
     <div class="teaser grid">
@@ -183,10 +171,11 @@ def build(g):
         <p class="t-q">Melyik századból való?</p>
         <div class="t-opts">{''.join(f'<button type="button" data-c="{c}">{c}. század</button>' for c in (15, 16, 17, 18))}</div>
         <p class="t-fb" aria-live="polite"></p>
-        <a class="hand-btn dark" href="{{P}}csempetar/">Még nyolc csempe a Csempetárban {ARROW}</a>
+        <a class="link" href="{{P}}csempetar/">Még nyolc csempe a Csempetárban {ARROW}</a>
         <a class="link" href="{{P}}galeria/">Mai kályhák a Galériában {ARROW}</a>
       </div>
     </div>
+    <a class="next-line" href="#tanonc"><span>Végül</span>Ki írja ezt a füzetet? <i aria-hidden="true">↓</i></a>
   </div>
 </section>
 
@@ -198,26 +187,10 @@ def build(g):
       <p class="tan-quote">„Kályhás tanonc vagyok. Ezt a füzetet azért írom, hogy amit a mesterségről tanulok, ne csak az enyém legyen.”</p>
       <p class="tan-by">Zoltán</p>
       <div class="tan-prog" data-start="2026-09-01" data-end="2028-04-30"><span class="tp-bar"><i></i></span><span class="tp-txt"></span></div>
-      <a class="hand-btn" href="{{P}}tanoncnaplo/">A tanoncnapló {ARROW}</a>
-    </div>
-  </div>
-</section>
-
-<section class="more" aria-labelledby="more-title">
-  <div class="wrap grid">
-    <p class="label" id="more-title">Tovább a füzetben</p>
-    <p data-fuzet aria-live="polite"></p>
-    <ul class="contents light">{contents}</ul>
-  </div>
-</section>
-
-<section class="contact" id="kapcsolat" aria-labelledby="contact-title">
-  <div class="wrap grid">
-    <p class="label">Kapcsolat</p>
-    <h2 class="h2" id="contact-title">Van egy régi kályhád<br><em>története?</em></h2>
-    <div class="side">
-      <p class="body">Ha tudsz egy kályháról, csempéről vagy mesterről, akiről érdemes írni, írj nekem. Kályhás tanonc vagyok, kályhát még nem vállalok.</p>
-      <a class="link" href="mailto:zoltan@clarityrepublic.com">zoltan@clarityrepublic.com {ARROW}</a>
+      <h3 class="tan-h" id="more-title">Olvass tovább a füzetben</h3>
+      <p data-fuzet aria-live="polite"></p>
+      <ul class="contents">{contents}</ul>
+      <p class="tan-contact" id="kapcsolat">Van egy régi kályhád története, vagy tudsz egy mesterről? <a href="mailto:zoltan@clarityrepublic.com">zoltan@clarityrepublic.com</a></p>
     </div>
   </div>
 </section>

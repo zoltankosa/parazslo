@@ -8,11 +8,11 @@ function webglOK() { try { const c = document.createElement('canvas'); return !!
 if (webglOK()) {
   const a = document.querySelector('[data-stove="a"]'), b = document.querySelector('[data-stove="b"]');
   if (a) window.__b3 = init(a, false);
-  if (b) window.__f3 = init(b, true);
   document.documentElement.classList.add('has3d');
 }
 
-function init(host, FIRE) {
+function init(host, FIRE0) {
+  let FIRE = FIRE0;
   const T = 0.25, W = 4 * T, D = 3 * T, Y0 = 0.14, ROWS = 7, TOP = Y0 + ROWS * T;
   const wrap = document.createElement('div'); wrap.className = 'st3d';
   host.appendChild(wrap); host.classList.add('is3d');
@@ -227,13 +227,18 @@ function init(host, FIRE) {
     goal.base = 0; goal.seg = [0, 0, 0]; goal.flue = 0; goal.door = 0; goal.crown = 0; goal.chim = 0;
     Object.assign(st, { base: 0, seg: [0, 0, 0], flue: 0, door: 0, crown: 0, chim: 0 });
     rowGoal.fill(0); tileState.fill(0); for (let i = 0; i < N; i++) writeTile(i); frames.instanceMatrix.needsUpdate = pillows.instanceMatrix.needsUpdate = true;
+    FIRE = false; glass.opacity = 0.92; Object.assign(fstate, { flame: 0, heat: 0, core: 0 }); logs.visible = false; flames.forEach(f => { f.material.opacity = 0; }); fireLight.intensity = 0; glass.emissiveIntensity = 0; brick.emissiveIntensity = 0; glaze.emissiveIntensity = glazeDark.emissiveIntensity = crownMat.emissiveIntensity = 0;
     xrayGoal = 0; radGoal = 6.2; tgtGoal.set(0.2, 1.1, -0.15); lblIdx = -1; label.classList.remove('on'); hint.classList.remove('gone');
   }
   function setXray(on) { xrayGoal = on ? 1 : 0; }
 
   let dragged = false;
   const api = { step, reset, setXray, consumeDrag: () => { const d = dragged; dragged = false; return d; },
-    fire(o) { Object.assign(fstate, o); logs.visible = !!o.loaded; logMat.color.set(o.wet ? 0x4a3a2c : 0x6b4a2e); } };
+    fire(o) {
+      if (!FIRE) { FIRE = true; glass.opacity = 0.38; hint.classList.add('gone'); lblIdx = -1; label.classList.remove('on'); }
+      Object.assign(fstate, o); logs.visible = !!o.loaded; logMat.color.set(o.wet ? 0x4a3a2c : 0x6b4a2e);
+      if (!o.loaded && !o.flame) { flames.forEach(f => { f.material.opacity = 0; }); fireLight.intensity = 0; glass.emissiveIntensity = 0; logMat.emissiveIntensity = 0; brick.emissiveIntensity = 0; glaze.emissiveIntensity = glazeDark.emissiveIntensity = crownMat.emissiveIntensity = 0; }
+    } };
 
   // méret és rajzolás
   function size() { const w = wrap.clientWidth, h = wrap.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
