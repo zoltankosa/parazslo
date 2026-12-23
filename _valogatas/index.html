@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>v</title>
+<style>body{margin:0;font:10px sans-serif;background:#222;color:#ddd}h2{margin:8px;font-size:14px}.g{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;padding:4px}.g div{position:relative}.g img{width:100%;height:130px;object-fit:cover;display:block}.g span{position:absolute;left:0;top:0;background:#000c;color:#fff;font:bold 12px sans-serif;padding:1px 4px}</style>
+<div id="o"></div>
+<script>
+var cats=(location.hash.slice(1)||'Stove_tiles_in_Germany').split(',');var n=0;
+(async function(){for(const c of cats){const r=await fetch('https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:'+c+'&gcmtype=file&gcmlimit=100&prop=pageimages&piprop=thumbnail&pithumbsize=300&format=json&formatversion=2&origin=*');const j=await r.json();
+var h='<h2>'+c+'</h2><div class=g>';(j.query?j.query.pages:[]).forEach(p=>{if(!p.thumbnail)return;n++;window['T'+n]=p.title;h+='<div title="'+p.title+'"><img src="'+p.thumbnail.source+'"><span>'+n+'</span></div>'});document.getElementById('o').insertAdjacentHTML('beforeend',h+'</div>')}
+window.LIST=Array.from({length:n},(_, i)=>(i+1)+'|'+window['T'+(i+1)]).join('\n')})();
+</script>
