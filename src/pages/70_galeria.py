@@ -32,7 +32,7 @@ def build(g):
   <p class="gempty" hidden>Még nincs kedvenced. Koppints a szívre egy kép sarkában.</p>
   <div class="gallery2">{cards}</div>
   <p class="cap" style="margin-top:16px">Gyártói referenciafotók (Sommerhuber, Cerampiù), engedéllyel. A régi csempék a <a href="{{P}}csempetar/" style="text-decoration:underline">Csempetárban</a> vannak.</p>
-  <p style="margin-top:40px"><a class="next-ch" href="{{P}}tanoncnaplo/"><span>Következő fejezet</span><b>Tanoncnapló</b>{g['ARROW']}</a></p>
+  <p style="margin-top:40px"><a class="next-ch big" href="{{P}}tanoncnaplo/"><span>Következő fejezet</span><b>Tanoncnapló</b>{g['ARROW']}</a></p>
 </div>
 <div class="viewer" role="dialog" aria-modal="true" aria-label="Kép nagyban">
   <div class="v-stage"><img src="" alt=""></div>

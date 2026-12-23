@@ -69,7 +69,12 @@ def issue_foot(p, current_href):
     items = ''.join(
         f'<li><a href="{p}{h}"' + (' aria-current="page"' if h == current_href else '') + f'><span class="n">{n}</span><span class="t">{t}</span>{ARROW}</a></li>'
         for n, t, h, _ in ISSUE)
-    return f'''<section class="issue-foot" aria-labelledby="issue-foot-title">
+    idx = next((i for i, it in enumerate(ISSUE) if it[2] == current_href), None)
+    nxt = ''
+    if idx is not None and idx < 3:
+        n, t, h, d = ISSUE[idx + 1]
+        nxt = f'<div class="wrap"><a class="next-ch big" href="{p}{h}"><span>Következő fejezet · {n}</span><b>{t}</b><i>{d}</i>{ARROW}</a></div>'
+    return nxt + f'''<section class="issue-foot" aria-labelledby="issue-foot-title">
   <div class="wrap grid">
     <p class="label ink" style="grid-column:1 / 5; margin-top:8px" id="issue-foot-title">Ebben a számban</p>
     <ul class="issue-list" style="grid-column:5 / 13">{items}</ul>

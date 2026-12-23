@@ -10,6 +10,9 @@ SVG_TILES = ''.join(f'<path d="M150 {y}H450" />' for y in range(140, 640, 60)) +
 
 
 def build(g):
+    import importlib.util as _iu, pathlib as _pl
+    _sp = _iu.spec_from_file_location('follow_svg', _pl.Path(__file__).parent.parent / 'follow_svg.py'); _f = _iu.module_from_spec(_sp); _sp.loader.exec_module(_f)
+    follow = _f.svg()
     marks = ''.join(
         f'<g class="marker" role="button" tabindex="0" aria-pressed="false" aria-label="{i+1}. {t}" data-title="{t}" data-text="{x_}"><circle cx="{cx}" cy="{cy}" r="16"/><text x="{cx}" y="{cy+4.5}" text-anchor="middle">{i+1}</text></g>'
         for i, (cx, cy, t, x_) in enumerate(MARKERS))
@@ -41,7 +44,7 @@ def build(g):
   <header class="page-head">
     <p class="label">Működés</p>
     <h1 class="h1">Hogyan működik<br><em>a cserépkályha?</em></h1>
-    <p class="lead">A cserépkályha rövid, forró tűzzel tölti fel a tömegét, aztán órákon át lassan adja vissza a meleget. Kattints a számokra a metszeten.</p>
+    <p class="lead">A cserépkályha rövid, forró tűzzel tölti fel a tömegét, aztán órákon át lassan adja vissza a meleget. Kattints a számokra a metszeten, aztán kövesd végig a füstöt a járatokban.</p>
   </header>
   <section class="cut grid" aria-label="Metszet">
     <div class="cut-draw">{svg}</div>
@@ -49,8 +52,25 @@ def build(g):
       <p class="num">01</p>
       <h2>Tűztér</h2>
       <p class="desc"></p>
-      <button class="btn" type="button" data-smoke>Lásd a füst útját <span aria-hidden="true">→</span></button>
+      <a class="btn ghost" href="#follow-title">Kövesd a füst útját <span aria-hidden="true">↓</span></a>
       <div class="cut-list">{listb}</div>
+    </div>
+  </section>
+
+  <section class="follow" aria-labelledby="follow-title">
+    <div class="follow-grid">
+      <div class="follow-stage">{follow}</div>
+      <div class="follow-panel">
+        <p class="label">Játék</p>
+        <h2 class="h2" id="follow-title">Kövesd<br><em>a füstöt.</em></h2>
+        <p class="follow-sub">Húzd a lángot a járatban, vagy a csúszkát. Figyeld, mennyi hő marad a kályhában.</p>
+        <div class="follow-figs"><div><span>A füst</span><b data-ft>900 °C</b></div><div><span>A kályhában maradt</span><b data-fk>0%</b></div></div>
+        <div class="follow-bar" aria-hidden="true"><i data-fbar></i></div>
+        <p class="follow-fact" data-ffact aria-live="polite"></p>
+        <label class="sr-only" for="follow-range">A füst útja</label>
+        <input class="big-range" id="follow-range" type="range" min="0" max="1000" step="1" value="0">
+        <button class="btn" type="button" data-fplay>Indítsd el <span aria-hidden="true">▶</span></button>
+      </div>
     </div>
   </section>
   <section class="compare" aria-labelledby="cmp-title">

@@ -12,8 +12,8 @@
 <link rel="icon" href="../../assets/img/logo-vilagos-hatterre.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300&amp;family=Inter+Tight:wght@300;400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/css/site.css?v=d96df763"><link rel="stylesheet" href="../../assets/css/pages.css?v=3f80dc47">
-<script src="../../assets/js/site.js?v=9e2a2dda" defer></script><script src="../../assets/js/pages.js?v=8b33d3b3" defer></script>
+<link rel="stylesheet" href="../../assets/css/site.css?v=d96df763"><link rel="stylesheet" href="../../assets/css/pages.css?v=87693a8d">
+<script src="../../assets/js/site.js?v=9e2a2dda" defer></script><script src="../../assets/js/pages.js?v=dfda8603" defer></script>
 </head>
 <body>
 <a class="skip" href="#tartalom">Ugrás a tartalomhoz</a>
@@ -35,7 +35,7 @@
   <header class="page-head">
     <p class="label">Működés</p>
     <h1 class="h1">Hogyan működik<br><em>a cserépkályha?</em></h1>
-    <p class="lead">A cserépkályha rövid, forró tűzzel tölti fel a tömegét, aztán órákon át lassan adja vissza a meleget. Kattints a számokra a metszeten.</p>
+    <p class="lead">A cserépkályha rövid, forró tűzzel tölti fel a tömegét, aztán órákon át lassan adja vissza a meleget. Kattints a számokra a metszeten, aztán kövesd végig a füstöt a járatokban.</p>
   </header>
   <section class="cut grid" aria-label="Metszet">
     <div class="cut-draw"><svg viewBox="0 0 600 700" role="group" aria-label="A cserépkályha metszete öt kattintható ponttal">
@@ -61,8 +61,45 @@
       <p class="num">01</p>
       <h2>Tűztér</h2>
       <p class="desc"></p>
-      <button class="btn" type="button" data-smoke>Lásd a füst útját <span aria-hidden="true">→</span></button>
+      <a class="btn ghost" href="#follow-title">Kövesd a füst útját <span aria-hidden="true">↓</span></a>
       <div class="cut-list"><button type="button" aria-pressed="false"><span>1</span><span>Tűztér</span></button><button type="button" aria-pressed="false"><span>2</span><span>Füstjáratok</span></button><button type="button" aria-pressed="false"><span>3</span><span>Hőtároló test</span></button><button type="button" aria-pressed="false"><span>4</span><span>Csempefelület</span></button><button type="button" aria-pressed="false"><span>5</span><span>Kéménybekötés és égési levegő</span></button></div>
+    </div>
+  </section>
+
+  <section class="follow" aria-labelledby="follow-title">
+    <div class="follow-grid">
+      <div class="follow-stage"><svg viewBox="0 0 360 560" class="follow-svg" role="img" aria-label="A kályha metszete: a füst öt fordulón át kanyarog a tűztértől a kéményig.">
+  <defs>
+    <pattern id="fbrick" width="24" height="12" patternUnits="userSpaceOnUse"><rect width="24" height="12" fill="#B9825A"/><path d="M0 11.5H24M12 0V6M0 6H24" stroke="#8E5E3E" stroke-width="1" fill="none"/></pattern>
+    <radialGradient id="puffg"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="currentColor" stop-opacity=".9"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+    <linearGradient id="flameg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F2B270"/><stop offset=".6" stop-color="#E8924A"/><stop offset="1" stop-color="#B0102A" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="20" y="500" width="320" height="34" fill="#2B2622"/>
+  <rect x="40" y="40" width="280" height="460" fill="#243F36"/>
+  <g stroke="#1A2E28" stroke-width="2" fill="none"><path d="M40 100H320"/><path d="M40 160H320"/><path d="M40 220H320"/><path d="M40 280H320"/><path d="M40 340H320"/><path d="M40 400H320"/><path d="M40 460H320"/><path d="M100 40V500"/><path d="M160 40V500"/><path d="M220 40V500"/><path d="M280 40V500"/></g>
+  <rect x="60" y="60" width="240" height="420" fill="#2A1C14"/>
+  <rect x="52" y="52" width="8" height="436" fill="url(#fbrick)"/><rect x="300" y="52" width="8" height="436" fill="url(#fbrick)"/>
+  <rect x="60" y="346" width="240" height="134" fill="#1D140F"/>
+  <g class="flame"><path d="M150 478C142 440 168 432 160 400C186 414 192 440 186 462C198 448 200 432 196 418C220 440 222 462 210 478Z" fill="url(#flameg)"/><path d="M176 478C174 456 188 448 184 430C200 446 202 462 196 478Z" fill="#FFD9A0" opacity=".8"/></g>
+  <path d="M110 486h140" stroke="#5E5750" stroke-width="6"/>
+  <g class="baf" data-b="0"><rect x="60" y="334" width="190" height="12" rx="2" fill="url(#fbrick)"/><rect class="glow" x="60" y="334" width="190" height="12" rx="2"/></g><g class="baf" data-b="1"><rect x="110" y="274" width="190" height="12" rx="2" fill="url(#fbrick)"/><rect class="glow" x="110" y="274" width="190" height="12" rx="2"/></g><g class="baf" data-b="2"><rect x="60" y="214" width="190" height="12" rx="2" fill="url(#fbrick)"/><rect class="glow" x="60" y="214" width="190" height="12" rx="2"/></g><g class="baf" data-b="3"><rect x="110" y="154" width="190" height="12" rx="2" fill="url(#fbrick)"/><rect class="glow" x="110" y="154" width="190" height="12" rx="2"/></g><g class="baf" data-b="4"><rect x="60" y="94" width="190" height="12" rx="2" fill="url(#fbrick)"/><rect class="glow" x="60" y="94" width="190" height="12" rx="2"/></g>
+  <rect x="326" y="0" width="24" height="500" fill="#4A433D"/><rect x="300" y="64" width="40" height="16" fill="#4A433D"/>
+  <path class="trail-bg" d="M180 420 L180 372 L276 372 L276 312 L84 312 L84 252 L276 252 L276 192 L84 192 L84 132 L276 132 L276 72 L338 72 L338 8"/>
+  <path class="trail" d="M180 420 L180 372 L276 372 L276 312 L84 312 L84 252 L276 252 L276 192 L84 192 L84 132 L276 132 L276 72 L338 72 L338 8"/>
+  <g class="puff" tabindex="0" role="slider" aria-label="Füst helyzete" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><circle r="30" fill="transparent"/><circle class="puff-c" r="16" fill="url(#puffg)"/></g>
+  <text class="exit-t" x="318" y="30" text-anchor="end"></text>
+</svg></div>
+      <div class="follow-panel">
+        <p class="label">Játék</p>
+        <h2 class="h2" id="follow-title">Kövesd<br><em>a füstöt.</em></h2>
+        <p class="follow-sub">Húzd a lángot a járatban, vagy a csúszkát. Figyeld, mennyi hő marad a kályhában.</p>
+        <div class="follow-figs"><div><span>A füst</span><b data-ft>900 °C</b></div><div><span>A kályhában maradt</span><b data-fk>0%</b></div></div>
+        <div class="follow-bar" aria-hidden="true"><i data-fbar></i></div>
+        <p class="follow-fact" data-ffact aria-live="polite"></p>
+        <label class="sr-only" for="follow-range">A füst útja</label>
+        <input class="big-range" id="follow-range" type="range" min="0" max="1000" step="1" value="0">
+        <button class="btn" type="button" data-fplay>Indítsd el <span aria-hidden="true">▶</span></button>
+      </div>
     </div>
   </section>
   <section class="compare" aria-labelledby="cmp-title">
@@ -90,7 +127,7 @@
     <div class="sources"><h2>Forrás</h2><ul><li><a href="https://www.penzcentrum.hu/hellovidek/20220113/a-videki-elittol-a-legszegenyebbekig-orult-sokan-futenek-vele-nem-mindegy-mire-adsz-ki-milliokat-1163857" rel="noopener">Pénzcentrum, 2022 (a MACSOI titkárának nyilatkozata)</a></li></ul></div>
   </section>
 </div>
-<section class="issue-foot" aria-labelledby="issue-foot-title">
+<div class="wrap"><a class="next-ch big" href="../../tudastar/ot-szabaly/"><span>Következő fejezet · III.</span><b>Öt szabály a helyes fűtéshez</b><i>Öt kártya és egy rövid kvíz.</i><span class="arr" aria-hidden="true">→</span></a></div><section class="issue-foot" aria-labelledby="issue-foot-title">
   <div class="wrap grid">
     <p class="label ink" style="grid-column:1 / 5; margin-top:8px" id="issue-foot-title">Ebben a számban</p>
     <ul class="issue-list" style="grid-column:5 / 13"><li><a href="../../tudastar/a-palotatol-a-paraszthazig/"><span class="n">I.</span><span class="t">A palotától a parasztházig</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="../../tudastar/hogyan-mukodik/" aria-current="page"><span class="n">II.</span><span class="t">Hogyan működik a cserépkályha?</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="../../tudastar/ot-szabaly/"><span class="n">III.</span><span class="t">Öt szabály a helyes fűtéshez</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="../../csempetar/"><span class="n">IV.</span><span class="t">Csempetár</span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="../../tanoncnaplo/"><span class="n">V.</span><span class="t">Tanoncnapló</span><span class="arr" aria-hidden="true">→</span></a></li></ul>

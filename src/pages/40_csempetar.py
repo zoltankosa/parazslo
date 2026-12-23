@@ -104,7 +104,7 @@ def build(g):
   <script type="application/json" id="game-data">{json.dumps(game, ensure_ascii=False)}</script>
 </section>
 <div class="wrap"><div class="sources"><h2>Képek</h2><p class="cap">A csempefotók a Wikimedia Commonsból valók, a fotósok nevével és licencével (a nagy nézetben a forrásra is kattinthatsz). A mintakönyv táblái közkincsek.</p></div>
-<p style="margin-top:40px"><a class="next-ch" href="{{P}}galeria/"><span>Következő fejezet</span><b>Galéria: mai kályhák</b>{g['ARROW']}</a></p></div>
+<p style="margin-top:40px"><a class="next-ch big" href="{{P}}galeria/"><span>Következő fejezet</span><b>Galéria: mai kályhák</b>{g['ARROW']}</a></p></div>
 <div class="viewer" role="dialog" aria-modal="true" aria-label="Csempe nagyban">
   <div class="v-stage"><img src="" alt=""></div>
   <div class="v-side">
