@@ -97,16 +97,17 @@ function init(host, FIRE) {
   const cHot = new THREE.Color(0xffa04a), cCool = new THREE.Color(0x8a8078);
   // kémény és füstcső
   const chimney = new THREE.Group(); root.add(chimney);
-  const chH = TOP + 0.45, chX = W / 2 + 0.5, chZ = -D / 2 - 0.12;
+  const chH = TOP + 0.45, chX = W / 2 + 0.42, chZ = -0.12;
   const chTex = makeBrickTexture(); chTex.wrapS = chTex.wrapT = THREE.RepeatWrapping; chTex.repeat.set(1, 6);
   const chMat = new THREE.MeshStandardMaterial({ map: chTex, roughness: 0.92 });
   const stack = mesh(new THREE.BoxGeometry(0.42, chH, 0.42), chMat); stack.position.set(chX, chH / 2, chZ); chimney.add(stack);
+  const clean = mesh(new THREE.BoxGeometry(0.16, 0.2, 0.02), iron); clean.position.set(chX, 0.45, chZ + 0.215); chimney.add(clean);
   const cap = mesh(new THREE.BoxGeometry(0.5, 0.06, 0.5), stone); cap.position.set(chX, chH + 0.03, chZ); chimney.add(cap);
   const pipeR = 0.065;
-  const up = mesh(new THREE.CylinderGeometry(pipeR, pipeR, 0.22, 24), iron); up.position.set(0.15, TOP + 0.17 + 0.11, chZ + 0.02); chimney.add(up);
-  const elbow = mesh(new THREE.SphereGeometry(pipeR, 24, 12), iron); elbow.position.set(0.15, TOP + 0.39, chZ + 0.02); chimney.add(elbow);
-  const run = chX - 0.21 - 0.15; const horiz = mesh(new THREE.CylinderGeometry(pipeR, pipeR, run, 24), iron); horiz.rotation.z = Math.PI / 2; horiz.position.set(0.15 + run / 2, TOP + 0.39, chZ + 0.02); chimney.add(horiz);
-  const collar = mesh(new THREE.CylinderGeometry(pipeR + 0.015, pipeR + 0.015, 0.03, 24), iron); collar.rotation.z = Math.PI / 2; collar.position.set(chX - 0.22, TOP + 0.39, chZ + 0.02); chimney.add(collar);
+  const up = mesh(new THREE.CylinderGeometry(pipeR, pipeR, 0.22, 24), iron); up.position.set(0.18, TOP + 0.16 + 0.11, chZ); chimney.add(up);
+  const elbow = mesh(new THREE.SphereGeometry(pipeR, 24, 12), iron); elbow.position.set(0.18, TOP + 0.38, chZ); chimney.add(elbow);
+  const run = chX - 0.21 - 0.18; const horiz = mesh(new THREE.CylinderGeometry(pipeR, pipeR, run, 24), iron); horiz.rotation.z = Math.PI / 2; horiz.position.set(0.18 + run / 2, TOP + 0.38, chZ); chimney.add(horiz);
+  const collar = mesh(new THREE.CylinderGeometry(pipeR + 0.015, pipeR + 0.015, 0.03, 24), iron); collar.rotation.z = Math.PI / 2; collar.position.set(chX - 0.22, TOP + 0.38, chZ); chimney.add(collar);
   const smokeTex = makeDotTexture(true), puffs = [];
   for (let k = 0; k < 10; k++) { const m = new THREE.SpriteMaterial({ map: smokeTex, transparent: true, depthWrite: false, opacity: 0, color: 0x9a928a }); const sp = new THREE.Sprite(m); sp.userData.u = k / 10; root.add(sp); puffs.push(sp); }
 
@@ -165,9 +166,16 @@ function init(host, FIRE) {
 
   // párkány
   const crown = new THREE.Group(); root.add(crown);
-  const c1 = mesh(new RoundedBoxGeometry(W + 0.04, 0.05, D + 0.04, 2, 0.01), glazeDark); c1.position.y = TOP + 0.025; crown.add(c1);
-  const c2 = mesh(new RoundedBoxGeometry(W + 0.14, 0.08, D + 0.14, 3, 0.02), glaze); c2.position.y = TOP + 0.09; crown.add(c2);
-  const c3 = mesh(new RoundedBoxGeometry(W + 0.08, 0.04, D + 0.08, 2, 0.01), glazeDark); c3.position.y = TOP + 0.15; crown.add(c3);
+  // öntött párkány: egyetlen tagolt profil, körbefuttatva
+  const crownMat = new THREE.MeshPhysicalMaterial({ color: 0x2c4d42, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.1, flatShading: true });
+  const hw = W / 2, prof = [];
+  const addP = (dx, y) => prof.push(new THREE.Vector2((hw + dx) * Math.SQRT2, y));
+  addP(-0.02, 0); addP(0.012, 0); addP(0.012, 0.035);
+  for (let k = 0; k <= 8; k++) { const a = k / 8; addP(0.012 + 0.05 * (1 - Math.cos(a * Math.PI / 2)), 0.035 + 0.045 * Math.sin(a * Math.PI / 2)); }
+  for (let k = 0; k <= 8; k++) { const a = k / 8 * Math.PI; addP(0.062 + 0.022 * Math.sin(a), 0.08 + 0.04 * (1 - Math.cos(a)) / 2); }
+  addP(0.05, 0.13); addP(0.05, 0.15); addP(0.03, 0.165); prof.push(new THREE.Vector2(0, 0.165));
+  const cg = new THREE.LatheGeometry(prof, 4, Math.PI / 4); cg.scale(1, 1, D / W);
+  const cornice = mesh(cg, crownMat); cornice.position.y = TOP; crown.add(cornice);
 
   // tervrajz: szaggatott körvonal az induláshoz
   const bpMat = new THREE.LineDashedMaterial({ color: 0xf2a65a, dashSize: 0.04, gapSize: 0.035, transparent: true, opacity: 0.8 });
@@ -201,7 +209,7 @@ function init(host, FIRE) {
 
   // lépések (a home.js szólítja meg)
   const LBL = ['Lábazat', 'Tűztér · samott', 'Füstjárat · terelőlapok', 'Mázas csempék', 'Öntöttvas ajtó', 'Párkány', 'Füstcső és kémény'];
-  const ANCHOR = [[0.5, 0.07, 0.45], [0.1, 0.35, 0.25], [0.15, 1.1, 0.1], [0.5, 1.1, 0.4], [0.2, 0.4, 0.42], [0.55, 2.0, 0.45], [0.95, 2.3, -0.5]];
+  const ANCHOR = [[0.5, 0.07, 0.45], [0.1, 0.35, 0.25], [0.15, 1.1, 0.1], [0.5, 1.1, 0.4], [0.2, 0.4, 0.42], [0.55, 2.0, 0.45], [0.92, 1.5, 0.1]];
   let lblIdx = -1, lblT = 0;
   function step(i) {
     if (i === 0) goal.base = 1;
@@ -238,7 +246,7 @@ function init(host, FIRE) {
     if (running) return; running = true;
     const tick = t => {
       if (!visible) { running = false; return; }
-      const dt = Math.min(0.05, (t - last) / 1000); last = t;
+      const dt = Math.max(0, Math.min(0.05, (t - last) / 1000)) || 0; last = t;
       const sp = reduce ? 1000 : 5;
       st.base = approach(st.base, goal.base, dt, sp);
       for (let i = 0; i < 3; i++) st.seg[i] = approach(st.seg[i], goal.seg[i], dt, sp * 0.8);
@@ -261,18 +269,18 @@ function init(host, FIRE) {
         fireLight.intensity = fl * 2.2 * flick + fstate.core * 0.3; glass.emissiveIntensity = fl * 0.35 * flick;
         logMat.emissiveIntensity = Math.max(fl * 0.4, fstate.core * 0.25);
         brick.emissive.setRGB(1, 0.35, 0.1); brick.emissiveIntensity = fstate.core * 0.45;
-        glaze.emissive.setRGB(0.9, 0.35, 0.1); glaze.emissiveIntensity = fstate.heat * 0.07; glazeDark.emissive.copy(glaze.emissive); glazeDark.emissiveIntensity = glaze.emissiveIntensity;
+        glaze.emissive.setRGB(0.9, 0.35, 0.1); glaze.emissiveIntensity = fstate.heat * 0.07; glazeDark.emissive.copy(glaze.emissive); glazeDark.emissiveIntensity = glaze.emissiveIntensity; crownMat.emissive.copy(glaze.emissive); crownMat.emissiveIntensity = glaze.emissiveIntensity;
       }
       // füst-részecskék a járatban, füst a kéményből
       const fFl = fstate.flame || 0, fCo = fstate.core || 0;
       const flowVis = FIRE ? Math.min(1, fFl * 1.3 + fCo * 0.3) : ease(st.flue);
       const sp2 = FIRE ? 0.6 + fFl : 1;
       parts.forEach(pp => {
-        pp.userData.u = (pp.userData.u + dt * pp.userData.sp * sp2) % 1; const u = pp.userData.u;
+        let u = (pp.userData.u + dt * pp.userData.sp * sp2) % 1; if (!(u >= 0 && u < 1)) u = 0; pp.userData.u = u;
         pp.position.copy(curve.getPointAt(u)); pp.position.y += pp.userData.j; pp.position.z += pp.userData.j; pp.material.color.copy(cHot).lerp(cCool, u); pp.material.opacity = flowVis * (u < 0.06 ? u / 0.06 : u > 0.92 ? (1 - u) / 0.08 : 1) * (0.9 - u * 0.4); pp.scale.setScalar(0.035 + u * 0.035);
       });
       const smokeVis = FIRE ? Math.min(1, fFl * (fstate.wet ? 1.6 : 0.6)) : 0;
-      puffs.forEach(pf => { pf.userData.u = (pf.userData.u + dt * 0.25) % 1; const u = pf.userData.u; pf.position.set(chX + u * 0.25, chH + 0.08 + u * 0.9, chZ); pf.scale.setScalar(0.15 + u * 0.5); pf.material.opacity = smokeVis * Math.sin(u * Math.PI) * 0.55; pf.material.color.set(fstate.wet ? 0x6e665e : 0xa49c94); });
+      puffs.forEach(pf => { let u = (pf.userData.u + dt * 0.25) % 1; if (!(u >= 0 && u < 1)) u = 0; pf.userData.u = u; pf.position.set(chX + u * 0.25, chH + 0.08 + u * 0.9, chZ); pf.scale.setScalar(0.15 + u * 0.5); pf.material.opacity = smokeVis * Math.sin(u * Math.PI) * 0.55; pf.material.color.set(fstate.wet ? 0x6e665e : 0xa49c94); });
       az = approach(az, azGoal, dt, 6); rad = approach(rad, radGoal, dt, 2.5); target.lerp(tgtGoal, Math.min(1, dt * 2.5));
       camera.position.set(target.x + rad * Math.sin(az) * Math.cos(el), target.y + rad * Math.sin(el) + 0.25, target.z + rad * Math.cos(az) * Math.cos(el));
       camera.lookAt(target);
