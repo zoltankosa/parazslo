@@ -151,3 +151,4 @@ ul,ol{ padding:0; list-style:none; }
 .fz-bar{ display:block; height:4px; background:var(--line); }
 .fz-bar i{ display:block; height:100%; background:linear-gradient(90deg,#B0102A,#E8924A); transition:width .6s; }
 .fz-t{ display:block; margin-top:10px; font-size:13px; color:var(--grey); }
+@media (max-width:900px){ .to-top{ display:none; } }

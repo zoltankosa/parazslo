@@ -22,8 +22,8 @@ def build(g):
     <rect class="part" data-part="4" x="150" y="80" width="300" height="560" stroke-width="10" stroke="#2F5246"/>
     <g class="part" data-part="4" stroke="#C9D3CD" stroke-width=".8" opacity=".9">{SVG_TILES}</g>
     <rect class="part" data-part="3" x="170" y="100" width="260" height="520" fill="#EFE3C8" stroke="#8A7A62"/>
-    <path class="part" data-part="2" d="M190 250H380M220 200H410M190 150H380" stroke="#161412" stroke-width="10"/>
-    <path class="part" data-part="2" d="M190 470H380M220 420H410M190 370H380M220 320H410" stroke="#161412" stroke-width="10"/>
+    <path class="part" data-part="2" d="M190 250H380M220 200H410M190 150H380" stroke="#B9825A" stroke-width="10" stroke-linecap="round"/>
+    <path class="part" data-part="2" d="M190 470H380M220 420H410M190 370H380M220 320H410" stroke="#B9825A" stroke-width="10" stroke-linecap="round"/>
     <rect class="part" data-part="1" x="210" y="510" width="180" height="110" fill="#2A1F18" stroke="#161412"/>
     <path d="M262 616C258 588 278 580 274 556C292 568 296 588 292 604C300 594 302 584 300 574C316 590 320 606 312 616Z" fill="#E8924A" stroke="none"/>
     <path d="M296 616C294 600 304 594 302 582C312 592 314 604 310 616Z" fill="#F2B270" stroke="none"/>
