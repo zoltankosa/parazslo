@@ -169,3 +169,10 @@ table.cmp tbody th{ font-weight:400; color:var(--grey); }
 .gallery figure{ break-inside:avoid; margin-bottom:24px; }
 .gallery img{ width:100%; height:auto; background:var(--line); }
 .gallery figcaption{ margin-top:8px; }
+@media (max-width:600px){
+  .article-body h2{ font-size:28px; margin-top:56px; }
+  .cut-panel .num,.face .num{ font-size:48px; }
+  .cut-panel h2{ font-size:28px; }
+  .intro{ font-size:19px; }
+  .entry .ti{ font-size:21px; }
+}

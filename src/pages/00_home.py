@@ -28,9 +28,12 @@ def build(g):
     ticks = ''.join(f'<button type="button" style="left:{i*20}%" data-i="{i}"><b>{y}</b><span>{place}</span></button>' for i, (y, place, *_r) in enumerate(STOPS))
     QUEST = ['Lábazat', 'Samott mag', 'Csempék', 'Ajtó', 'Párkány', 'Fa', 'Gyújtás', 'Egy nap']
     quest = ''.join(f'<li data-q="{i}"><span class="q-n">{i+1}</span><span class="q-t">{t}</span><span class="q-c" aria-hidden="true">✓</span></li>' for i, t in enumerate(QUEST))
-    GL = [('zold', 'Zöld', '#2F5246'), ('feher', 'Fehér', '#E6DFD2'), ('kobalt', 'Kobalt', '#243D6B'), ('okker', 'Okker', '#B98A3E')]
-    swatches = ''.join(f'<button type="button" class="sw" data-glaze="{k}" aria-pressed="{"true" if k == "zold" else "false"}" style="--c:{c}"><span></span>{n}</button>' for k, n, c in GL)
-    WOODS = [('szaraz', 'Száraz bükk', '2 nyár száradt'), ('friss', 'Frissen vágott fa', 'tavaly ősszel vágták'), ('festett', 'Régi festett deszka', 'egy kidobott ablakkeret')]
+    GL = [('Zöld', '#2F5246'), ('Fehér', '#E4DCCB'), ('Kobalt', '#26406E'), ('Okker', '#B8873A'), ('Bordó', '#6B2430')]
+    swatches = ''.join(f'<button type="button" class="sw" data-c="{c}" data-n="{n}" aria-pressed="{"true" if i == 0 else "false"}" aria-label="{n} máz" style="--c:{c}"><span></span></button>' for i, (n, c) in enumerate(GL))
+    import importlib.util as _iu, pathlib as _pl
+    _sp = _iu.spec_from_file_location('stove_svg', _pl.Path(__file__).parent.parent / 'stove_svg.py'); _m = _iu.module_from_spec(_sp); _sp.loader.exec_module(_m)
+    stove = _m.svg()
+    WOODS = [('szaraz', 'Száraz bükk', 'két nyáron át száradt'), ('friss', 'Friss fa', 'ősszel vágták'), ('festett', 'Festett deszka', 'régi ablakkeret')]
     woods = ''.join(f'<button type="button" class="wood" data-wood="{k}"><span class="wn">{n}</span><span class="wd">{d}</span></button>' for k, n, d in WOODS)
     stops = ''.join(
         f'<div class="stop{" on" if i == 1 else ""}" aria-hidden="{"false" if i == 1 else "true"}"><p class="meta">0{i+1} / 06 · {place}</p><p class="year">{y}</p><p class="txt">{t}</p></div>'
@@ -113,73 +116,27 @@ def build(g):
       <p class="label amber">II. felvonás · Műhely</p>
       <div class="act2-title">
         <h2 class="h2" id="act2-title">Rakd össze,<br><em>aztán gyújts be.</em></h2>
-        <p class="sub">Nyolc lépés egy saját kályháig. Nem kell sietni, a kályha sem siet.</p>
+        <p class="sub">A kályhát te építed: koppints a helyére minden résznek. Nem kell sietni, a kályha sem siet.</p>
       </div>
     </div>
-    <div class="act2-row grid">
+    <div class="ws grid">
       <ol class="quest" aria-label="Lépések">{quest}</ol>
-      <div class="act2-stove">
-        <p class="mini-step" aria-hidden="true"><span data-mini>1 / 8</span></p>
-        <div class="stove-fit">
-          <div class="stove" data-glaze="zold">
-            <div class="s-halo" aria-hidden="true"></div>
-            <div class="s-smoke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="part s-core" data-part="1"><svg aria-hidden="true" width="280" height="524" viewBox="0 0 280 524" fill="none"><rect x="70" y="384" width="140" height="120" fill="#2A1F18"/><path d="M40 360H240M40 270H240M40 180H240M40 90H240" stroke="#3B2D22" stroke-width="10"/><path d="M140 384V368C140 340 220 340 220 316V300C220 280 60 280 60 250V226C60 206 220 206 220 176V150C220 128 60 128 60 100V60C60 40 140 36 140 0" stroke="#F2A65A" stroke-width="2" stroke-dasharray="6 8" opacity=".8"/></svg><p>Samott mag · füstjáratok</p></div>
-            <div class="part s-base" data-part="0"></div>
-            <div class="part s-tiles" data-part="2">{rows}</div>
-            <div class="s-warm" aria-hidden="true"></div>
-            <div class="part s-door" data-part="3"><div class="win"><video src="{{P}}assets/video/tuz-hatter.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="logs" aria-hidden="true"></span></div></div>
-            <div class="part s-crown" data-part="4"><i></i><b></b></div>
-            <button class="ghost" type="button" aria-label="Következő elem lerakása"><span></span></button>
+      <div class="ws-stage"><div class="stove" data-step="0" style="color:#2F5246">{stove}</div></div>
+      <div class="ws-panel">
+        <p class="ws-step" aria-hidden="true"><b data-n>1</b> / 8 · <span data-name>Lábazat</span></p>
+        <p class="ws-say" data-say aria-live="polite"></p>
+        <div class="ws-ctrl">
+          <button class="act-btn" type="button" data-act><span data-actlabel>Lerakom</span></button>
+          <div class="palette" role="group" aria-label="Máz színe" hidden>{swatches}</div>
+          <div class="woods" role="group" aria-label="Tűzifa" hidden>{woods}</div>
+          <button class="hold" type="button" data-hold hidden><svg class="ring" aria-hidden="true" viewBox="0 0 56 56"><circle cx="28" cy="28" r="25"/><circle class="prog" cx="28" cy="28" r="25"/></svg><span>Tartsd lenyomva</span></button>
+          <div class="time" hidden>
+            <dl class="figs"><div><dt>Eltelt idő</dt><dd data-hours>0 óra</dd></div><div><dt>Csempe felszíne</dt><dd data-temp>20 °C</dd></div></dl>
+            <label class="time-lbl" for="time-range">Húzd az órát</label>
+            <input id="time-range" type="range" min="0" max="24" step="0.25" value="0">
+            <svg class="chart" aria-hidden="true" viewBox="0 0 320 120"><path d="M0 110H320" stroke="rgba(239,230,216,.18)"/><polyline data-curve-all fill="none" stroke="rgba(242,166,90,.3)" stroke-width="1.2" points="0,110"/><polyline data-curve fill="none" stroke="#F2A65A" stroke-width="2.2" points="0,110"/><circle data-dot r="4" cx="0" cy="110" fill="#F7EFE3"/></svg>
           </div>
-        </div>
-      </div>
-      <div class="console" aria-live="polite">
-        <div class="panel" data-panel="build">
-          <p class="step-no" data-stepno>1 / 8</p>
-          <h3 class="step-title" data-steptitle>Lábazat</h3>
-          <p class="step-txt" data-steptxt></p>
-          <button class="act-btn" type="button" data-build><span data-buildlabel>Rakd le</span> <span class="arr" aria-hidden="true">↓</span></button>
-          <button class="quiet" type="button" data-buildall>Építsd fel egyszerre</button>
-          <div class="glaze" role="group" aria-label="Máz színe">
-            <p class="mini-label">Máz</p>
-            {swatches}
-          </div>
-        </div>
-        <div class="panel" data-panel="wood" hidden>
-          <p class="step-no">6 / 8</p>
-          <h3 class="step-title">Mivel fűtesz?</h3>
-          <p class="step-txt">Válassz fát. Az egyik nem fér be a kályhába.</p>
-          <div class="woods">{woods}</div>
-          <p class="say" data-woodsay></p>
-        </div>
-        <div class="panel" data-panel="light" hidden>
-          <p class="step-no">7 / 8</p>
-          <h3 class="step-title">Gyújtsd be</h3>
-          <p class="step-txt">Felülről gyújts, nyitott levegővel. Tartsd lenyomva a gombot, amíg a gyufa lángra kap.</p>
-          <button class="hold" type="button" data-hold><svg class="ring" aria-hidden="true" viewBox="0 0 56 56"><circle cx="28" cy="28" r="25"/><circle class="prog" cx="28" cy="28" r="25"/></svg><svg class="match" aria-hidden="true" width="16" height="20" viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 1C9 5 13 7 13 11.5C13 15 10.3 17 7 17C3.7 17 1 15 1 11.5C1 9 2.5 7.5 3.5 6.5C3.8 8.5 5 9.5 6 9.5C5 6.5 5.5 3.5 7 1Z"/></svg><span>Tartsd lenyomva</span></button>
-          <p class="say" data-holdsay></p>
-        </div>
-        <div class="panel" data-panel="time" hidden>
-          <p class="step-no">8 / 8</p>
-          <h3 class="step-title">Egy nap a kályhával</h3>
-          <dl class="figs">
-            <div><dt>Eltelt idő</dt><dd data-hours>0 óra</dd></div>
-            <div><dt>Csempe felszíne</dt><dd data-temp>20 °C</dd></div>
-          </dl>
-          <svg class="chart" role="img" aria-label="A csempe hőmérséklete 24 órán át, szemléltető görbe" viewBox="0 0 320 180">
-            <path d="M0 160H320M0 100H320M0 40H320" stroke="rgba(239,230,216,.12)"/>
-            <g fill="#8F8372" font-size="10" font-family="Inter Tight, Arial"><text x="0" y="176">0 óra</text><text x="152" y="176">12</text><text x="302" y="176">24</text><text x="0" y="34">70 °C</text></g>
-            <polyline data-curve-ref points="0,160" fill="none" stroke="rgba(239,230,216,.28)" stroke-width="1" stroke-dasharray="3 4"/>
-            <polyline data-curve-all points="0,160" fill="none" stroke="rgba(242,166,90,.35)" stroke-width="1"/>
-            <polyline data-curve points="0,160" fill="none" stroke="#F2A65A" stroke-width="2.2"/>
-            <circle data-dot cx="0" cy="160" r="4.5" fill="#F7EFE3"/>
-          </svg>
-          <label class="time-lbl" for="time-range">Húzd az órát</label>
-          <input id="time-range" class="time" type="range" min="0" max="24" step="0.25" value="0">
-          <p class="say" data-status></p>
           <div class="result" data-result hidden></div>
-          <p class="note">Szemléltető görbe, nem mérés.</p>
         </div>
       </div>
     </div>
