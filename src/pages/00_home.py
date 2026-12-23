@@ -30,7 +30,7 @@ def build(g):
     ISSUE, ARROW, header = g['ISSUE'], g['ARROW'], g['header']
     _items = [x for x in ISSUE if not x[2].startswith('tudastar/a-palotatol')]
     contents = ''.join(
-        f'<li><a href="{{P}}{h}"><span class="n">{["I.", "II.", "III.", "IV.", "V."][k]}</span><span><span class="t">{t}</span><span class="tease">{tz}</span></span>{ARROW}</a></li>'
+        f'<li><a href="{{P}}{h}"><span class="n">·</span><span><span class="t">{t}</span><span class="tease">{tz}</span></span>{ARROW}</a></li>'
         for k, (n, t, h, tz) in enumerate(_items))
     quote = '<p class="hero-quote">„Kályhás tanonc vagyok. Ezt a füzetet azért írom, hogy amit a mesterségről tanulok, ne csak az enyém legyen.” <span>— Zoltán</span></p>'
 
@@ -79,30 +79,19 @@ def build(g):
     {header('{P}', True)}
     <div class="hero-body grid">
       <div class="hero-main">
-        <p class="label amber">Füzetek a cserépkályháról · I. szám · 2026 tél</p>
-        <h1 class="h1" id="hero-title">Hatszáz év<br><em>melegség.</em></h1>
-        <p class="lead">Királyi paloták dísze volt, aztán a parasztházak szíve lett. Kalauz egy tárgyhoz, amely lassan ad, és sokáig emlékezik.</p>
-      </div>
-      <div class="hero-side">
-        <p class="contents-label">Ebben a számban</p>
-        <ul class="contents">{contents}</ul>
-        {quote}
+        <p class="label amber">Egy kályhás tanonc füzete · 2026 tél</p>
+        <h1 class="h1" id="hero-title">Miért fűt<br><em>még másnap is?</em></h1>
+        <p class="lead">A cserépkályha egyszer, rövid tűzzel kap meleget, aztán egy egész napon át adja vissza. Négy fejezetben járunk utána: honnan jön, miből áll, hogyan működik, és milyen szép lehet.</p>
+        <a class="hero-go" href="#hatszaz-ev">Járjunk utána <span aria-hidden="true">↓</span></a>
       </div>
     </div>
-  </div>
-</section>
-<section class="hero-below on-dark" aria-label="Ebben a számban">
-  <div class="wrap">
-    <p class="contents-label">Ebben a számban</p>
-    <ul class="contents">{contents}</ul>
-    {quote}
   </div>
 </section>
 
 <section class="act1" id="hatszaz-ev" aria-labelledby="act1-title">
   <div class="wrap">
     <div class="act-head grid">
-      <p class="label ink">I. felvonás · Hatszáz év</p>
+      <p class="label ink">I. fejezet · Honnan jön</p>
       <div class="act1-title"><h2 class="h2" id="act1-title">Hatszáz év,<br><em>hét kép.</em></h2><p class="sub">Lapozz végig a kályha történetén. Minden kép a saját korából való.</p></div>
     </div>
   </div>
@@ -115,14 +104,14 @@ def build(g):
       <div class="era-line" role="group" aria-label="Évszámok"><span class="era-fill"></span>{dots}</div>
       <button class="era-arrow" type="button" data-next aria-label="Következő korszak">→</button>
     </div>
-    <a class="link act1-more" href="{{P}}tudastar/a-palotatol-a-paraszthazig/">A teljes történet {ARROW}</a>
+    <div class="handoff"><p>Hatszáz év alatt sok minden változott a kályhán. Ami nem: belül ugyanaz a gondolat. Nézzük meg, mi van a csempék mögött.</p><a class="hand-btn" href="#kalyha">II. Miből áll <span aria-hidden="true">↓</span></a><a class="link" href="{{P}}tudastar/a-palotatol-a-paraszthazig/">A teljes történet {ARROW}</a></div>
   </div>
 </section>
 
 <section class="act2 on-dark" id="kalyha" aria-labelledby="act2-title">
   <div class="wrap act2-in">
     <div class="act-head grid">
-      <p class="label amber">II. felvonás · Műhely</p>
+      <p class="label amber">II. fejezet · Miből áll</p>
       <div class="act2-title">
         <h2 class="h2" id="act2-title">Koppints,<br><em>és felépül.</em></h2>
         <p class="sub">Minden koppintás egy új rész. Közben megtudod, miből áll a cserépkályha, és miért fűt még másnap is.</p>
@@ -145,10 +134,10 @@ def build(g):
   <div class="act3-glow" aria-hidden="true"></div><div class="flash" aria-hidden="true"></div>
   <div class="wrap act2-in">
     <div class="act-head grid">
-      <p class="label amber">III. felvonás · Tűz</p>
+      <p class="label amber">III. fejezet · Hogyan működik</p>
       <div class="act2-title">
-        <h2 class="h2" id="act3-title">Gyújts be,<br><em>és várj.</em></h2>
-        <p class="sub">Válassz fát, gyújtsd meg, aztán lépkedj végig a napon óráról órára. A cserépkályha a tűz után kezd igazán fűteni.</p>
+        <h2 class="h2" id="act3-title">Gyújts be,<br><em>és figyeld a hőt.</em></h2>
+        <p class="sub">Itt a válasz a kérdésre. Válassz fát, gyújtsd meg, aztán lépkedj végig a napon óráról órára, és nézd, hogyan vándorol a hő a tűztől a magon át a csempékig.</p>
       </div>
     </div>
     <div class="ws grid">
@@ -173,37 +162,51 @@ def build(g):
           </svg>
           <label class="big-lbl" for="time-range">Lépj óráról órára</label>
           <input class="big-range" id="time-range" type="range" min="0" max="24" step="1" value="0">
+          <button class="linkbtn" type="button" data-fxray aria-pressed="false">Nézz bele: hol van most a hő?</button>
           <div class="result" data-result hidden></div>
         </div>
       </div>
     </div>
-    <div class="act2-foot">
-      <a class="link" href="{{P}}tudastar/hogyan-mukodik/">Hogyan működik valójában? {ARROW}</a>
-      <a class="link" href="{{P}}tudastar/ot-szabaly/">Öt szabály a helyes fűtéshez {ARROW}</a>
+    <div class="handoff on-dark"><p>Ezért fűt még másnap is: a rövid, forró tűz a tömegbe kerül, és a csempék órákon át lassan adják vissza. Ennyit tud. De milyen szép lehet?</p><a class="hand-btn" href="#csempe">IV. Milyen szép lehet <span aria-hidden="true">↓</span></a><a class="link" href="{{P}}tudastar/ot-szabaly/">Öt szabály a helyes fűtéshez {ARROW}</a></div>
+  </div>
+</section>
+
+<section class="ch4" id="csempe" aria-labelledby="ch4-title">
+  <div class="wrap">
+    <div class="act-head grid">
+      <p class="label ink">IV. fejezet · Milyen szép lehet</p>
+      <div class="act1-title"><h2 class="h2" id="ch4-title">Hatszáz év<br><em>csempéi.</em></h2><p class="sub">A kályha a szoba ékszere is. Gótikus mérművek, lovagok, festett tájak. Tegyél egy próbát: melyik századból való ez a csempe?</p></div>
+    </div>
+    <div class="teaser grid">
+      <div class="t-img"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/This_stove_tile_depicts_King_Matthias_from_Buda_castle_1480.jpg/500px-This_stove_tile_depicts_King_Matthias_from_Buda_castle_1480.jpg" alt="Királyt ábrázoló, zöld és barna mázas kályhacsempe" loading="lazy"><span class="cap">Budai vár · Wikimedia Commons, CC BY-SA 4.0</span></div>
+      <div class="t-side">
+        <p class="t-q">Melyik századból való?</p>
+        <div class="t-opts">{''.join(f'<button type="button" data-c="{c}">{c}. század</button>' for c in (15, 16, 17, 18))}</div>
+        <p class="t-fb" aria-live="polite"></p>
+        <a class="hand-btn dark" href="{{P}}csempetar/">Még nyolc csempe a Csempetárban {ARROW}</a>
+        <a class="link" href="{{P}}galeria/">Mai kályhák a Galériában {ARROW}</a>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="gal" id="galeria" aria-labelledby="gal-title">
+<section class="tanonc on-dark" id="tanonc" aria-labelledby="tan-title">
   <div class="wrap grid">
-    <p class="label" style="grid-column:1 / 5">03 · Galéria</p>
-    <h2 class="h2" id="gal-title" style="grid-column:5 / 10">Kályhák, közelről<br><em>képekben.</em></h2>
-    <div style="grid-column:10 / 13">
-      <p class="txt">Mázak, csempék, tűzterek. Válogatás azokból a kályhákból, amelyeket érdemes közelről megnézni.</p>
-      <a class="gal-btn" href="{{P}}galeria/">Galéria megnyitása <span class="arr" aria-hidden="true">→</span></a>
+    <p class="label amber">A tanonc</p>
+    <div class="tan-main">
+      <h2 class="h2" id="tan-title">Ki írja <em>ezt a füzetet?</em></h2>
+      <p class="tan-quote">„Kályhás tanonc vagyok. Ezt a füzetet azért írom, hogy amit a mesterségről tanulok, ne csak az enyém legyen.”</p>
+      <p class="tan-by">Zoltán</p>
+      <div class="tan-prog" data-start="2026-09-01" data-end="2028-04-30"><span class="tp-bar"><i></i></span><span class="tp-txt"></span></div>
+      <a class="hand-btn" href="{{P}}tanoncnaplo/">A tanoncnapló {ARROW}</a>
     </div>
   </div>
-  <a class="strip" href="{{P}}galeria/" tabindex="-1" aria-hidden="true"><div class="strip-track">{gal_imgs}{gal_dup}</div></a>
-  <p class="cap wrap">Gyártói referenciafotók (Sommerhuber, Cerampiù) a galériából</p>
 </section>
 
-<section class="epi" aria-label="Utószó">
+<section class="more" aria-labelledby="more-title">
   <div class="wrap grid">
-    <p class="label">Utószó</p>
-    <blockquote class="reveal">
-      <p>„Egy cserépkályha nem csak a meleget őrzi. Benne van a szoba hangulata, a készítőjének keze nyoma.”</p>
-      <a class="link" href="{{P}}tudastar/a-palotatol-a-paraszthazig/">Tovább a vezércikkhez {ARROW}</a>
-    </blockquote>
+    <p class="label" id="more-title">Tovább a füzetben</p>
+    <ul class="contents light">{contents}</ul>
   </div>
 </section>
 

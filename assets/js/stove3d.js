@@ -3,17 +3,21 @@ import * as THREE from './vendor/three.module.min.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
 
-const host = document.querySelector('[data-stove="a"]');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function webglOK() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
-if (host && webglOK()) init();
+if (webglOK()) {
+  const a = document.querySelector('[data-stove="a"]'), b = document.querySelector('[data-stove="b"]');
+  if (a) window.__b3 = init(a, false);
+  if (b) window.__f3 = init(b, true);
+  document.documentElement.classList.add('has3d');
+}
 
-function init() {
+function init(host, FIRE) {
   const T = 0.25, W = 4 * T, D = 3 * T, Y0 = 0.14, ROWS = 7, TOP = Y0 + ROWS * T;
   const wrap = document.createElement('div'); wrap.className = 'st3d';
   host.appendChild(wrap); host.classList.add('is3d');
   const label = document.createElement('div'); label.className = 'st3d-lbl'; label.setAttribute('aria-hidden', 'true'); wrap.appendChild(label);
-  const hint = document.createElement('div'); hint.className = 'st3d-hint'; hint.setAttribute('aria-hidden', 'true'); hint.textContent = 'Koppints · húzd el a forgatáshoz'; wrap.appendChild(hint);
+  const hint = document.createElement('div'); hint.className = 'st3d-hint'; hint.setAttribute('aria-hidden', 'true'); hint.textContent = FIRE ? 'Húzd el a forgatáshoz' : 'Koppints · húzd el a forgatáshoz'; wrap.appendChild(hint);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
@@ -46,7 +50,7 @@ function init() {
   const glazeDark = glaze.clone(); glazeDark.color.set(0x24403a);
   const stone = new THREE.MeshStandardMaterial({ color: 0x2b2622, roughness: 0.82 });
   const iron = new THREE.MeshStandardMaterial({ color: 0x2a2421, roughness: 0.42, metalness: 0.85 });
-  const glass = new THREE.MeshPhysicalMaterial({ color: 0x0b0908, roughness: 0.05, metalness: 0, clearcoat: 1, emissive: 0xff7a2a, emissiveIntensity: 0 });
+  const glass = new THREE.MeshPhysicalMaterial({ color: 0x0b0908, roughness: 0.05, metalness: 0, clearcoat: 1, transparent: true, opacity: FIRE ? 0.38 : 0.92, emissive: 0xff7a2a, emissiveIntensity: 0 });
   const brickTex = makeBrickTexture(); brickTex.wrapS = brickTex.wrapT = THREE.RepeatWrapping;
   const brick = new THREE.MeshStandardMaterial({ map: brickTex, roughness: 0.9, color: 0xffffff });
   const brickDark = new THREE.MeshStandardMaterial({ color: 0x241a14, roughness: 1 });
@@ -122,6 +126,19 @@ function init() {
   const handle = mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.12, 12), iron); handle.position.set(0.2, Y0 + T, D / 2 + 0.08); door.add(handle);
   const ash = mesh(new THREE.BoxGeometry(0.22, 0.03, 0.02), iron); ash.position.set(0, Y0 + 0.05, D / 2 + 0.055); door.add(ash);
 
+  // fa és láng a tűztérben
+  const logMat = new THREE.MeshStandardMaterial({ color: 0x6b4a2e, roughness: 0.9, emissive: 0xff5a1a, emissiveIntensity: 0 });
+  const logs = new THREE.Group(); root.add(logs);
+  [[-0.02, 0.2, 0.9], [0.03, 0.26, -0.7], [0, 0.32, 0.2]].forEach(([x, y, r]) => { const l = mesh(new THREE.CylinderGeometry(0.035, 0.04, 0.4, 10), logMat); l.rotation.z = Math.PI / 2; l.rotation.y = r * 0.3; l.position.set(x, y, 0.12); logs.add(l); });
+  logs.visible = false;
+  const flameTex = makeFlameTexture();
+  const flames = [];
+  for (let k = 0; k < 4; k++) {
+    const m = new THREE.MeshBasicMaterial({ map: flameTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0 });
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.3), m); f.position.set(-0.12 + k * 0.08, 0.4, 0.16 + (k % 2) * 0.03); f.userData.ph = Math.random() * 6; root.add(f); flames.push(f);
+  }
+  const fstate = { flame: 0, heat: 0, core: 0, smoky: 0 };
+
   // párkány
   const crown = new THREE.Group(); root.add(crown);
   const c1 = mesh(new RoundedBoxGeometry(W + 0.04, 0.05, D + 0.04, 2, 0.01), glazeDark); c1.position.y = TOP + 0.025; crown.add(c1);
@@ -138,9 +155,11 @@ function init() {
   function mesh(g, m, shadow = true) { const x = new THREE.Mesh(g, m); x.castShadow = shadow; x.receiveShadow = true; return x; }
 
   // állapot és animációk
-  const st = { base: 0, seg: [0, 0, 0], flue: 0, door: 0, crown: 0 };
-  const goal = { base: 0, seg: [0, 0, 0], flue: 0, door: 0, crown: 0 };
-  const rowGoal = new Array(ROWS).fill(0), rowStart = new Array(ROWS).fill(0);
+  const v0 = FIRE ? 1 : 0;
+  const st = { base: v0, seg: [v0, v0, v0], flue: v0, door: v0, crown: v0 };
+  const goal = { base: v0, seg: [v0, v0, v0], flue: v0, door: v0, crown: v0 };
+  const rowGoal = new Array(ROWS).fill(v0), rowStart = new Array(ROWS).fill(-1e9);
+  if (FIRE) { tileState.fill(1); for (let i = 0; i < N; i++) writeTile(i); }
   let xray = 0, xrayGoal = 0;
   function apply() {
     base.visible = st.base > 0.001; base.position.y = -0.2 * (1 - ease(st.base)); base.scale.setScalar(0.9 + 0.1 * ease(st.base));
@@ -194,8 +213,8 @@ function init() {
   window.addEventListener('pointerup', () => { drag = null; });
   wrap.addEventListener('touchmove', e => { if (dragged) e.preventDefault(); }, { passive: false });
 
-  window.__b3 = { step, reset, setXray, consumeDrag: () => { const d = dragged; dragged = false; return d; }, color(c) { glaze.color.set(c); } };
-  document.documentElement.classList.add('has3d');
+  const api = { step, reset, setXray, consumeDrag: () => { const d = dragged; dragged = false; return d; },
+    fire(o) { Object.assign(fstate, o); logs.visible = !!o.loaded; logMat.color.set(o.wet ? 0x4a3a2c : 0x6b4a2e); } };
 
   // méret és rajzolás
   function size() { const w = wrap.clientWidth, h = wrap.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
@@ -225,7 +244,15 @@ function init() {
       }
       if (dirty) { frames.instanceMatrix.needsUpdate = true; pillows.instanceMatrix.needsUpdate = true; }
       apply();
-      flueMat.emissiveIntensity = 0.7 + 0.35 * Math.sin(t / 380);
+      if (FIRE) {
+        const fl = fstate.flame, flick = 0.85 + 0.15 * Math.sin(t / 90) * Math.sin(t / 137);
+        flames.forEach(f => { f.material.opacity = Math.min(1, fl * 1.1); const s2 = (0.6 + fl * 0.6) * (0.9 + 0.2 * Math.sin(t / 110 + f.userData.ph)); f.scale.set(1, s2, 1); f.position.y = 0.3 + 0.15 * s2 * 0.5; });
+        fireLight.intensity = fl * 2.2 * flick + fstate.core * 0.3; glass.emissiveIntensity = fl * 0.35 * flick;
+        logMat.emissiveIntensity = Math.max(fl * 0.4, fstate.core * 0.25);
+        flueMat.emissiveIntensity = 0.15 + fl * 1.4; flueMat.color.setRGB(0.35 + fl * 0.3, 0.23, 0.13);
+        brick.emissive.setRGB(1, 0.35, 0.1); brick.emissiveIntensity = fstate.core * 0.45;
+        glaze.emissive.setRGB(0.9, 0.35, 0.1); glaze.emissiveIntensity = fstate.heat * 0.07; glazeDark.emissive.copy(glaze.emissive); glazeDark.emissiveIntensity = glaze.emissiveIntensity;
+      } else flueMat.emissiveIntensity = 0.7 + 0.35 * Math.sin(t / 380);
       if (!drag && !reduce) azGoal += Math.sin(t / 4000) * 0.0006;
       az = approach(az, azGoal, dt, 6); rad = approach(rad, radGoal, dt, 2.5); target.lerp(tgtGoal, Math.min(1, dt * 2.5));
       camera.position.set(target.x + rad * Math.sin(az) * Math.cos(el), target.y + rad * Math.sin(el) + 0.25, target.z + rad * Math.cos(az) * Math.cos(el));
@@ -243,6 +270,16 @@ function init() {
     requestAnimationFrame(tick);
   }
   loop(performance.now());
+  if (FIRE) { lblIdx = -1; }
+  return api;
+}
+
+function makeFlameTexture() {
+  const c = document.createElement('canvas'); c.width = 64; c.height = 128; const x = c.getContext('2d');
+  const g = x.createRadialGradient(32, 100, 2, 32, 80, 60);
+  g.addColorStop(0, 'rgba(255,240,200,1)'); g.addColorStop(0.25, 'rgba(255,170,70,.95)'); g.addColorStop(0.6, 'rgba(230,80,20,.55)'); g.addColorStop(1, 'rgba(120,10,0,0)');
+  x.fillStyle = g; x.beginPath(); x.moveTo(32, 4); x.bezierCurveTo(60, 50, 62, 90, 32, 126); x.bezierCurveTo(2, 90, 4, 50, 32, 4); x.fill();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
 function makeBrickTexture() {

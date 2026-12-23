@@ -138,25 +138,27 @@
         sayIt(fsay, 'Ezt ne.', 'A festék és a lakk füstje mérgező, és a kéményt is tönkreteszi. Válassz mást.'); return;
       }
       wood = b.dataset.wood; stoveB.classList.add('loaded'); stoveB.classList.toggle('wet', wood === 'friss');
+      if (window.__f3) window.__f3.fire({ loaded: true, wet: wood === 'friss', flame: 0, heat: 0, core: 0 });
       $$('.wood', act3).forEach(function (x) { if (x !== b) x.removeAttribute('aria-pressed'); }); b.setAttribute('aria-pressed', 'true');
       sayIt(fsay, wood === 'friss' ? 'Friss fa került be.' : 'Száraz bükk került be.', wood === 'friss' ? 'Égni fog, de a hő egy része a víz elpárologtatására megy el. Figyeld a füstöt.' : 'Két nyáron át száradt: forrón és tisztán ég.');
       setTimeout(function () { fstage('fire'); sayIt(fsay, 'Gyújtsd meg felülről.', 'Tartsd lenyomva a gombot, amíg a kör körbeér és a láng felcsap.'); }, reduce ? 0 : 1100);
     });
   });
-  var hold = $('[data-hold]'), prog = $('.prog', hold), CIRC = 157.08, holding = false, h0 = 0, hRaf = 0;
+  var hold = $('[data-hold]'), prog = $('.prog', hold), CIRC = 157.08, holding = false, h0 = 0, hRaf = 0, hTimer = 0;
   function holdStart(e) {
     if (e && e.preventDefault) e.preventDefault();
     if (holding) return; if (holdFails >= 2) { ignite(); return; }
-    holding = true; h0 = performance.now();
+    holding = true; h0 = performance.now(); clearTimeout(hTimer); hTimer = setTimeout(function () { if (holding) { holding = false; cancelAnimationFrame(hRaf); ignite(); } }, 1000);
     (function f(t) {
       if (!holding) return;
-      var k = Math.min(1, (t - h0) / 1000); prog.style.strokeDashoffset = CIRC * (1 - k); act3.style.setProperty('--flame', (k * .7).toFixed(2));
+      var k = Math.min(1, (performance.now() - h0) / 1000); prog.style.strokeDashoffset = CIRC * (1 - k); act3.style.setProperty('--flame', (k * .7).toFixed(2));
+      if (window.__f3) window.__f3.fire({ loaded: true, wet: wood === 'friss', flame: k * .7, heat: 0, core: 0 });
       if (k >= 1) { holding = false; ignite(); return; }
       hRaf = requestAnimationFrame(f);
     })(h0);
   }
   function holdEnd() {
-    if (!holding) return; holding = false; cancelAnimationFrame(hRaf); prog.style.strokeDashoffset = CIRC; act3.style.setProperty('--flame', 0); holdFails++;
+    if (!holding) return; holding = false; clearTimeout(hTimer); cancelAnimationFrame(hRaf); prog.style.strokeDashoffset = CIRC; act3.style.setProperty('--flame', 0); holdFails++;
     sayIt(fsay, holdFails >= 2 ? 'Nem baj.' : 'Még egy kicsit.', holdFails >= 2 ? 'Most egy koppintás is elég.' : 'Tartsd lenyomva, amíg a kör körbeér.');
   }
   hold.addEventListener('pointerdown', holdStart);
@@ -181,6 +183,7 @@
     act3.style.setProperty('--flame', flame(h).toFixed(2));
     act3.style.setProperty('--ember', h > 1 && h < 5 ? (.35 * (1 - Math.abs(h - 2.5) / 2.5)).toFixed(2) : 0);
     stoveB.classList.toggle('smoky', wood === 'friss' ? h < 2.5 : h < .5);
+    if (window.__f3) window.__f3.fire({ loaded: true, wet: wood === 'friss', flame: flame(h), heat: Math.max(0, Math.min(1, (t - 20) / 50)), core: Math.min(1, 1.6 * (1 - Math.exp(-h / .7)) * Math.exp(-h / 5)) });
   }
   function goHour(H) {
     H = Math.max(0, Math.min(24, Math.round(H))); range.value = H; range.style.setProperty('--p', (H / 24 * 100) + '%');
@@ -200,7 +203,7 @@
     resultEl.hidden = false; $('[data-fagain]', resultEl).addEventListener('click', resetB);
   }
   function ignite() {
-    holding = false; stoveB.classList.add('lit'); fstage('time');
+    holding = false; stoveB.classList.add('lit'); fstage('time'); if ($('[data-fxray]')) $('[data-fxray]').hidden = !window.__f3;
     if (!reduce) { act3.classList.remove('burst'); void act3.offsetWidth; act3.classList.add('burst'); }
     curveAll.setAttribute('points', line(wood, 24));
     curveRef.setAttribute('points', wood === 'friss' ? line('szaraz', 24) : '0,150');
@@ -209,18 +212,42 @@
     autoT = setInterval(function () { H++; goHour(H); if (H >= 24) clearInterval(autoT); }, reduce ? 0 : 520);
   }
   range.addEventListener('input', function () { clearInterval(autoT); goHour(+range.value); });
+  var fx = $('[data-fxray]');
+  if (fx) { fx.hidden = true;
+    fx.addEventListener('click', function () { var on = fx.getAttribute('aria-pressed') !== 'true'; fx.setAttribute('aria-pressed', on ? 'true' : 'false'); fx.textContent = on ? 'Csempék vissza' : 'Nézz bele: hol van most a hő?'; if (window.__f3) window.__f3.setXray(on); }); }
   function resetB() {
     clearInterval(autoT); cancelAnimationFrame(tw);
     stoveB.classList.remove('loaded', 'lit', 'smoky', 'wet'); act3.classList.remove('burst');
     ['--flame', '--heat', '--ember'].forEach(function (v) { act3.style.setProperty(v, 0); });
     $$('.wood', act3).forEach(function (x) { x.classList.remove('no'); x.removeAttribute('aria-disabled'); x.removeAttribute('aria-pressed'); });
     prog.style.strokeDashoffset = CIRC; holdFails = 0; wood = null; resultShown = false; resultEl.hidden = true;
+    if (window.__f3) { window.__f3.fire({ loaded: false, flame: 0, heat: 0, core: 0 }); window.__f3.setXray(false); }
     fstage('wood'); sayIt(fsay, 'Mivel fűtesz?', 'Válassz fát. Az egyik nem kerülhet a tűzre.');
   }
   resetA();
 
+  /* ---------- IV. ízelítő-kvíz ---------- */
+  var topts = $$('.t-opts button'), tfb = $('.t-fb');
+  topts.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var ok = b.dataset.c === '15';
+      topts.forEach(function (x) { x.disabled = true; if (x.dataset.c === '15') x.className = 'right'; });
+      if (!ok) b.className = 'wrong';
+      tfb.innerHTML = '<b>' + (ok ? 'Így van!' : 'Nem egészen.') + '</b> 1480 körül készült a budai várban, és maga Mátyás király ül rajta, jogarral és országalmával.';
+    });
+  });
+  /* ---------- a tanonc: hol tart a képzés ---------- */
+  var tp = $('.tan-prog');
+  if (tp) {
+    var s0 = new Date(tp.dataset.start), e0 = new Date(tp.dataset.end), now = new Date();
+    var tot = (e0.getFullYear() - s0.getFullYear()) * 12 + e0.getMonth() - s0.getMonth() + 1;
+    var m = Math.max(1, Math.min(tot, (now.getFullYear() - s0.getFullYear()) * 12 + now.getMonth() - s0.getMonth() + 1));
+    $('i', tp).style.width = (m / tot * 100) + '%';
+    $('.tp-txt', tp).textContent = 'A kályhásképzés ' + m + '. hónapja a ' + tot + '-ból';
+  }
+
   /* ---------- fejezetsáv ---------- */
-  var CH = [['hatszaz-ev', 'I. Hatszáz év'], ['kalyha', 'II. Műhely'], ['tuz', 'III. Tűz'], ['galeria', 'Galéria'], ['kapcsolat', 'Kapcsolat']];
+  var CH = [['hatszaz-ev', 'I. Honnan jön'], ['kalyha', 'II. Miből áll'], ['tuz', 'III. Hogyan működik'], ['csempe', 'IV. Milyen szép lehet'], ['tanonc', 'A tanonc'], ['kapcsolat', 'Kapcsolat']];
   var nav = document.createElement('nav'); nav.className = 'chap'; nav.setAttribute('aria-label', 'Fejezetek');
   nav.innerHTML = CH.map(function (c) { return '<a href="#' + c[0] + '"><span>' + c[1] + '</span><i aria-hidden="true"></i></a>'; }).join('');
   document.body.appendChild(nav);
