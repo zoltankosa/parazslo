@@ -1,7 +1,7 @@
 # Parázsló – oldalak összerakása közös fejléccel és lábléccel
 import os, html, pathlib
 ROOT = pathlib.Path(__file__).parent
-BUILD = ROOT / 'docs'
+BUILD = ROOT.parent  # a kész oldal a repó gyökerébe kerül
 
 NAV = [('Tudástár', 'tudastar/'), ('Mintakönyv', 'mintakonyv-1879/'), ('Galéria', 'galeria/'), ('Napló', 'tanoncnaplo/'), ('Kapcsolat', '#kapcsolat')]
 ISSUE = [
