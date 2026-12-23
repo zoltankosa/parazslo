@@ -121,7 +121,7 @@ def build(g):
       <div class="ws-stage"><button class="stove tap" type="button" data-stove="a" aria-label="Következő rész felépítése" style="color:#2F5246">{stoveA}<span class="tap-ring" aria-hidden="true"></span></button></div>
       <div class="ws-panel">
         <div class="prog-bar" aria-hidden="true"><i data-pfill></i></div>
-        <p class="ws-count" aria-hidden="true"><b data-pn>0</b> / 13 · <span data-pname>Tervrajz</span></p>
+        <p class="ws-count" aria-hidden="true"><b data-pn>0</b> / 7 · <span data-pname>Tervrajz</span></p>
         <div class="fact" data-fact aria-live="polite"></div>
         <button class="act-btn big" type="button" data-go>Koppints a kályhára</button>
         <div class="result" data-buildresult hidden></div>

@@ -68,18 +68,12 @@
   // (név, cím, szöveg, mit csinál, hol a koppintás-jel: x,y a 360×640-es rajzon)
   var STEPS = [
     ['Lábazat', 'Szilárd alap', 'Egy cserépkályha akár egy-két tonna. Ezért saját, vízszintes alapra épül, nem csak a padlóra.', function () { SA.base.classList.add('on'); }, [180, 520]],
-    ['Tűztér', 'Samottból készül a tűztér', 'A samott égetett, tűzálló agyag. A 900 °C-os lángot is kibírja, és közben elnyeli a hőt.', function () { coreAnim(.29); }, [180, 330]],
-    ['Füstjárat', 'A füst kanyarog', 'A forró füst nem megy egyenesen a kéménybe. Kanyargó járatokon halad, és útközben átadja a hőjét a falaknak.', function () { coreAnim(.64); }, [180, 230]],
-    ['Füstjárat', 'Minél hosszabb az út', 'Annál több hő marad a kályhában, és annál hűvösebb füst távozik a kéményen.', function () { coreAnim(1); }, [180, 560]],
-    ['1. csempesor', 'Jönnek a csempék', 'A mázas csempe nem dísz: ez a kályha bőre. Ezen át sugárzik ki a meleg a szobába.', function () { dropRow(6); }, [180, 485]],
-    ['2. csempesor', 'Tele töltve', 'A csempék hátát agyaggal és téglatörmelékkel töltik ki. Ettől nehéz a kályha, és ettől tárolja a hőt.', function () { dropRow(5); }, [180, 520]],
-    ['Ajtó', 'Öntöttvas ajtó', 'Ezen át kerül be a fa, és ezen jön be az égéshez szükséges levegő is.', function () { SA.door.classList.add('on'); }, [180, 410]],
-    ['3. csempesor', 'Dróttal kötve', 'A csempéket dróttal és kapcsokkal kötik össze. A fugák vékonyak, hogy ne repedjen a melegtől.', function () { dropRow(4); }, [180, 335]],
-    ['4. csempesor', 'Mint egy akkumulátor', 'A nagy tömeg rövid, forró tűzzel töltődik fel, aztán órákon át lassan adja vissza a meleget.', function () { dropRow(3); }, [180, 260]],
-    ['5. csempesor', 'Nem éget, melegít', 'A felülete kellemesen meleg, nem tüzes. Hozzá lehet dőlni, rá lehet ülni.', function () { dropRow(2); }, [180, 185]],
-    ['6. csempesor', 'Sugárzó hő', 'A cserépkályha főleg sugározza a hőt: a falat, a tárgyakat és téged melegít, nem csak a levegőt. Ezért olyan kellemes.', function () { dropRow(1); }, [180, 110]],
-    ['7. csempesor', 'Még egy sor', 'Az utolsó sor a párkány alatt. A kályha teste kész.', function () { dropRow(0); }, [180, 44]],
-    ['Párkány', 'Lezárva', 'A párkány zárja le a kályhát. Kész! Már csak tűz kell bele.', function () { SA.crown.classList.add('on'); SA.bp.style.opacity = 0; }, null]
+    ['Tűztér', 'Samottból készül a tűztér', 'A samott égetett, tűzálló agyag. A 900 °C-os lángot is kibírja, és közben elnyeli a hőt.', function () { coreAnim(.35); }, [180, 330]],
+    ['Füstjárat', 'A füst kanyarog', 'Samott terelőlapok fordítják vissza a füstöt újra és újra. Minél hosszabb az útja, annál több hőt ad át a falaknak, és annál hűvösebben távozik.', function () { coreAnim(1); }, [180, 230]],
+    ['Csempék', 'A kályha bőre', 'A mázas csempék hátát agyaggal és téglatörmelékkel töltik ki, és dróttal kötik össze. Ettől nehéz a kályha, és ettől tárolja a hőt, mint egy akkumulátor.', function () { [6, 5, 4, 3, 2, 1, 0].forEach(function (r, k) { setTimeout(function () { dropRow(r); }, reduce ? 0 : k * 110); }); }, [180, 300]],
+    ['Ajtó', 'Öntöttvas ajtó', 'Ezen át kerül be a fa, és ezen jön be az égéshez szükséges levegő is. Égés után be kell zárni, hogy a hő bent maradjon.', function () { SA.door.classList.add('on'); }, [180, 410]],
+    ['Párkány', 'Lezárva', 'A párkány zárja le a kályha tetejét. A csempe felülete kellemesen meleg lesz, nem tüzes: hozzá lehet dőlni.', function () { SA.crown.classList.add('on'); SA.bp.style.opacity = 0; }, [180, 60]],
+    ['Kémény', 'Füstcső és kémény', 'A lehűlt füst egy rövid vascsövön át a kéménybe megy. A kémény huzata szívja át a levegőt az egész kályhán. Huzat nélkül nincs jó tűz.', function () {}, null]
   ];
   var bStep = 0;
   function placeRing(pt) {
@@ -92,7 +86,7 @@
     bStep = 0; SA.rows.forEach(function (r) { r.classList.remove('on', 'moving'); $('.row-in', r).style.transform = ''; });
     [SA.base, SA.door, SA.crown].forEach(function (x) { x.classList.remove('on'); }); SA.core.classList.add('on'); coreK = 0; coreTo(SA, 0); SA.bp.style.opacity = .75;
     pn.textContent = 0; pname.textContent = 'Tervrajz'; pfill.style.width = '0%';
-    showFact('Ez a tervrajz.', 'Koppints a kályhára, vagy a gombra. Tizenhárom koppintás, és áll a kályhád.');
+    showFact('Ez a tervrajz.', 'Koppints a kályhára, vagy a gombra. Hét koppintás, és áll a kályhád.');
     if (window.__b3) window.__b3.reset();
     go.hidden = false; go.textContent = 'Koppints a kályhára'; buildRes.hidden = true; placeRing([180, 618]);
   }
@@ -107,7 +101,7 @@
     if (bStep === STEPS.length) {
       go.hidden = true;
       if (!reduce) { btnStove.classList.add('celebrate'); setTimeout(function () { btnStove.classList.remove('celebrate'); }, 1200); }
-      buildRes.innerHTML = '<b>Kész a kályhád.</b> Lábazat, samott mag, füstjárat, hét sor csempe, ajtó, párkány. Most már tudod, mi van a csempék mögött.<br>' + (window.__b3 ? '<button class="linkbtn" type="button" data-xray aria-pressed="false">Nézz bele</button>' : '') + '<button class="linkbtn" type="button" data-to-fire>Tovább: gyújts be ↓</button><button class="linkbtn" type="button" data-again>Újra</button>';
+      buildRes.innerHTML = '<b>Kész a kályhád.</b> Lábazat, samott mag, füstjárat, csempék, ajtó, párkány, kémény. Most már tudod, mi van a csempék mögött.<br>' + (window.__b3 ? '<button class="linkbtn" type="button" data-xray aria-pressed="false">Nézz bele</button>' : '') + '<button class="linkbtn" type="button" data-to-fire>Tovább: gyújts be ↓</button><button class="linkbtn" type="button" data-again>Újra</button>';
       buildRes.hidden = false;
       var xb = $('[data-xray]', buildRes);
       if (xb) xb.addEventListener('click', function () { var on = xb.getAttribute('aria-pressed') !== 'true'; xb.setAttribute('aria-pressed', on ? 'true' : 'false'); xb.textContent = on ? 'Csempék vissza' : 'Nézz bele'; window.__b3.setXray(on); });

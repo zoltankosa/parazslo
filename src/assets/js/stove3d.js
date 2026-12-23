@@ -17,7 +17,8 @@ function init(host, FIRE) {
   const wrap = document.createElement('div'); wrap.className = 'st3d';
   host.appendChild(wrap); host.classList.add('is3d');
   const label = document.createElement('div'); label.className = 'st3d-lbl'; label.setAttribute('aria-hidden', 'true'); wrap.appendChild(label);
-  const hint = document.createElement('div'); hint.className = 'st3d-hint'; hint.setAttribute('aria-hidden', 'true'); hint.textContent = FIRE ? 'Húzd el a forgatáshoz' : 'Koppints · húzd el a forgatáshoz'; wrap.appendChild(hint);
+  const hint = document.createElement('div'); hint.className = 'st3d-hint'; hint.setAttribute('aria-hidden', 'true'); hint.textContent = 'Koppints a kályhára';
+  if (FIRE) hint.style.display = 'none'; wrap.appendChild(hint);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
@@ -31,15 +32,15 @@ function init(host, FIRE) {
   scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
 
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
-  const target = new THREE.Vector3(0, 0.95, 0), tgtGoal = target.clone();
-  let az = 0.62, azGoal = 0.62, el = 0.2, rad = 5.4, radGoal = 5.4;
+  const target = new THREE.Vector3(0.2, 1.1, -0.15), tgtGoal = target.clone();
+  let az = -0.5, azGoal = -0.5, el = 0.18, rad = 6.2, radGoal = 6.2;
 
   // fények
   scene.add(new THREE.HemisphereLight(0xfff1df, 0x1a1410, 0.35));
-  const key = new THREE.DirectionalLight(0xffe6c8, 2.1); key.position.set(2.6, 4.2, 3.2); key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024); key.shadow.camera.left = -1.6; key.shadow.camera.right = 1.6; key.shadow.camera.top = 2.6; key.shadow.camera.bottom = -0.4; key.shadow.bias = -0.0004; key.shadow.radius = 4;
+  const key = new THREE.DirectionalLight(0xffe6c8, 2.1); key.position.set(-2.2, 4.4, 3.4); key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024); key.shadow.camera.left = -2; key.shadow.camera.right = 2; key.shadow.camera.top = 3.2; key.shadow.camera.bottom = -0.4; key.shadow.bias = -0.0004; key.shadow.radius = 4;
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0x9fb6c8, 0.9); rim.position.set(-3, 2.2, -2.5); scene.add(rim);
+  const rim = new THREE.DirectionalLight(0x9fb6c8, 0.9); rim.position.set(3, 2.4, -2.5); scene.add(rim);
   const fireLight = new THREE.PointLight(0xff8a3a, 0, 3, 2); fireLight.position.set(0, 0.36, 0.5); scene.add(fireLight);
 
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.ShadowMaterial({ opacity: 0.38 }));
@@ -77,14 +78,37 @@ function init(host, FIRE) {
   // tűztér padló és boltozat
   const fbFloor = mesh(new THREE.BoxGeometry(cw - 0.16, 0.04, cd - 0.1), brick); fbFloor.position.set(0, 0.02, 0); coreSegs[0].add(fbFloor);
   const fbTop = mesh(new THREE.BoxGeometry(cw - 0.16, 0.05, cd - 0.1), brick); fbTop.position.set(0, 0.44, 0); coreSegs[0].add(fbTop);
-  // füstjárat: kanyargó cső a mag belsejében
-  const pts = []; const xs = [0, 0.26, -0.26, 0.26, -0.26, 0.26, -0.1, 0];
-  for (let i = 0; i < xs.length; i++) pts.push(new THREE.Vector3(xs[i], Y0 + 0.47 + i * (cH - 0.55) / (xs.length - 1), -0.05));
-  const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.4);
-  const flueGeo = new THREE.TubeGeometry(curve, 160, 0.035, 12, false);
-  const flue = mesh(flueGeo, flueMat, false); core.add(flue);
-  flueGeo.setDrawRange(0, 0);
-  const flueIdx = flueGeo.index.count;
+  // füstjárat: samott terelőlapok, köztük kanyarog a füst
+  fbTop.scale.set(0.7, 1, 0.7); fbTop.position.set(-(cw - 0.16) * 0.15, 0.44, -0.02);
+  const baffles = new THREE.Group(); root.add(baffles);
+  const BY = [0.76, 1.06, 1.36, 1.63];
+  BY.forEach((y, i) => {
+    const bw = (cw - 0.16) * 0.7, m = mesh(new THREE.BoxGeometry(bw, 0.04, cd - 0.24), brick);
+    m.position.set((i % 2 ? -1 : 1) * (cw - 0.16) * 0.15, Y0 + y, -0.05); baffles.add(m);
+  });
+  const gx = (cw - 0.16) / 2 - 0.06;
+  const P = [[0, 0.22], [0.05, 0.36], [gx, 0.5], [0.1, 0.62], [-gx, 0.7], [-gx, 0.84], [0, 0.92], [gx, 1.0], [gx, 1.14], [0, 1.22], [-gx, 1.3], [-gx, 1.44], [0, 1.52], [gx, 1.58], [gx, 1.7], [0.05, 1.8]];
+  const curve = new THREE.CatmullRomCurve3(P.map(([x, y]) => new THREE.Vector3(x, Y0 + y, 0.04)), false, 'catmullrom', 0.35);
+  const pTex = makeDotTexture(), PN = 110, parts = [];
+  for (let k = 0; k < PN; k++) {
+    const m = new THREE.SpriteMaterial({ map: pTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 });
+    const sp = new THREE.Sprite(m); sp.scale.setScalar(0.05); sp.userData.u = k / PN; sp.userData.sp = 0.07 + Math.random() * 0.015; sp.userData.j = (Math.random() - 0.5) * 0.05; root.add(sp); parts.push(sp);
+  }
+  const cHot = new THREE.Color(0xffa04a), cCool = new THREE.Color(0x8a8078);
+  // kémény és füstcső
+  const chimney = new THREE.Group(); root.add(chimney);
+  const chH = TOP + 0.45, chX = W / 2 + 0.5, chZ = -D / 2 - 0.12;
+  const chTex = makeBrickTexture(); chTex.wrapS = chTex.wrapT = THREE.RepeatWrapping; chTex.repeat.set(1, 6);
+  const chMat = new THREE.MeshStandardMaterial({ map: chTex, roughness: 0.92 });
+  const stack = mesh(new THREE.BoxGeometry(0.42, chH, 0.42), chMat); stack.position.set(chX, chH / 2, chZ); chimney.add(stack);
+  const cap = mesh(new THREE.BoxGeometry(0.5, 0.06, 0.5), stone); cap.position.set(chX, chH + 0.03, chZ); chimney.add(cap);
+  const pipeR = 0.065;
+  const up = mesh(new THREE.CylinderGeometry(pipeR, pipeR, 0.22, 24), iron); up.position.set(0.15, TOP + 0.17 + 0.11, chZ + 0.02); chimney.add(up);
+  const elbow = mesh(new THREE.SphereGeometry(pipeR, 24, 12), iron); elbow.position.set(0.15, TOP + 0.39, chZ + 0.02); chimney.add(elbow);
+  const run = chX - 0.21 - 0.15; const horiz = mesh(new THREE.CylinderGeometry(pipeR, pipeR, run, 24), iron); horiz.rotation.z = Math.PI / 2; horiz.position.set(0.15 + run / 2, TOP + 0.39, chZ + 0.02); chimney.add(horiz);
+  const collar = mesh(new THREE.CylinderGeometry(pipeR + 0.015, pipeR + 0.015, 0.03, 24), iron); collar.rotation.z = Math.PI / 2; collar.position.set(chX - 0.22, TOP + 0.39, chZ + 0.02); chimney.add(collar);
+  const smokeTex = makeDotTexture(true), puffs = [];
+  for (let k = 0; k < 10; k++) { const m = new THREE.SpriteMaterial({ map: smokeTex, transparent: true, depthWrite: false, opacity: 0, color: 0x9a928a }); const sp = new THREE.Sprite(m); sp.userData.u = k / 10; root.add(sp); puffs.push(sp); }
 
   // csempék
   const frameGeo = new RoundedBoxGeometry(T - 0.006, T - 0.006, 0.05, 3, 0.012);
@@ -156,15 +180,16 @@ function init(host, FIRE) {
 
   // állapot és animációk
   const v0 = FIRE ? 1 : 0;
-  const st = { base: v0, seg: [v0, v0, v0], flue: v0, door: v0, crown: v0 };
-  const goal = { base: v0, seg: [v0, v0, v0], flue: v0, door: v0, crown: v0 };
+  const st = { base: v0, seg: [v0, v0, v0], flue: v0, door: v0, crown: v0, chim: v0 };
+  const goal = { base: v0, seg: [v0, v0, v0], flue: v0, door: v0, crown: v0, chim: v0 };
   const rowGoal = new Array(ROWS).fill(v0), rowStart = new Array(ROWS).fill(-1e9);
   if (FIRE) { tileState.fill(1); for (let i = 0; i < N; i++) writeTile(i); }
   let xray = 0, xrayGoal = 0;
   function apply() {
     base.visible = st.base > 0.001; base.position.y = -0.2 * (1 - ease(st.base)); base.scale.setScalar(0.9 + 0.1 * ease(st.base));
     coreSegs.forEach((g, i) => { const k = ease(st.seg[i]); g.visible = k > 0.001; g.scale.set(1, Math.max(0.001, k), 1); });
-    flueGeo.setDrawRange(0, Math.floor(flueIdx * st.flue / 6) * 6);
+    baffles.visible = st.flue > 0.01; baffles.position.y = 0.4 * (1 - ease(st.flue)); baffles.children.forEach(m => { m.scale.y = Math.max(0.01, ease(st.flue)); });
+    chimney.visible = st.chim > 0.001; chimney.position.y = -0.5 * (1 - ease(st.chim)); chimney.scale.setScalar(Math.max(0.001, 0.85 + 0.15 * ease(st.chim)));
     door.visible = st.door > 0.001; door.position.z = 0.6 * (1 - ease(st.door));
     crown.visible = st.crown > 0.001; crown.position.y = 0.5 * (1 - ease(st.crown));
     bpMat.opacity = 0.8 * (1 - ease(st.base * 0.5 + st.seg[2] * 0.5)); bp.visible = bpMat.opacity > 0.01;
@@ -175,44 +200,30 @@ function init(host, FIRE) {
   function approach(cur, g, dt, speed) { return cur + (g - cur) * Math.min(1, dt * speed); }
 
   // lépések (a home.js szólítja meg)
-  const FOCUS = [0.2, 0.4, 0.8, 1.3, 0.35, 0.5, 0.4, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0];
-  const LBL = ['Lábazat', 'Tűztér · samott', 'Füstjárat', 'Füstjárat', '1. sor csempe', '2. sor csempe', 'Öntöttvas ajtó', '3. sor', '4. sor', '5. sor', '6. sor', '7. sor', 'Párkány'];
-  const ANCHOR = [[0.55, 0.07, 0.45], [0, 0.35, 0.3], [0.2, 0.9, 0.1], [-0.2, 1.6, 0.1], [0.5, 0.26, 0.38], [0.5, 0.51, 0.38], [0, 0.4, 0.42], [0.5, 0.76, 0.38], [0.5, 1.01, 0.38], [0.5, 1.26, 0.38], [0.5, 1.51, 0.38], [0.5, 1.76, 0.38], [0.6, 2.0, 0.45]];
+  const LBL = ['Lábazat', 'Tűztér · samott', 'Füstjárat · terelőlapok', 'Mázas csempék', 'Öntöttvas ajtó', 'Párkány', 'Füstcső és kémény'];
+  const ANCHOR = [[0.5, 0.07, 0.45], [0.1, 0.35, 0.25], [0.15, 1.1, 0.1], [0.5, 1.1, 0.4], [0.2, 0.4, 0.42], [0.55, 2.0, 0.45], [0.95, 2.3, -0.5]];
   let lblIdx = -1, lblT = 0;
   function step(i) {
     if (i === 0) goal.base = 1;
     if (i === 1) goal.seg[0] = 1;
-    if (i === 2) { goal.seg[1] = 1; goal.flue = 0.5; }
-    if (i === 3) { goal.seg[2] = 1; goal.flue = 1; }
-    if (i === 4) startRow(0); if (i === 5) startRow(1);
-    if (i === 6) goal.door = 1;
-    if (i >= 7 && i <= 11) startRow(i - 5);
-    if (i === 12) goal.crown = 1;
-    tgtGoal.y = Math.min(1.1, Math.max(0.5, FOCUS[i] * 0.6 + 0.25));
-    radGoal = i < 2 ? 4.2 : 5.2;
-    if (i === 12) { radGoal = 5.5; tgtGoal.y = 1.0; }
+    if (i === 2) { goal.seg[1] = 1; goal.seg[2] = 1; goal.flue = 1; }
+    if (i === 3) { const now = performance.now(); for (let r = 0; r < ROWS; r++) { rowGoal[r] = 1; rowStart[r] = now + r * 140; } }
+    if (i === 4) goal.door = 1;
+    if (i === 5) goal.crown = 1;
+    if (i === 6) { goal.chim = 1; radGoal = 7.4; tgtGoal.set(0.35, 1.2, -0.2); }
     lblIdx = i; lblT = performance.now();
     hint.classList.add('gone');
   }
   function startRow(r) { rowGoal[r] = 1; rowStart[r] = performance.now(); }
   function reset() {
-    goal.base = 0; goal.seg = [0, 0, 0]; goal.flue = 0; goal.door = 0; goal.crown = 0;
-    Object.assign(st, { base: 0, seg: [0, 0, 0], flue: 0, door: 0, crown: 0 });
+    goal.base = 0; goal.seg = [0, 0, 0]; goal.flue = 0; goal.door = 0; goal.crown = 0; goal.chim = 0;
+    Object.assign(st, { base: 0, seg: [0, 0, 0], flue: 0, door: 0, crown: 0, chim: 0 });
     rowGoal.fill(0); tileState.fill(0); for (let i = 0; i < N; i++) writeTile(i); frames.instanceMatrix.needsUpdate = pillows.instanceMatrix.needsUpdate = true;
-    tgtGoal.y = 0.95; radGoal = 5.4; xrayGoal = 0; lblIdx = -1; label.classList.remove('on'); hint.classList.remove('gone');
+    xrayGoal = 0; radGoal = 6.2; tgtGoal.set(0.2, 1.1, -0.15); lblIdx = -1; label.classList.remove('on'); hint.classList.remove('gone');
   }
   function setXray(on) { xrayGoal = on ? 1 : 0; }
 
-  // forgatás húzással, koppintás építéshez
-  let drag = null, dragged = false;
-  wrap.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, az: azGoal }; dragged = false; });
-  window.addEventListener('pointermove', e => {
-    if (!drag) return; const dx = e.clientX - drag.x;
-    if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - drag.y)) { dragged = true; azGoal = drag.az - dx * 0.008; }
-  });
-  window.addEventListener('pointerup', () => { drag = null; });
-  wrap.addEventListener('touchmove', e => { if (dragged) e.preventDefault(); }, { passive: false });
-
+  let dragged = false;
   const api = { step, reset, setXray, consumeDrag: () => { const d = dragged; dragged = false; return d; },
     fire(o) { Object.assign(fstate, o); logs.visible = !!o.loaded; logMat.color.set(o.wet ? 0x4a3a2c : 0x6b4a2e); } };
 
@@ -232,12 +243,12 @@ function init(host, FIRE) {
       st.base = approach(st.base, goal.base, dt, sp);
       for (let i = 0; i < 3; i++) st.seg[i] = approach(st.seg[i], goal.seg[i], dt, sp * 0.8);
       st.flue = approach(st.flue, goal.flue, dt, sp * 0.5);
-      st.door = approach(st.door, goal.door, dt, sp); st.crown = approach(st.crown, goal.crown, dt, sp);
+      st.door = approach(st.door, goal.door, dt, sp); st.crown = approach(st.crown, goal.crown, dt, sp); st.chim = approach(st.chim, goal.chim, dt, sp * 0.8);
       xray = approach(xray, xrayGoal, dt, 6);
       let dirty = false;
       for (let i = 0; i < N; i++) {
         const r = slots[i].row; if (!rowGoal[r] && tileState[i] === 0) continue;
-        const delay = (i % 14) * 0.035, el2 = (t - rowStart[r]) / 1000 - delay;
+        const delay = (i % 14) * 0.012, el2 = (t - rowStart[r]) / 1000 - delay;
         const g = rowGoal[r] ? Math.min(1, Math.max(0, el2 / 0.45)) : 0;
         if (reduce && rowGoal[r]) tileState[i] = 1; else if (Math.abs(tileState[i] - g) > 0.0005) tileState[i] = g;
         writeTile(i); dirty = true;
@@ -249,11 +260,18 @@ function init(host, FIRE) {
         flames.forEach(f => { f.material.opacity = Math.min(1, fl * 1.1); const s2 = (0.6 + fl * 0.6) * (0.9 + 0.2 * Math.sin(t / 110 + f.userData.ph)); f.scale.set(1, s2, 1); f.position.y = 0.3 + 0.15 * s2 * 0.5; });
         fireLight.intensity = fl * 2.2 * flick + fstate.core * 0.3; glass.emissiveIntensity = fl * 0.35 * flick;
         logMat.emissiveIntensity = Math.max(fl * 0.4, fstate.core * 0.25);
-        flueMat.emissiveIntensity = 0.15 + fl * 1.4; flueMat.color.setRGB(0.35 + fl * 0.3, 0.23, 0.13);
         brick.emissive.setRGB(1, 0.35, 0.1); brick.emissiveIntensity = fstate.core * 0.45;
         glaze.emissive.setRGB(0.9, 0.35, 0.1); glaze.emissiveIntensity = fstate.heat * 0.07; glazeDark.emissive.copy(glaze.emissive); glazeDark.emissiveIntensity = glaze.emissiveIntensity;
-      } else flueMat.emissiveIntensity = 0.7 + 0.35 * Math.sin(t / 380);
-      if (!drag && !reduce) azGoal += Math.sin(t / 4000) * 0.0006;
+      }
+      // füst-részecskék a járatban, füst a kéményből
+      const flowVis = FIRE ? Math.min(1, fstate.flame * 1.3 + fstate.core * 0.3) : ease(st.flue);
+      const sp2 = FIRE ? 0.6 + fstate.flame : 1;
+      parts.forEach(pp => {
+        pp.userData.u = (pp.userData.u + dt * pp.userData.sp * sp2) % 1; const u = pp.userData.u;
+        pp.position.copy(curve.getPointAt(u)); pp.position.y += pp.userData.j; pp.position.z += pp.userData.j; pp.material.color.copy(cHot).lerp(cCool, u); pp.material.opacity = flowVis * (u < 0.06 ? u / 0.06 : u > 0.92 ? (1 - u) / 0.08 : 1) * (0.9 - u * 0.4); pp.scale.setScalar(0.035 + u * 0.035);
+      });
+      const smokeVis = FIRE ? Math.min(1, fstate.flame * (fstate.wet ? 1.6 : 0.6)) : 0;
+      puffs.forEach(pf => { pf.userData.u = (pf.userData.u + dt * 0.25) % 1; const u = pf.userData.u; pf.position.set(chX + u * 0.25, chH + 0.08 + u * 0.9, chZ); pf.scale.setScalar(0.15 + u * 0.5); pf.material.opacity = smokeVis * Math.sin(u * Math.PI) * 0.55; pf.material.color.set(fstate.wet ? 0x6e665e : 0xa49c94); });
       az = approach(az, azGoal, dt, 6); rad = approach(rad, radGoal, dt, 2.5); target.lerp(tgtGoal, Math.min(1, dt * 2.5));
       camera.position.set(target.x + rad * Math.sin(az) * Math.cos(el), target.y + rad * Math.sin(el) + 0.25, target.z + rad * Math.cos(az) * Math.cos(el));
       camera.lookAt(target);
@@ -261,8 +279,9 @@ function init(host, FIRE) {
       // felirat a 3D pont fölött
       if (lblIdx >= 0) {
         const a = ANCHOR[lblIdx]; v.set(a[0], a[1], a[2]).project(camera);
-        const x = (v.x * 0.5 + 0.5) * wrap.clientWidth, y = (-v.y * 0.5 + 0.5) * wrap.clientHeight;
-        label.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; label.textContent = LBL[lblIdx];
+        label.textContent = LBL[lblIdx];
+        const x = Math.min((v.x * 0.5 + 0.5) * wrap.clientWidth, wrap.clientWidth - label.offsetWidth - 12), y = (-v.y * 0.5 + 0.5) * wrap.clientHeight;
+        label.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
         label.classList.toggle('on', t - lblT < 2600);
       }
       requestAnimationFrame(tick);
@@ -270,8 +289,16 @@ function init(host, FIRE) {
     requestAnimationFrame(tick);
   }
   loop(performance.now());
-  if (FIRE) { lblIdx = -1; }
+  if (FIRE) { lblIdx = -1; rad = radGoal = 7.4; tgtGoal.set(0.35, 1.2, -0.2); target.copy(tgtGoal); }
   return api;
+}
+
+function makeDotTexture(soft) {
+  const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
+  const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  if (soft) { g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); }
+  else { g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.35, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); }
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
 function makeFlameTexture() {
