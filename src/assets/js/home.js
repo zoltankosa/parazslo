@@ -47,104 +47,84 @@
   track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   eraSet(0);
 
-  /* ---------- II. felvonás: csempesor-rakó játék ---------- */
+  /* ---------- II. felvonás: koppintós építés ---------- */
   var act2 = $('.act2'), btnStove = $('[data-stove="a"]'), svgA = $('svg', btnStove);
-  var say = $('[data-say]'), go = $('[data-go]'), pop = $('.pop', btnStove);
-  var rowCountEl = $('[data-rowcount]'), accEl = $('[data-acc]'), buildRes = $('[data-buildresult]'), palette = $('[data-palette]');
-  var glaze = '#2F5246', glazeName = 'zöld';
-  var ORDER = [6, 5, 4, 3, 2, 1, 0], ROWTXT = [
-    'A legalsó sor viseli a legtöbb súlyt.', 'Ebben a sorban már ott a hely az ajtónak.', 'A csempék a samott maghoz simulnak, köztük nincs rés.',
-    'A mázas felület egyenletesen sugározza a meleget.', 'Félúton: a kályha már magasabb nálad.', 'Még egy sor a párkány alatt.', 'Az utolsó sor. Pontosan!'];
-  var gState = 'idle', gRow = -1, gT0 = 0, gSpeed = 2.2, gRaf = 0, gX = 0, gPhase = 0, accs = [];
-  var A = 110;
+  var go = $('[data-go]'), factEl = $('[data-fact]'), pn = $('[data-pn]'), pname = $('[data-pname]'), pfill = $('[data-pfill]'), ring = $('.tap-ring', btnStove), buildRes = $('[data-buildresult]');
+  var glaze = '#2F5246';
   function sayIt(el, a, b) { el.innerHTML = a + (b ? '<small>' + b + '</small>' : ''); }
   function setupStove(svg) {
     return { svg: svg, rows: $$('.row', svg), base: $('.pt-base', svg), core: $('.pt-core', svg), door: $('.pt-door', svg), crown: $('.pt-crown', svg), coreRect: $('.core-reveal', svg), bp: $('.bp', svg) };
   }
   var SA = setupStove(svgA);
-  function colorStove(S, c, wave) {
-    $$('.t-scale', S.svg).forEach(function (t) { var r = +t.closest('.row').dataset.r; t.style.setProperty('--cd', wave ? ((6 - r) * 70) + 'ms' : '0ms'); t.style.color = c; });
-    S.crown.style.color = c;
-  }
+  function colorStove(S, c) { $$('.t-scale', S.svg).forEach(function (t) { t.style.color = c; }); S.crown.style.color = c; }
   function coreTo(S, k) { S.coreRect.setAttribute('y', 596 - 525 * k); S.coreRect.setAttribute('height', 525 * k); }
+  var coreK = 0, coreRaf = 0;
+  function coreAnim(to) { cancelAnimationFrame(coreRaf); var from = coreK, t0 = performance.now(), d = reduce ? 0 : 500; (function f(t) { var k = d ? Math.min(1, (t - t0) / d) : 1, e = 1 - Math.pow(1 - k, 3); coreK = from + (to - from) * e; coreTo(SA, coreK); if (k < 1) coreRaf = requestAnimationFrame(f); })(t0); }
+  function dropRow(r) {
+    var row = SA.rows[r], inn = $('.row-in', row); row.classList.add('on');
+    if (reduce) return; var t0 = performance.now();
+    (function f(t) { var k = Math.min(1, (t - t0) / 320), e = 1 - Math.pow(1 - k, 3); inn.style.transform = 'translateY(' + (-36 * (1 - e)).toFixed(1) + 'px)'; row.style.opacity = e; if (k < 1) requestAnimationFrame(f); else { inn.style.transform = ''; row.style.opacity = ''; } })(t0);
+  }
+  // (név, cím, szöveg, mit csinál, hol a koppintás-jel: x,y a 360×640-es rajzon)
+  var STEPS = [
+    ['Lábazat', 'Szilárd alap', 'Egy cserépkályha akár egy-két tonna. Ezért saját, vízszintes alapra épül, nem csak a padlóra.', function () { SA.base.classList.add('on'); }, [180, 520]],
+    ['Tűztér', 'Samottból készül a tűztér', 'A samott égetett, tűzálló agyag. A 900 °C-os lángot is kibírja, és közben elnyeli a hőt.', function () { coreAnim(.29); }, [180, 330]],
+    ['Füstjárat', 'A füst kanyarog', 'A forró füst nem megy egyenesen a kéménybe. Kanyargó járatokon halad, és útközben átadja a hőjét a falaknak.', function () { coreAnim(.64); }, [180, 230]],
+    ['Füstjárat', 'Minél hosszabb az út', 'Annál több hő marad a kályhában, és annál hűvösebb füst távozik a kéményen.', function () { coreAnim(1); }, [180, 560]],
+    ['1. csempesor', 'Jönnek a csempék', 'A mázas csempe nem dísz: ez a kályha bőre. Ezen át sugárzik ki a meleg a szobába.', function () { dropRow(6); }, [180, 485]],
+    ['2. csempesor', 'Tele töltve', 'A csempék hátát agyaggal és téglatörmelékkel töltik ki. Ettől nehéz a kályha, és ettől tárolja a hőt.', function () { dropRow(5); }, [180, 520]],
+    ['Ajtó', 'Öntöttvas ajtó', 'Ezen át kerül be a fa, és ezen jön be az égéshez szükséges levegő is.', function () { SA.door.classList.add('on'); }, [180, 410]],
+    ['3. csempesor', 'Dróttal kötve', 'A csempéket dróttal és kapcsokkal kötik össze. A fugák vékonyak, hogy ne repedjen a melegtől.', function () { dropRow(4); }, [180, 335]],
+    ['4. csempesor', 'Mint egy akkumulátor', 'A nagy tömeg rövid, forró tűzzel töltődik fel, aztán órákon át lassan adja vissza a meleget.', function () { dropRow(3); }, [180, 260]],
+    ['5. csempesor', 'Nem éget, melegít', 'A felülete kellemesen meleg, nem tüzes. Hozzá lehet dőlni, rá lehet ülni.', function () { dropRow(2); }, [180, 185]],
+    ['6. csempesor', 'Sugárzó hő', 'A cserépkályha főleg sugározza a hőt: a falat, a tárgyakat és téged melegít, nem csak a levegőt. Ezért olyan kellemes.', function () { dropRow(1); }, [180, 110]],
+    ['7. csempesor', 'Még egy sor', 'Az utolsó sor a párkány alatt. A kályha teste kész.', function () { dropRow(0); }, [180, 44]],
+    ['Párkány', 'Lezárva', 'A párkány zárja le a kályhát. Kész! Már csak tűz kell bele.', function () { SA.crown.classList.add('on'); SA.bp.style.opacity = 0; }, null]
+  ];
+  var bStep = 0;
+  function placeRing(pt) {
+    if (!pt) { ring.classList.remove('on'); return; }
+    var r = svgA.getBoundingClientRect(), b = btnStove.getBoundingClientRect(), s = r.width / 360;
+    ring.style.left = (r.left - b.left + pt[0] * s) + 'px'; ring.style.top = (r.top - b.top + pt[1] * s) + 'px'; ring.classList.add('on');
+  }
+  function showFact(h, p) { factEl.innerHTML = '<h3>' + h + '</h3><p>' + p + '</p>'; factEl.classList.remove('in'); void factEl.offsetWidth; factEl.classList.add('in'); }
   function resetA() {
-    cancelAnimationFrame(gRaf); gState = 'idle'; gRow = -1; accs = [];
-    SA.rows.forEach(function (r) { r.classList.remove('on', 'moving'); $('.row-in', r).style.transform = ''; });
-    [SA.base, SA.door, SA.crown].forEach(function (x) { x.classList.remove('on'); });
-    SA.core.classList.add('on'); coreTo(SA, 0); SA.bp.style.opacity = .75;
-    rowCountEl.textContent = '0 / 7 sor'; accEl.textContent = 'pontosság –';
-    sayIt(say, 'Ez a tervrajz.', 'Válassz mázat, aztán kezdjük. A csempesor ide-oda jár, és akkor koppints, amikor pont a helyén van.');
-    go.textContent = 'Kezdjük'; go.hidden = false; palette.hidden = false; buildRes.hidden = true;
+    bStep = 0; SA.rows.forEach(function (r) { r.classList.remove('on', 'moving'); $('.row-in', r).style.transform = ''; });
+    [SA.base, SA.door, SA.crown].forEach(function (x) { x.classList.remove('on'); }); SA.core.classList.add('on'); coreK = 0; coreTo(SA, 0); SA.bp.style.opacity = .75;
+    pn.textContent = 0; pname.textContent = 'Tervrajz'; pfill.style.width = '0%';
+    showFact('Ez a tervrajz.', 'Koppints a kályhára, vagy a gombra. Tizenhárom koppintás, és áll a kályhád.');
+    if (window.__b3) window.__b3.reset();
+    go.hidden = false; go.textContent = 'Koppints a kályhára'; buildRes.hidden = true; placeRing([180, 618]);
   }
-  function popIt(t) { if (reduce) return; pop.textContent = t; pop.classList.remove('show'); void pop.offsetWidth; pop.classList.add('show'); }
-  function startA() {
-    gState = 'intro'; palette.hidden = true; go.textContent = 'Le vele!';
-    SA.base.classList.add('on'); sayIt(say, 'A lábazat és a samott mag a helyén.', 'Tűzálló tégla, benne a kanyargó füstjárat. Erre kerülnek a csempék.');
-    var t0 = performance.now(), d = reduce ? 0 : 900;
-    (function f(t) { var k = d ? Math.min(1, (t - t0) / d) : 1; k = 1 - Math.pow(1 - k, 3); coreTo(SA, k); SA.bp.style.opacity = .75 * (1 - k * .6); if (k < 1) requestAnimationFrame(f); else setTimeout(nextRow, reduce ? 0 : 400); })(t0);
+  function stepA() {
+    if (bStep >= STEPS.length) return;
+    var st = STEPS[bStep]; st[3](); if (window.__b3) window.__b3.step(bStep); bStep++;
+    pn.textContent = bStep; pname.textContent = st[0]; pfill.style.width = (bStep / STEPS.length * 100) + '%';
+    showFact(st[1], st[2]);
+    if (!window.__b3) placeRing(bStep < STEPS.length ? nextPoint() : null);
+    if (navigator.vibrate) try { navigator.vibrate(10); } catch (e) {}
+    if (bStep === 1) go.textContent = 'Tovább';
+    if (bStep === STEPS.length) {
+      go.hidden = true;
+      if (!reduce) { btnStove.classList.add('celebrate'); setTimeout(function () { btnStove.classList.remove('celebrate'); }, 1200); }
+      buildRes.innerHTML = '<b>Kész a kályhád.</b> Lábazat, samott mag, füstjárat, hét sor csempe, ajtó, párkány. Most már tudod, mi van a csempék mögött.<br>' + (window.__b3 ? '<button class="linkbtn" type="button" data-xray aria-pressed="false">Nézz bele</button>' : '') + '<button class="linkbtn" type="button" data-to-fire>Tovább: gyújts be ↓</button><button class="linkbtn" type="button" data-again>Újra</button>';
+      buildRes.hidden = false;
+      var xb = $('[data-xray]', buildRes);
+      if (xb) xb.addEventListener('click', function () { var on = xb.getAttribute('aria-pressed') !== 'true'; xb.setAttribute('aria-pressed', on ? 'true' : 'false'); xb.textContent = on ? 'Csempék vissza' : 'Nézz bele'; window.__b3.setXray(on); });
+      $('[data-again]', buildRes).addEventListener('click', resetA);
+      $('[data-to-fire]', buildRes).addEventListener('click', function () { document.getElementById('tuz').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
+    }
   }
-  function nextRow() {
-    gRow++;
-    if (gRow >= ORDER.length) return finishA();
-    var r = SA.rows[ORDER[gRow]];
-    r.classList.add('moving'); gState = 'moving'; gSpeed = 2.1 + gRow * .42; gPhase = Math.random() < .5 ? Math.PI / 2 : -Math.PI / 2; gT0 = performance.now();
-    sayIt(say, (gRow + 1) + '. sor', ROWTXT[gRow]);
-    (function f(t) {
-      if (gState !== 'moving') return;
-      gX = A * Math.sin(gPhase + (t - gT0) / 1000 * gSpeed);
-      $('.row-in', r).style.transform = 'translate(' + gX.toFixed(1) + 'px,-10px)';
-      gRaf = requestAnimationFrame(f);
-    })(gT0);
-  }
-  function dropRow() {
-    if (gState !== 'moving') return;
-    gState = 'landing'; cancelAnimationFrame(gRaf);
-    var r = SA.rows[ORDER[gRow]], inn = $('.row-in', r), x0 = gX, acc = Math.max(0, 1 - Math.abs(x0) / A);
-    accs.push(acc);
-    popIt(acc > .93 ? 'Tökéletes!' : acc > .78 ? 'Szép!' : acc > .55 ? 'Majdnem' : 'Ferde… kiigazítjuk');
-    if (navigator.vibrate && acc > .93) try { navigator.vibrate(18); } catch (e) {}
-    var t0 = performance.now(), d = reduce ? 0 : 380;
-    (function f(t) {
-      var k = d ? Math.min(1, (t - t0) / d) : 1, e = 1 - Math.pow(1 - k, 3);
-      inn.style.transform = 'translate(' + (x0 * (1 - e)).toFixed(1) + 'px,' + (-10 * (1 - e)).toFixed(1) + 'px)';
-      if (k < 1) return requestAnimationFrame(f);
-      r.classList.remove('moving'); r.classList.add('on'); inn.style.transform = '';
-      rowCountEl.textContent = (gRow + 1) + ' / 7 sor';
-      accEl.textContent = 'pontosság ' + Math.round(accs.reduce(function (a, b) { return a + b; }, 0) / accs.length * 100) + '%';
-      if (ORDER[gRow] === 5) { SA.door.classList.add('on'); sayIt(say, 'Bekerült az ajtó.', 'Öntöttvas ajtó a tűztér elé. Jöhet a következő sor.'); }
-      setTimeout(nextRow, reduce ? 0 : (ORDER[gRow] === 5 ? 900 : 300));
-    })(t0);
-  }
-  function finishA() {
-    gState = 'done'; go.hidden = true; SA.crown.classList.add('on'); SA.bp.style.opacity = 0;
-    if (!reduce) { btnStove.classList.add('celebrate'); setTimeout(function () { btnStove.classList.remove('celebrate'); }, 1200); }
-    var avg = accs.reduce(function (a, b) { return a + b; }, 0) / accs.length, pct = Math.round(avg * 100);
-    var rank = pct >= 90 ? 'Mester' : pct >= 72 ? 'Segéd' : 'Tanonc';
-    sayIt(say, 'Kész a kályhád!', 'Felkerült a párkány is. Most már csak tűz kell bele.');
-    buildRes.innerHTML = '<span class="rank">' + rank + '</span><b>' + pct + '% pontosság</b>, 7 sor, ' + glazeName + ' máz.' + (rank !== 'Mester' ? ' A mester 90% fölött kezdődik.' : ' Szép munka.')
-      + '<br><button class="linkbtn" type="button" data-to-fire>Tovább: gyújts be ↓</button><button class="linkbtn" type="button" data-again>Újra</button>';
-    buildRes.hidden = false;
-    $('[data-again]', buildRes).addEventListener('click', resetA);
-    $('[data-to-fire]', buildRes).addEventListener('click', function () { document.getElementById('tuz').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
-    colorStove(SB, glaze, false);
-  }
-  function act() { if (gState === 'idle') startA(); else if (gState === 'moving') dropRow(); }
-  go.addEventListener('click', act);
-  btnStove.addEventListener('pointerdown', function (e) { if (gState === 'moving') { e.preventDefault(); dropRow(); } });
-  btnStove.addEventListener('click', function () { if (gState === 'idle') startA(); });
-  btnStove.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && gState === 'moving') { e.preventDefault(); dropRow(); } });
-  $$('.sw', palette).forEach(function (b) {
-    b.addEventListener('click', function () {
-      glaze = b.dataset.c; glazeName = b.dataset.n.toLowerCase();
-      $$('.sw', palette).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      colorStove(SA, glaze, true);
-    });
-  });
+  // a következő rész helye, ahová a jel mutat
+  function nextPoint() { var NP = [[180, 618], [180, 520], [180, 330], [180, 160], [70, 558], [70, 483], [180, 521], [180, 408], [180, 333], [180, 258], [180, 183], [180, 108], [180, 44]]; return NP[bStep]; }
+  go.addEventListener('click', stepA);
+  btnStove.addEventListener('click', function () { if (window.__b3 && window.__b3.consumeDrag()) return; stepA(); });
+  window.addEventListener('resize', function () { placeRing(bStep < STEPS.length ? nextPoint() : null); });
 
   /* ---------- III. felvonás: tűz ---------- */
   var act3 = $('.act3'), stoveB = $('[data-stove="b"]'), SB = setupStove($('svg', stoveB));
   SB.rows.forEach(function (r) { r.classList.add('on'); }); [SB.base, SB.door, SB.crown, SB.core].forEach(function (x) { x.classList.add('on'); }); coreTo(SB, 1); SB.bp.style.opacity = 0;
-  colorStove(SA, glaze, false); colorStove(SB, glaze, false);
+  colorStove(SA, glaze); colorStove(SB, glaze);
   var fsay = $('[data-fsay]'), fsteps = $$('.stepper li', act3), wood = null, holdFails = 0, autoT = 0, resultShown = false;
   function fstage(st) {
     $$('.ctl', act3).forEach(function (c) { c.hidden = c.dataset.ctl !== st; });

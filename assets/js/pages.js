@@ -109,7 +109,7 @@
     var plates = JSON.parse($('#plates-data').textContent);
     var vimg = $('.v-stage img', viewer), vstage = $('.v-stage', viewer);
     var vi = 0, z = 1, tx = 0, ty = 0, last = null, lastFocus = null;
-    var apply = function () { vimg.style.transform = 'translate(calc(-50% + ' + tx + 'px), calc(-50% + ' + ty + 'px)) scale(' + z + ')'; };
+    var apply = function () { vimg.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + z + ')'; };
     var show = function (i) {
       vi = (i + plates.length) % plates.length; z = 1; tx = 0; ty = 0;
       var pl = plates[vi];

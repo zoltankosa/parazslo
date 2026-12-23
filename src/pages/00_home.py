@@ -124,17 +124,17 @@ def build(g):
     <div class="act-head grid">
       <p class="label amber">II. felvonás · Műhely</p>
       <div class="act2-title">
-        <h2 class="h2" id="act2-title">Rakd fel<br><em>a csempéket.</em></h2>
-        <p class="sub">A csempesor ide-oda jár a kályha fölött. Koppints, amikor pont a helyén van. Hét sor, és kész a kályhád.</p>
+        <h2 class="h2" id="act2-title">Koppints,<br><em>és felépül.</em></h2>
+        <p class="sub">Minden koppintás egy új rész. Közben megtudod, miből áll a cserépkályha, és miért fűt még másnap is.</p>
       </div>
     </div>
     <div class="ws grid">
-      <div class="ws-stage"><button class="stove tap" type="button" data-stove="a" aria-label="Csempesor lerakása" style="color:#2F5246">{stoveA}<span class="pop" aria-hidden="true"></span></button></div>
+      <div class="ws-stage"><button class="stove tap" type="button" data-stove="a" aria-label="Következő rész felépítése" style="color:#2F5246">{stoveA}<span class="tap-ring" aria-hidden="true"></span></button></div>
       <div class="ws-panel">
-        <div class="meter" aria-hidden="true"><span data-rowcount>0 / 7 sor</span><span data-acc>pontosság –</span></div>
-        <p class="ws-say" data-say aria-live="polite"></p>
-        <div class="palette" role="group" aria-label="Máz színe" data-palette><span class="pal-lbl">Máz:</span>{swatches}</div>
-        <button class="act-btn big" type="button" data-go>Kezdjük</button>
+        <div class="prog-bar" aria-hidden="true"><i data-pfill></i></div>
+        <p class="ws-count" aria-hidden="true"><b data-pn>0</b> / 13 · <span data-pname>Tervrajz</span></p>
+        <div class="fact" data-fact aria-live="polite"></div>
+        <button class="act-btn big" type="button" data-go>Koppints a kályhára</button>
         <div class="result" data-buildresult hidden></div>
       </div>
     </div>
@@ -218,6 +218,9 @@ def build(g):
   </div>
 </section>
 '''
+    import hashlib as _h
+    _v = _h.md5((_pl.Path(__file__).parent.parent / 'assets/js/stove3d.js').read_bytes()).hexdigest()[:8]
+    body += f'<script type="module" src="{{P}}assets/js/stove3d.js?v={_v}"></script>'
     g['page']('', 'Parázsló – füzetek a cserépkályháról',
               'Egy kályhás tanonc füzete a cserépkályháról: történet, működés, fűtési tanácsok, egy 1879-es mintakönyv és műhelynapló.',
               body, css=('home.css',), js=('home.js',), header_inside=True)

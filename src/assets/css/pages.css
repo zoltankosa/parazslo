@@ -104,24 +104,33 @@ table.cmp tbody th{ font-weight:400; color:var(--grey); }
 .plate p{ margin-top:12px; font-size:13px; }
 .plate p span{ color:var(--grey3); margin-right:8px; }
 @media (max-width:900px){ .plates{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; } }
-.viewer{ position:fixed; inset:0; z-index:70; background:var(--dark2); color:#EFEAE3; display:none; }
+.viewer{ position:fixed; inset:0; z-index:70; background:#14110E; color:#EFEAE3; display:none; }
 .viewer.open{ display:grid; grid-template-columns:minmax(0,1fr) 340px; }
-.v-stage{ position:relative; overflow:hidden; touch-action:none; cursor:grab; }
-.v-stage img{ position:absolute; left:50%; top:50%; max-width:none; height:92%; width:auto; transform-origin:center; user-select:none; -webkit-user-drag:none; }
-.v-side{ padding:32px; border-left:1px solid #3A3631; display:flex; flex-direction:column; overflow:auto; }
-.v-side .count{ font-size:12px; letter-spacing:.14em; color:var(--grey3); }
-.v-side h2{ margin-top:16px; font-family:var(--serif); font-weight:300; font-size:34px; line-height:1.05; }
-.v-side h3{ margin-top:32px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:400; color:var(--grey3); }
-.v-side li{ margin-top:12px; padding-left:16px; position:relative; font-size:15px; line-height:1.5; font-weight:300; }
-.v-side li::before{ content:""; position:absolute; left:0; top:.65em; width:6px; height:1px; background:var(--amber); }
+.v-stage{ position:relative; overflow:hidden; touch-action:none; cursor:grab; min-height:0; }
+.v-stage img{ position:absolute; inset:0; margin:auto; width:auto; height:auto; max-width:94%; max-height:94%; object-fit:contain; transform-origin:center; user-select:none; -webkit-user-drag:none; }
+.v-side{ padding:32px; border-left:1px solid #3A3631; display:flex; flex-direction:column; overflow:auto; min-height:0; }
+.v-side .count{ font-size:12px; letter-spacing:.14em; color:#8A847B; }
+.v-side h2{ margin-top:12px; font-family:var(--serif); font-weight:300; font-size:32px; line-height:1.1; }
+.v-side h3{ margin-top:28px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:400; color:#8A847B; }
+.v-side li{ margin-top:10px; padding-left:16px; position:relative; font-size:15px; line-height:1.5; font-weight:300; }
+.v-side li::before{ content:""; position:absolute; left:0; top:.7em; width:6px; height:1px; background:var(--amber); }
 .v-tools{ margin-top:auto; padding-top:24px; display:flex; gap:8px; flex-wrap:wrap; }
-.v-tools button{ min-width:44px; min-height:44px; background:none; color:#EFEAE3; border:1px solid #3A3631; cursor:pointer; font-size:16px; }
+.v-tools button{ min-width:48px; min-height:48px; background:none; color:#EFEAE3; border:1px solid #3A3631; cursor:pointer; font-size:18px; }
 .v-tools button:hover{ border-color:#EFEAE3; }
-.v-close{ position:absolute; top:16px; right:16px; z-index:2; }
+.v-close{ position:absolute; top:12px; right:12px; z-index:3; width:48px; height:48px; border-radius:50%; border:0; background:rgba(15,12,10,.7); color:#F7EFE3; font-size:20px; line-height:1; cursor:pointer; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+.v-close:hover{ background:#000; }
 @media (max-width:900px){
   .viewer.open{ grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto; }
-  .v-side{ border-left:0; border-top:1px solid #3A3631; padding:16px 24px 24px; max-height:42vh; }
-  .v-side h2{ font-size:26px; margin-top:8px; } .v-side h3{ margin-top:16px; }
+  .v-stage img{ max-width:100%; max-height:100%; }
+  .v-side{ border-left:0; border-top:1px solid #3A3631; padding:14px 20px calc(14px + env(safe-area-inset-bottom)); max-height:36vh; }
+  .v-side h2{ font-size:20px; margin-top:4px; }
+  .v-side .v-sub{ margin-top:4px; font-size:12px; }
+  .v-side h3{ margin-top:12px; }
+  .v-side li{ font-size:14px; margin-top:6px; }
+  .v-side .v-cred{ margin-top:10px; }
+  .v-tools{ position:absolute; left:0; right:0; top:32vh; justify-content:space-between; padding:0 8px; margin:0; pointer-events:none; }
+  .v-tools button{ pointer-events:auto; background:rgba(15,12,10,.6); border-color:transparent; border-radius:50%; }
+  .v-tools [data-zout],.v-tools [data-zin]{ display:none; }
 }
 
 /* napló */

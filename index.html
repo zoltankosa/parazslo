@@ -12,8 +12,8 @@
 <link rel="icon" href="assets/img/logo-vilagos-hatterre.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300&amp;family=Inter+Tight:wght@300;400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=d96df763"><link rel="stylesheet" href="assets/css/home.css?v=925d20b2">
-<script src="assets/js/site.js?v=9e2a2dda" defer></script><script src="assets/js/home.js?v=59972b8d" defer></script>
+<link rel="stylesheet" href="assets/css/site.css?v=d96df763"><link rel="stylesheet" href="assets/css/home.css?v=624311f4">
+<script src="assets/js/site.js?v=9e2a2dda" defer></script><script src="assets/js/home.js?v=7a006ebf" defer></script>
 </head>
 <body>
 <a class="skip" href="#tartalom">Ugrás a tartalomhoz</a>
@@ -84,12 +84,12 @@
     <div class="act-head grid">
       <p class="label amber">II. felvonás · Műhely</p>
       <div class="act2-title">
-        <h2 class="h2" id="act2-title">Rakd fel<br><em>a csempéket.</em></h2>
-        <p class="sub">A csempesor ide-oda jár a kályha fölött. Koppints, amikor pont a helyén van. Hét sor, és kész a kályhád.</p>
+        <h2 class="h2" id="act2-title">Koppints,<br><em>és felépül.</em></h2>
+        <p class="sub">Minden koppintás egy új rész. Közben megtudod, miből áll a cserépkályha, és miért fűt még másnap is.</p>
       </div>
     </div>
     <div class="ws grid">
-      <div class="ws-stage"><button class="stove tap" type="button" data-stove="a" aria-label="Csempesor lerakása" style="color:#2F5246"><svg class="stove-svg" viewBox="0 0 360 640" role="img" aria-label="Cserépkályha, amelyet te raksz össze">
+      <div class="ws-stage"><button class="stove tap" type="button" data-stove="a" aria-label="Következő rész felépítése" style="color:#2F5246"><svg class="stove-svg" viewBox="0 0 360 640" role="img" aria-label="Cserépkályha, amelyet te raksz össze">
 <defs>
   <linearGradient id="a-bevel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
   <radialGradient id="a-pillow" cx=".34" cy=".28" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient>
@@ -172,12 +172,12 @@
 <g class="shimmer" fill="none" stroke="rgba(255,190,130,.5)" stroke-width="1.5" stroke-linecap="round"><path d="M110 12c6-6 6-12 0-18s-6-12 0-18"/><path d="M180 12c6-6 6-12 0-18s-6-12 0-18"/><path d="M250 12c6-6 6-12 0-18s-6-12 0-18"/></g>
 <g class="callout" transform="translate(180 300)"><rect x="-70" y="-15" width="140" height="30" rx="15" fill="#F7EFE3"/><text x="0" y="5" text-anchor="middle" font-family="Inter Tight, Arial" font-size="13" font-weight="500" fill="#161412"></text></g>
 <g class="smoke"><circle cx="180" cy="10" r="9"/><circle cx="180" cy="10" r="9"/><circle cx="180" cy="10" r="9"/><circle cx="180" cy="10" r="9"/></g>
-</svg><span class="pop" aria-hidden="true"></span></button></div>
+</svg><span class="tap-ring" aria-hidden="true"></span></button></div>
       <div class="ws-panel">
-        <div class="meter" aria-hidden="true"><span data-rowcount>0 / 7 sor</span><span data-acc>pontosság –</span></div>
-        <p class="ws-say" data-say aria-live="polite"></p>
-        <div class="palette" role="group" aria-label="Máz színe" data-palette><span class="pal-lbl">Máz:</span><button type="button" class="sw" data-c="#2F5246" data-n="Zöld" aria-pressed="true" aria-label="Zöld máz" style="--c:#2F5246"><span></span></button><button type="button" class="sw" data-c="#E4DCCB" data-n="Fehér" aria-pressed="false" aria-label="Fehér máz" style="--c:#E4DCCB"><span></span></button><button type="button" class="sw" data-c="#26406E" data-n="Kobalt" aria-pressed="false" aria-label="Kobalt máz" style="--c:#26406E"><span></span></button><button type="button" class="sw" data-c="#B8873A" data-n="Okker" aria-pressed="false" aria-label="Okker máz" style="--c:#B8873A"><span></span></button><button type="button" class="sw" data-c="#6B2430" data-n="Bordó" aria-pressed="false" aria-label="Bordó máz" style="--c:#6B2430"><span></span></button></div>
-        <button class="act-btn big" type="button" data-go>Kezdjük</button>
+        <div class="prog-bar" aria-hidden="true"><i data-pfill></i></div>
+        <p class="ws-count" aria-hidden="true"><b data-pn>0</b> / 13 · <span data-pname>Tervrajz</span></p>
+        <div class="fact" data-fact aria-live="polite"></div>
+        <button class="act-btn big" type="button" data-go>Koppints a kályhára</button>
         <div class="result" data-buildresult hidden></div>
       </div>
     </div>
@@ -343,7 +343,7 @@
     </div>
   </div>
 </section>
-
+<script type="module" src="assets/js/stove3d.js?v=b0d1cf61"></script>
 </main>
 <footer class="site-footer">
   <div class="wrap">
