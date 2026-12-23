@@ -3,12 +3,12 @@ import os, html, pathlib
 ROOT = pathlib.Path(__file__).parent
 BUILD = ROOT.parent  # a kész oldal a repó gyökerébe kerül
 
-NAV = [('Tudástár', 'tudastar/'), ('Mintakönyv', 'mintakonyv-1879/'), ('Galéria', 'galeria/'), ('Napló', 'tanoncnaplo/'), ('Kapcsolat', '#kapcsolat')]
+NAV = [('Tudástár', 'tudastar/'), ('Csempetár', 'csempetar/'), ('Galéria', 'galeria/'), ('Napló', 'tanoncnaplo/'), ('Kapcsolat', '#kapcsolat')]
 ISSUE = [
     ('I.', 'A palotától a parasztházig', 'tudastar/a-palotatol-a-paraszthazig/', 'Hatszáz év, Visegrádtól Kalotaszegig.'),
     ('II.', 'Hogyan működik a cserépkályha?', 'tudastar/hogyan-mukodik/', 'Kattints a metszetre, és kövesd a füst útját.'),
     ('III.', 'Öt szabály a helyes fűtéshez', 'tudastar/ot-szabaly/', 'Öt kártya és egy rövid kvíz.'),
-    ('IV.', 'Mintakönyv, 1879', 'mintakonyv-1879/', 'Hét nagyítható tábla egy 1879-es mintakönyvből.'),
+    ('IV.', 'Csempetár', 'csempetar/', 'Hatszáz év csempéi és egy játék: melyik századból való?'),
     ('V.', 'Tanoncnapló', 'tanoncnaplo/', 'Amit a műhelyben tanulok, hétről hétre.'),
 ]
 ARROW = '<span class="arr" aria-hidden="true">→</span>'
@@ -51,7 +51,7 @@ def footer(p):
       </div>
       <p class="f-line" style="grid-column:5 / 10">Lassan ad,<br>sokáig emlékezik.</p>
       <nav class="f-nav" aria-label="Lábléc" style="grid-column:10 / 13">
-        <div><p>Füzet</p><ul><li><a href="{p}tudastar/">Tudástár</a></li><li><a href="{p}mintakonyv-1879/">Mintakönyv</a></li><li><a href="{p}tanoncnaplo/">Napló</a></li></ul></div>
+        <div><p>Füzet</p><ul><li><a href="{p}tudastar/">Tudástár</a></li><li><a href="{p}csempetar/">Csempetár</a></li><li><a href="{p}tanoncnaplo/">Napló</a></li></ul></div>
         <div><p>Parázsló</p><ul><li><a href="{p}galeria/">Galéria</a></li><li><a href="{p}index.html#kapcsolat">Kapcsolat</a></li></ul></div>
       </nav>
     </div>

@@ -116,12 +116,19 @@
       vimg.src = pl.src; vimg.alt = pl.title;
       $('.count', viewer).textContent = (vi + 1) + ' / ' + plates.length;
       $('h2', viewer).textContent = pl.title;
+      var sub = $('.v-sub', viewer), cr = $('.v-cred', viewer);
+      if (sub) sub.textContent = pl.sub || '';
+      if (cr) cr.innerHTML = pl.cred ? (pl.url ? '<a href="' + pl.url + '" target="_blank" rel="noopener">' + pl.cred + '</a>' : pl.cred) : '';
       $('ul', viewer).innerHTML = pl.notes.map(function (n) { return '<li>' + n + '</li>'; }).join('');
       apply();
     };
     var open = function (i) { lastFocus = document.activeElement; viewer.classList.add('open'); document.body.style.overflow = 'hidden'; show(i); $('.v-close', viewer).focus(); };
     var close = function () { viewer.classList.remove('open'); document.body.style.overflow = ''; lastFocus && lastFocus.focus(); };
-    $$('.plate').forEach(function (b, i) { b.addEventListener('click', function () { open(i); }); });
+    $$('.plate').forEach(function (b, i) {
+      var k = b.dataset.i !== undefined ? +b.dataset.i : i, sx = 0, sy = 0;
+      b.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; });
+      b.addEventListener('click', function (e) { if (Math.abs(e.clientX - sx) > 8 || Math.abs(e.clientY - sy) > 8) return; open(k); });
+    });
     $('.v-close', viewer).addEventListener('click', close);
     $('[data-prev]', viewer).addEventListener('click', function () { show(vi - 1); });
     $('[data-next]', viewer).addEventListener('click', function () { show(vi + 1); });
@@ -152,8 +159,93 @@
         last = d;
       } else if (z > 1) { tx += e.clientX - prev.x; ty += e.clientY - prev.y; apply(); }
     });
-    var up = function (e) { delete pts[e.pointerId]; last = null; };
+    var sw0 = null;
+    vstage.addEventListener('pointerdown', function (e) { sw0 = { x: e.clientX, y: e.clientY }; });
+    var up = function (e) {
+      delete pts[e.pointerId]; last = null;
+      if (sw0 && z === 1 && e.type === 'pointerup') { var dx = e.clientX - sw0.x; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - sw0.y)) show(vi + (dx < 0 ? 1 : -1)); }
+      sw0 = null;
+    };
     vstage.addEventListener('pointerup', up); vstage.addEventListener('pointercancel', up);
+  }
+
+  /* csempetár: fejezet-chipek */
+  var chipLinks = $$('.chips a');
+  if (chipLinks.length && 'IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (!e.isIntersecting) return; chipLinks.forEach(function (a) { var on = a.hash === '#' + e.target.id; a.classList.toggle('on', on); if (on && a.scrollIntoView) a.parentNode.scrollTo({ left: a.offsetLeft - 24, behavior: 'smooth' }); }); });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    $$('.era-ch, .game').forEach(function (s) { cio.observe(s); });
+  }
+
+  /* galéria: szűrés, kedvencek, keverés */
+  var gal = $('.gallery2');
+  if (gal) {
+    var favs = {}; try { favs = JSON.parse(localStorage.getItem('parazslo-kedvencek') || '{}'); } catch (e) {}
+    var saveF = function () { try { localStorage.setItem('parazslo-kedvencek', JSON.stringify(favs)); } catch (e) {} };
+    var favN = $('[data-favn]'), empty = $('.gempty'), filt = 'mind';
+    var apply = function () {
+      var n = 0, shown = 0;
+      $$('.gcard', gal).forEach(function (c) {
+        var f = !!favs[c.dataset.id]; if (f) n++;
+        $('.heart', c).setAttribute('aria-pressed', f ? 'true' : 'false');
+        var vis = filt === 'mind' || (filt === 'kedvenc' ? f : c.dataset.c === filt);
+        c.hidden = !vis; if (vis) shown++;
+      });
+      favN.textContent = n; empty.hidden = !(filt === 'kedvenc' && shown === 0);
+    };
+    $$('.heart', gal).forEach(function (h) {
+      h.addEventListener('click', function () {
+        var id = h.closest('.gcard').dataset.id; if (favs[id]) delete favs[id]; else favs[id] = 1; saveF();
+        h.classList.remove('pulse'); void h.offsetWidth; h.classList.add('pulse'); apply();
+      });
+    });
+    $$('.gchips button').forEach(function (b) {
+      b.addEventListener('click', function () { filt = b.dataset.f; $$('.gchips button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); apply(); });
+    });
+    $('[data-shuffle]').addEventListener('click', function () {
+      var cs = $$('.gcard', gal);
+      gal.classList.add('mixing');
+      setTimeout(function () {
+        for (var i = cs.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); gal.appendChild(cs[j]); cs.splice(j, 1); }
+        gal.classList.remove('mixing');
+      }, reduce.matches ? 0 : 250);
+    });
+    apply();
+  }
+
+  /* játék: melyik századból? */
+  var gd = $('#game-data');
+  if (gd) {
+    var G = JSON.parse(gd.textContent), gi = 0, gs = 0, order = [];
+    var gimg = $('[data-gimg]'), gn = $('[data-gn]'), gq = $('[data-gq]'), gfb = $('[data-gfb]'), gnext = $('[data-gnext]'), gopts = $$('.g-opts button');
+    var shuffle = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+    var gRender = function () {
+      if (gi >= order.length) {
+        var rank = gs >= 7 ? 'Kályhás szem!' : gs >= 5 ? 'Jó szemed van.' : 'Még nézelődj egy kicsit.';
+        gq.innerHTML = '<b>' + gs + ' / ' + order.length + '</b> ' + rank;
+        gfb.textContent = 'A korokat a fenti fejezetekben újra végignézheted.';
+        gopts.forEach(function (b) { b.hidden = true; });
+        gnext.textContent = 'Újra'; gnext.hidden = false; gi = -1; return;
+      }
+      var it = G[order[gi]];
+      gimg.src = it.src; gimg.alt = it.title; gn.textContent = (gi + 1) + ' / ' + order.length;
+      gq.textContent = 'Melyik századból való ez a csempe?'; gfb.textContent = '';
+      gopts.forEach(function (b) { b.hidden = false; b.disabled = false; b.className = ''; });
+      gnext.hidden = true;
+    };
+    gopts.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var it = G[order[gi]], ok = +b.dataset.c === it.c;
+        if (ok) gs++;
+        gopts.forEach(function (x) { x.disabled = true; if (+x.dataset.c === it.c) x.className = 'right'; });
+        if (!ok) b.className = 'wrong';
+        gfb.innerHTML = '<b>' + (ok ? 'Így van!' : 'Nem egészen.') + '</b> ' + it.title + ' · ' + it.sub + '.';
+        gnext.textContent = gi === order.length - 1 ? 'Eredmény' : 'Következő'; gnext.hidden = false; gnext.focus({ preventScroll: true });
+      });
+    });
+    gnext.addEventListener('click', function () { if (gi === -1) { gs = 0; gi = 0; order = shuffle(G.map(function (_, i) { return i; })); } else gi++; gRender(); });
+    order = shuffle(G.map(function (_, i) { return i; })); gRender();
   }
 
   /* napló (V.) */
