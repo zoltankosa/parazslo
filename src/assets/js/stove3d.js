@@ -264,13 +264,14 @@ function init(host, FIRE) {
         glaze.emissive.setRGB(0.9, 0.35, 0.1); glaze.emissiveIntensity = fstate.heat * 0.07; glazeDark.emissive.copy(glaze.emissive); glazeDark.emissiveIntensity = glaze.emissiveIntensity;
       }
       // füst-részecskék a járatban, füst a kéményből
-      const flowVis = FIRE ? Math.min(1, fstate.flame * 1.3 + fstate.core * 0.3) : ease(st.flue);
-      const sp2 = FIRE ? 0.6 + fstate.flame : 1;
+      const fFl = fstate.flame || 0, fCo = fstate.core || 0;
+      const flowVis = FIRE ? Math.min(1, fFl * 1.3 + fCo * 0.3) : ease(st.flue);
+      const sp2 = FIRE ? 0.6 + fFl : 1;
       parts.forEach(pp => {
         pp.userData.u = (pp.userData.u + dt * pp.userData.sp * sp2) % 1; const u = pp.userData.u;
         pp.position.copy(curve.getPointAt(u)); pp.position.y += pp.userData.j; pp.position.z += pp.userData.j; pp.material.color.copy(cHot).lerp(cCool, u); pp.material.opacity = flowVis * (u < 0.06 ? u / 0.06 : u > 0.92 ? (1 - u) / 0.08 : 1) * (0.9 - u * 0.4); pp.scale.setScalar(0.035 + u * 0.035);
       });
-      const smokeVis = FIRE ? Math.min(1, fstate.flame * (fstate.wet ? 1.6 : 0.6)) : 0;
+      const smokeVis = FIRE ? Math.min(1, fFl * (fstate.wet ? 1.6 : 0.6)) : 0;
       puffs.forEach(pf => { pf.userData.u = (pf.userData.u + dt * 0.25) % 1; const u = pf.userData.u; pf.position.set(chX + u * 0.25, chH + 0.08 + u * 0.9, chZ); pf.scale.setScalar(0.15 + u * 0.5); pf.material.opacity = smokeVis * Math.sin(u * Math.PI) * 0.55; pf.material.color.set(fstate.wet ? 0x6e665e : 0xa49c94); });
       az = approach(az, azGoal, dt, 6); rad = approach(rad, radGoal, dt, 2.5); target.lerp(tgtGoal, Math.min(1, dt * 2.5));
       camera.position.set(target.x + rad * Math.sin(az) * Math.cos(el), target.y + rad * Math.sin(el) + 0.25, target.z + rad * Math.cos(az) * Math.cos(el));
