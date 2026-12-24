@@ -19,7 +19,18 @@ document.documentElement.classList.add('js');
   // vissza a tetejére
   var top = document.querySelector('.to-top');
   if (top) {
-    var onScroll = function () { top.classList.toggle('show', window.scrollY > window.innerHeight); };
+    // mobilon csak visszagörgetéskor vagy a lap alján látszik, hogy ne takarjon semmit
+    var lastY = window.scrollY, idle = 0, small = window.matchMedia('(max-width:900px)');
+    var onScroll = function () {
+      var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight, dy = y - lastY, end = y > max - 80;
+      top.style.setProperty('--tt', max > 0 ? Math.max(0, Math.min(100, y / max * 100)).toFixed(1) : 0);
+      if (y < window.innerHeight) top.classList.remove('show');
+      else if (!small.matches || end || dy < -4) top.classList.add('show');
+      else if (dy > 4) top.classList.remove('show');
+      if (Math.abs(dy) > 4) lastY = y;
+      clearTimeout(idle);
+      if (small.matches && !end) idle = setTimeout(function () { top.classList.remove('show'); }, 2500);
+    };
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
     top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' }); });
   }

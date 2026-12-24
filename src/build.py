@@ -62,7 +62,7 @@ def footer(p):
     </div>
   </div>
 </footer>
-<button class="to-top" type="button" aria-label="Vissza a tetejére"><svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M7 15V1M1 7l6-6 6 6"/></svg></button>'''
+<button class="to-top" type="button" aria-label="Vissza a tetejére"><svg class="tt-ring" aria-hidden="true" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24.5"/><circle class="tt-p" cx="26" cy="26" r="24.5" pathLength="100"/></svg><svg class="tt-a" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14V2M3 7l5-5 5 5"/></svg></button>'''
 
 
 def issue_foot(p, current_href):

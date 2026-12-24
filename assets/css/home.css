@@ -224,7 +224,6 @@
   .figs dd{ font-size:34px; }
   .chart{ margin-top:10px; }
   .act2-foot{ margin-top:40px; flex-direction:column; }
-  .to-top{ display:none; }
 }
 
 /* 4. galéria-szalag */
@@ -276,7 +275,6 @@
 .chap a.on i{ background:#E8924A; border-color:#E8924A; transform:scale(1.4); }
 @media (max-width:1100px){ .chap{ display:none; } }
 
-@media (max-width:900px){ .to-top{ display:none; } }
 
 /* 3D kályha */
 .stove.is3d{ width:100%; max-width:560px; }
