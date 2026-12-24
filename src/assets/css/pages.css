@@ -282,7 +282,8 @@
 /* szerszámos láda */
 .tools{ margin-top:104px; }
 .tl-rail{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); row-gap:48px; margin-top:24px; }
-.tl-card svg{ width:100%; height:auto; overflow:visible; }
+.tl-card{ min-width:0; }
+.tl-card svg{ display:block; width:100%; height:auto; overflow:visible; }
 .tl-l{ fill:none; stroke:var(--ink); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
 .tl-c{ mix-blend-mode:multiply; }
 .tl-txt{ padding:4px 32px 0 0; }
@@ -300,8 +301,8 @@
   .tools{ margin-top:72px; }
   .tl-rail{ display:flex; margin:12px calc(-1 * var(--m)) 0; padding:0 var(--m); overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scroll-padding:0 var(--m); scrollbar-width:none; }
   .tl-rail::-webkit-scrollbar{ display:none; }
-  .tl-card{ flex:0 0 86%; max-width:380px; scroll-snap-align:start; }
-  .tl-txt{ padding:4px 24px 0 0; }
+  .tl-card{ flex:0 0 86%; min-width:0; max-width:380px; scroll-snap-align:start; } .tl-card h4{ font-size:clamp(21px,7vw,28px); white-space:nowrap; } .tl-txt{ padding-right:12px; }
+  .tl-txt{ padding:4px 12px 0 0; }
   .tl-dots{ display:flex; gap:8px; margin:28px 0 0; }
   .tl-dots i{ width:6px; height:6px; border-radius:3px; background:#CFC9C0; transition:width .35s cubic-bezier(.2,.7,.25,1), background .35s; }
   .tl-dots i.on{ width:22px; background:#B0102A; }
