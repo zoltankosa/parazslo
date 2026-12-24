@@ -160,6 +160,16 @@
     });
   });
 
+  /* kapcsolat: cím másolása */
+  $$('[data-copy]').forEach(function (b) {
+    var t = $('span', b), old = t.textContent, back = 0;
+    if (!navigator.clipboard) { b.hidden = true; return; }
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(b.dataset.copy).then(function () { t.textContent = 'Kimásolva'; b.classList.add('ok'); }, function () { t.textContent = 'Nem sikerült, jelöld ki a címet'; });
+      clearTimeout(back); back = setTimeout(function () { t.textContent = old; b.classList.remove('ok'); }, 2500);
+    });
+  });
+
   /* szerszámos láda: jelzőpontok */
   var trail2 = $('.tl-rail');
   if (trail2) {

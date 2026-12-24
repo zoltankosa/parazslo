@@ -192,7 +192,7 @@ def build(g):
       <h3 class="tan-h" id="more-title">Olvass tovább a füzetben</h3>
       <p data-fuzet aria-live="polite"></p>
       <ul class="contents">{contents}</ul>
-      <p class="tan-contact" id="kapcsolat">Van egy régi kályhád története, vagy tudsz egy mesterről? <a href="mailto:zoltan@clarityrepublic.com">zoltan@clarityrepublic.com</a></p>
+      <p class="tan-contact" id="kapcsolat">Van egy régi kályhád története, vagy tudsz egy mesterről? <a href="{{P}}kapcsolat/">Írj nekem</a></p>
     </div>
   </div>
 </section>
