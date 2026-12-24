@@ -295,3 +295,6 @@
 .nvids video{ display:block; width:100%; aspect-ratio:9 / 16; object-fit:contain; background:#14110E; }
 .nvids figcaption{ margin-top:10px; font-size:13px; line-height:1.45; color:var(--grey); }
 @media (max-width:600px){ .nvids{ grid-auto-columns:76%; gap:12px; } .nvids.one{ grid-auto-columns:100%; } .nvids.one video{ max-height:72svh; } }
+.nentry .npart{ margin-top:40px; }
+.nentry .npart h3{ margin:0; font-family:var(--serif); font-weight:300; font-size:23px; line-height:1.2; color:var(--ink); }
+.npart .nvids,.npart .npics{ margin-top:16px; }
