@@ -160,14 +160,15 @@
     });
   });
 
-  /* szerszámos láda */
-  var tls = $$('.tool');
-  if (tls.length) {
-    var tp = $('.tool-panel');
-    tls.forEach(function (b) { b.addEventListener('click', function () {
-      tls.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      tp.innerHTML = '<h3>' + b.dataset.t + '</h3><p>' + b.dataset.d + '</p>'; tp.classList.remove('in'); void tp.offsetWidth; tp.classList.add('in');
-    }); });
+  /* szerszámos láda: jelzőpontok */
+  var trail2 = $('.tl-rail');
+  if (trail2) {
+    var tcs = $$('.tl-card', trail2), tds = $$('.tl-dots i');
+    var tdot = function () {
+      var end = trail2.scrollLeft > trail2.scrollWidth - trail2.clientWidth - 8, k = end && trail2.scrollLeft > 0 ? tcs.length - 1 : Math.round(trail2.scrollLeft / (tcs[1].offsetLeft - tcs[0].offsetLeft));
+      tds.forEach(function (d, i) { d.classList.toggle('on', i === k); });
+    };
+    trail2.addEventListener('scroll', tdot, { passive: true }); tdot();
   }
   var seg = $('.seg');
   if (seg) {
