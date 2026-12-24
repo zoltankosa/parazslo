@@ -171,15 +171,20 @@
   });
 
   /* szerszámos láda: jelzőpontok */
-  var trail2 = $('.tl-rail');
-  if (trail2) {
-    var tcs = $$('.tl-card', trail2), tds = $$('.tl-dots i');
-    var tdot = function () {
-      var end = trail2.scrollLeft > trail2.scrollWidth - trail2.clientWidth - 8, k = end && trail2.scrollLeft > 0 ? tcs.length - 1 : Math.round(trail2.scrollLeft / (tcs[1].offsetLeft - tcs[0].offsetLeft));
-      tds.forEach(function (d, i) { d.classList.toggle('on', i === k); });
+  $$('.tl-rail').forEach(function (rail) {
+    var cs = $$('.tl-card', rail), ds = $$('i', rail.nextElementSibling);
+    var dot = function () {
+      var end = rail.scrollLeft > 0 && rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8, k = end ? cs.length - 1 : Math.round(rail.scrollLeft / (cs[1].offsetLeft - cs[0].offsetLeft));
+      ds.forEach(function (d, i) { d.classList.toggle('on', i === k); });
     };
-    trail2.addEventListener('scroll', tdot, { passive: true }); tdot();
-  }
+    rail.addEventListener('scroll', dot, { passive: true }); dot();
+    // a vonal akkor rajzolódik meg, amikor a kártya először látszik
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+      rail.classList.add('anim');
+      var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .1 });
+      cs.forEach(function (c) { io.observe(c); });
+    }
+  });
   var seg = $('.seg');
   if (seg) {
     var sbtns = $$('button', seg);
