@@ -150,7 +150,7 @@
     addEventListener('scroll', function () { if (!rq) rq = requestAnimationFrame(upd); }, { passive: true }); upd();
   }
   $$('img[data-zoom]').forEach(function (im) {
-    im.addEventListener('click', function () {
+    (im.closest('button') || im).addEventListener('click', function () {
       var ov = document.createElement('div'); ov.className = 'zoom-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', im.alt);
       var big = new Image(); big.src = im.currentSrc || im.src; big.alt = im.alt; ov.appendChild(big); document.body.appendChild(ov);
       requestAnimationFrame(function () { ov.classList.add('on'); });
@@ -384,10 +384,10 @@
       });
     });
   }
-  $$('.entry > button').forEach(function (b) {
+  $$('.entry > button[aria-expanded]').forEach(function (b) {
     b.addEventListener('click', function () {
       var open = b.getAttribute('aria-expanded') !== 'true';
-      $$('.entry > button').forEach(function (x) { x.setAttribute('aria-expanded', 'false'); x.nextElementSibling.classList.remove('open'); });
+      $$('.entry > button[aria-expanded]').forEach(function (x) { x.setAttribute('aria-expanded', 'false'); x.nextElementSibling.classList.remove('open'); });
       b.setAttribute('aria-expanded', open ? 'true' : 'false');
       b.nextElementSibling.classList.toggle('open', open);
     });

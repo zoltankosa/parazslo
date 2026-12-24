@@ -184,8 +184,10 @@ def build(g):
     <p class="label amber">A tanonc</p>
     <div class="tan-main">
       <h2 class="h2" id="tan-title">Ki írja <em>ezt a füzetet?</em></h2>
+      <div class="tan-who"><img src="{{P}}assets/img/zoltan.jpg" alt="Zoltán" width="480" height="600" loading="lazy" decoding="async"><div>
       <p class="tan-quote">„Kályhás tanonc vagyok. Ezt a füzetet azért írom, hogy amit a mesterségről tanulok, ne csak az enyém legyen.”</p>
       <p class="tan-by">Zoltán</p>
+      </div></div>
       <div class="tan-prog" data-start="2026-09-01" data-end="2028-04-30"><span class="tp-bar"><i></i></span><span class="tp-txt"></span></div>
       <h3 class="tan-h" id="more-title">Olvass tovább a füzetben</h3>
       <p data-fuzet aria-live="polite"></p>

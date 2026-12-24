@@ -1,8 +1,15 @@
 # Új bejegyzés: másold le a minta szótárt, töltsd ki, és tedd a lista ELEJÉRE (legújabb elöl).
+# 'minta': True -> nem jelenik meg az oldalon. Üres szövegmező címe sem jelenik meg.
+# 'kepek': (fájl az assets/img/naplo mappában, képaláírás, leírás, vágás helye)
 ENTRIES = [
+    {'datum': '', 'cim': 'Képek a műhelyből', 'cimkek': ['Csempe'],
+     'mit_csinaltam': '', 'mit_tanultam': '', 'ami_nem_sikerult': '',
+     'kepek': [
+        ('barna-kalyha-a-muhelyben.jpg', 'Barna mázas kályha, két öntöttvas ajtóval. Előtte bontott csempék.', 'Kis, barna mázas cserépkályha egy műhelyben, a tetején zöld ládával, előtte bontott csempékkel', '50% 42%'),
+        ('sarokcsempe-belulrol.jpg', 'Sarokcsempe hátulról: kormos agyagtapasztás a bordák között.', 'Fehér sarokcsempe hátoldala kormos agyaggal, munkaasztalon, törmelék között', '50% 48%'),
+     ]},
     {'datum': '2026. szeptember', 'cim': 'Első nap a kályhás képzésen', 'cimkek': ['Történet'],
-     'mit_csinaltam': '[ide jön a saját szöveged]', 'mit_tanultam': '[ide jön a saját szöveged]',
-     'ami_nem_sikerult': '[ide jön a saját szöveged]', 'foto': '', 'minta': True},
+     'mit_csinaltam': '', 'mit_tanultam': '', 'ami_nem_sikerult': '', 'kepek': [], 'minta': True},
 ]
 TAGS = ['Agyag', 'Csempe', 'Tűztér', 'Szerszám', 'Hiba', 'Történet']
 
@@ -10,15 +17,17 @@ def build(g):
     import importlib.util as _iu, pathlib as _pl
     _sp = _iu.spec_from_file_location('tools_svg', _pl.Path(__file__).parent.parent / 'tools_svg.py'); _t = _iu.module_from_spec(_sp); _sp.loader.exec_module(_t)
     tools = _t.html()
-    tags = '<button type="button" data-tag="*" aria-pressed="true">Összes</button>' + ''.join(f'<button type="button" data-tag="{t}" aria-pressed="false">{t}</button>' for t in TAGS)
+    shown = [e for e in ENTRIES if not e.get('minta')]
+    used = [t for t in TAGS if any(t in e['cimkek'] for e in shown)]
+    tags = ''
+    if len(shown) > 3 and len(used) > 1:
+        tags = '<div class="tags" role="group" aria-label="Szűrés címke szerint"><button type="button" data-tag="*" aria-pressed="true">Összes</button>' + ''.join(f'<button type="button" data-tag="{t}" aria-pressed="false">{t}</button>' for t in used) + '</div>'
     rows = ''
-    for i, e in enumerate(ENTRIES):
-        badge = '<span class="badge">Minta, cseréld le</span>' if e.get('minta') else ''
-        foto = f'<img src="{{P}}assets/img/naplo/{e["foto"]}" alt="{e["cim"]}" style="margin-top:24px">' if e['foto'] else ''
-        rows += f'''<div class="entry" data-tags="{','.join(e['cimkek'])}">
-  <button type="button" aria-expanded="false" aria-controls="e{i}"><span class="d">{e['datum']}</span><span><span class="ti">{e['cim']}{badge}</span><span class="tg">{' · '.join(e['cimkek'])}</span></span><span class="pm" aria-hidden="true">+</span></button>
-  <div class="more" id="e{i}"><h3>Mit csináltam</h3><p>{e['mit_csinaltam']}</p><h3>Mit tanultam</h3><blockquote>{e['mit_tanultam']}</blockquote><h3>Ami nem sikerült</h3><p>{e['ami_nem_sikerult']}</p>{foto}</div>
-</div>'''
+    for i, e in enumerate(shown):
+        pics = ''.join(f'<figure><button type="button" class="np-b" aria-label="Kép nagyban: {alt}"><img src="{{P}}assets/img/naplo/{f}" alt="{alt}" loading="lazy" decoding="async" data-zoom style="object-position:{pos}"></button><figcaption>{cap}</figcaption></figure>' for f, cap, alt, pos in e['kepek'])
+        text = ''.join(f'<h3>{h}</h3><p>{e[k]}</p>' for h, k in (('Mit csináltam', 'mit_csinaltam'), ('Mit tanultam', 'mit_tanultam'), ('Ami nem sikerült', 'ami_nem_sikerult')) if e[k])
+        date = f'<p class="nd">{e["datum"]}</p>' if e['datum'] else ''
+        rows += f'''<article class="nentry entry" data-tags="{','.join(e['cimkek'])}">{date}<h2>{e['cim']}</h2>{text}{f'<div class="npics">{pics}</div>' if pics else ''}</article>'''
     body = f'''
 <div class="wrap">
   <header class="page-head">
@@ -32,7 +41,7 @@ def build(g):
     <div class="bar"><span class="done"></span><span class="dot"></span></div>
     <div class="ends"><span>2026. szeptember</span><span>2028. április</span></div>
   </section>
-  <div class="tags" role="group" aria-label="Szűrés címke szerint">{tags}</div>
+  {tags}
   <div class="entries">{rows}</div>
   {tools}
 </div>
