@@ -48,8 +48,8 @@ def build(g):
     GL = [('Zöld', '#2F5246'), ('Fehér', '#E4DCCB'), ('Kobalt', '#26406E'), ('Okker', '#B8873A'), ('Bordó', '#6B2430')]
     swatches = ''.join(f'<button type="button" class="sw" data-c="{c}" data-n="{n}" aria-pressed="{"true" if i == 0 else "false"}" aria-label="{n} máz" style="--c:{c}"><span></span></button>' for i, (n, c) in enumerate(GL))
     import importlib.util as _iu, pathlib as _pl
-    _sp = _iu.spec_from_file_location('stove_svg', _pl.Path(__file__).parent.parent / 'stove_svg.py'); _m = _iu.module_from_spec(_sp); _sp.loader.exec_module(_m)
-    stoveA = _m.svg('a', 'Cserépkályha, amelyet te raksz össze')
+    _sp = _iu.spec_from_file_location('kalyha_svg', _pl.Path(__file__).parent.parent / 'kalyha_svg.py'); _m = _iu.module_from_spec(_sp); _sp.loader.exec_module(_m)
+    kalyha = _m.html(ARROW)
     WOODS = [('szaraz', 'Száraz bükk', 'két nyáron át száradt'), ('friss', 'Friss fa', 'ősszel vágták'), ('festett', 'Festett deszka', 'régi ablakkeret')]
     woods = ''.join(f'<button type="button" class="wood" data-wood="{k}"><span class="wn">{n}</span><span class="wd">{d}</span></button>' for k, n, d in WOODS)
     stops = ''.join(
@@ -109,55 +109,7 @@ def build(g):
   </div>
 </section>
 
-<section class="act2 act3 on-dark" id="kalyha" aria-labelledby="act2-title">
-  <div class="act3-glow" aria-hidden="true"></div><div class="flash" aria-hidden="true"></div>
-  <div class="wrap act2-in">
-    <div class="act-head grid">
-      <p class="label amber">II. fejezet · Hogyan működik</p>
-      <div class="act2-title">
-        <h2 class="h2" id="act2-title">Építsd fel,<br><em>aztán gyújts be.</em></h2>
-        <p class="sub">Hét koppintás, és áll a kályhád. Aztán begyújtasz, és végignézel egy napot: hová megy a hő, és miért fűt még másnap is.</p>
-      </div>
-    </div>
-    <div class="ws grid">
-      <div class="ws-stage"><button class="stove tap" type="button" data-stove="a" aria-label="Következő rész felépítése" style="color:#2F5246">{stoveA}<span class="tap-ring" aria-hidden="true"></span></button></div>
-      <div class="ws-panel">
-        <ol class="phases" aria-label="Lépések"><li class="now" data-ph="build">Építés</li><li data-ph="wood">Fa</li><li data-ph="fire">Gyújtás</li><li data-ph="time">Egy nap</li></ol>
-        <div class="phase-build">
-          <div class="prog-bar" aria-hidden="true"><i data-pfill></i></div>
-          <p class="ws-count" aria-hidden="true"><b data-pn>0</b> / 7 · <span data-pname>Tervrajz</span></p>
-          <div class="fact" data-fact aria-live="polite"></div>
-          <button class="act-btn big" type="button" data-go>Koppints a kályhára</button>
-          <div class="result" data-buildresult hidden></div>
-        </div>
-        <div class="phase-fire" hidden>
-        <p class="ws-say" data-fsay aria-live="polite">Mivel fűtesz?<small>Válassz fát. Az egyik nem kerülhet a tűzre.</small></p>
-        <div class="ctl" data-ctl="wood"><div class="woods" role="group" aria-label="Tűzifa">{woods}</div></div>
-        <div class="ctl" data-ctl="fire" hidden>
-          <button class="hold" type="button" data-hold><svg class="ring" aria-hidden="true" viewBox="0 0 56 56"><circle cx="28" cy="28" r="25"/><circle class="prog" cx="28" cy="28" r="25"/></svg><span>Tartsd lenyomva a gyufát</span></button>
-        </div>
-        <div class="ctl" data-ctl="time" hidden>
-          <dl class="figs"><div><dt>Eltelt idő</dt><dd data-hours>0 óra</dd></div><div><dt>Csempe felszíne</dt><dd data-temp>20 °C</dd></div></dl>
-          <svg class="chart" role="img" aria-label="A csempe hőmérséklete 24 órán át" viewBox="0 0 320 170">
-            <path d="M0 150H320M0 90H320M0 30H320" stroke="rgba(239,230,216,.12)"/>
-            <g fill="#8F8372" font-size="10" font-family="Inter Tight, Arial"><text x="0" y="166">0 óra</text><text x="150" y="166">12</text><text x="304" y="166">24</text><text x="0" y="24">70 °C</text><text x="0" y="84">45 °C</text></g>
-            <polyline data-curve-ref fill="none" stroke="rgba(239,230,216,.3)" stroke-width="1" stroke-dasharray="3 4" points="0,150"/>
-            <polyline data-curve-all fill="none" stroke="rgba(242,166,90,.3)" stroke-width="1.2" points="0,150"/>
-            <polyline data-curve fill="none" stroke="#F2A65A" stroke-width="2.4" stroke-linejoin="round" points="0,150"/>
-            <line data-vline x1="0" x2="0" y1="20" y2="150" stroke="rgba(239,230,216,.25)"/>
-            <circle data-dot r="5" cx="0" cy="150" fill="#F7EFE3"/>
-          </svg>
-          <label class="big-lbl" for="time-range">Lépj óráról órára</label>
-          <input class="big-range" id="time-range" type="range" min="0" max="24" step="1" value="0">
-          <button class="linkbtn" type="button" data-fxray aria-pressed="false">Nézz bele: hol van most a hő?</button>
-          <div class="result" data-result hidden></div>
-        </div>
-        </div>
-      </div>
-    </div>
-    <a class="next-line on-dark" href="#csempe"><span>Következik · III. fejezet</span>Milyen szép lehet <i aria-hidden="true">↓</i></a>
-  </div>
-</section>
+{kalyha}
 
 <section class="ch4" id="csempe" aria-labelledby="ch4-title">
   <div class="wrap">
@@ -197,9 +149,6 @@ def build(g):
   </div>
 </section>
 '''
-    import hashlib as _h
-    _v = _h.md5((_pl.Path(__file__).parent.parent / 'assets/js/stove3d.js').read_bytes()).hexdigest()[:8]
-    body += f'<script type="module" src="{{P}}assets/js/stove3d.js?v={_v}"></script>'
     g['page']('', 'Parázsló – füzetek a cserépkályháról',
               'Egy kályhás tanonc füzete a cserépkályháról: történet, működés, fűtési tanácsok, egy 1879-es mintakönyv és műhelynapló.',
-              body, css=('home.css',), js=('home.js',), header_inside=True)
+              body, css=('home.css',), js=('home.js', 'kalyha.js'), header_inside=True)
