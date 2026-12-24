@@ -107,3 +107,27 @@
   .vs{ margin-top:72px; } .vs-pair{ margin-top:24px; } .vs figcaption b{ font-size:clamp(17px,5.5vw,22px); } .vs figcaption span{ font-size:15px; }
 }
 @media (min-width:901px){ .fu .kl-scene{ -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent); mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent); } }
+
+/* ===== Öt szabály: egy este, öt döntés ===== */
+.loss{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; max-width:560px; margin-top:8px; }
+.loss figure{ margin:0; min-width:0; } .loss svg{ display:block; width:100%; height:auto; }
+.loss circle{ fill:#DDB680; } .loss .gone circle{ fill:#B0102A; } .loss path{ fill:none; stroke:var(--ink); stroke-width:1.9; stroke-linecap:round; } .loss .gone{ transform:translate(3px,-5px); }
+.loss b{ display:block; margin-top:12px; font-family:var(--serif); font-weight:300; font-size:clamp(28px,8.6vw,48px); line-height:1.1; white-space:nowrap; } .loss figure + figure b{ color:#B0102A; } .loss span{ display:block; margin-top:4px; font-size:16px; color:var(--grey); }
+.loss-n{ margin:40px 0 56px; font-size:17px; line-height:1.55; }
+.ev .brk,.ev .back,.ev .tile,.ev .dish{ transition:fill .9s; } .ev .flame{ transition:transform .7s cubic-bezier(.2,.7,.25,1), opacity .5s; }
+.ev .glow{ opacity:calc(var(--fire) * .9); } .ev .smoke{ opacity:min(1,calc(var(--fire) * 1.4)); } .ev .stream{ opacity:calc(var(--fire) * .3); transition:opacity .6s, stroke-width .6s; }
+.ev.smoky .stream,.ev.wet .stream{ stroke:#A9A39A; stroke-width:19; opacity:calc(.12 + var(--fire) * .6); } .ev:not(.lit) .stream{ opacity:0; }
+.ev.few .logs > *:nth-child(3),.ev.few .logs > *:nth-child(4),.ev.few .logs > *:nth-child(5),.ev.few .logs > *:nth-child(6){ opacity:.0; }
+.ev .logs > *{ transition:opacity .35s, transform .5s; } .ev.few .logs > *:nth-child(7){ transform:translate(-16px,19px); } .ev.few .flame{ transform:translate(-16px,18px) scale(calc(.45 + var(--fire) * .8)); }
+.ev .co-t{ font:600 12px var(--sans); fill:#161412; text-anchor:middle; } .ev .co-b{ fill:#F3E8D6; } .ev[data-mood="este"] .co .k{ stroke:#161412; } .ev .co-l{ fill:#4F8A74; } .ev .co-w{ opacity:0; } .ev[data-mood="este"] .co-w .k{ stroke:#FF5B4A; }
+.ev.alarm .co-l{ fill:#E0182F; } .ev.alarm .co{ animation:evco .5s linear infinite; transform-box:fill-box; transform-origin:center; } .ev.alarm .co-w{ opacity:1; } @keyframes evco{ 25%{ transform:rotate(-4deg); } 75%{ transform:rotate(4deg); } }
+.ev .brush path{ fill:none; stroke:#F3E8D6; stroke-width:2.6; stroke-linecap:round; } .ev .brush{ transform:translateY(-90px); } .ev.sweep .brush{ transform:translateY(300px); transition:transform 2s cubic-bezier(.45,.1,.3,1); }
+.ev .puffs path{ fill:none; stroke:#A9A39A; stroke-width:12; stroke-linecap:round; opacity:.6; stroke-dasharray:200; stroke-dashoffset:200; } .ev.backs .puffs path{ stroke-dashoffset:0; transition:stroke-dashoffset 1.8s ease-out; } .ev:not(.backs) .puffs{ opacity:0; }
+.fu-temp b.ev-d{ display:flex; gap:10px; line-height:1; font-size:0; } .ev-d i{ width:13px; height:13px; border-radius:50%; border:1.5px solid currentColor; opacity:.5; transition:background .35s; } .ev-d .on{ opacity:1; } .ev-d .ok{ opacity:1; background:#F2A65A; } .ev-d .no{ opacity:1; border-color:#D8324A; background:#D8324A; }
+.ev[data-mood="reggel"] .ev-d{ color:#C46A2A; }
+.ev-safe{ margin-top:32px; padding:20px 0 20px 20px; border-left:3px solid #B0102A; max-width:640px; font-size:16px; line-height:1.6; } .ev-safe b{ font-weight:500; }
+.ev-list{ margin-top:88px; } .ev-list ol{ margin-top:32px; max-width:760px; counter-reset:r; } .ev-list li{ counter-increment:r; display:grid; grid-template-columns:56px minmax(0,1fr); padding:22px 0; border-top:1px solid var(--line); }
+.ev-list li::before{ content:counter(r); grid-row:1 / 3; font-family:var(--serif); font-weight:300; font-size:40px; line-height:1; color:#B0102A; } .ev-list b{ font-family:var(--serif); font-weight:300; font-size:25px; line-height:1.2; } .ev-list li p{ margin-top:8px; font-size:16px; line-height:1.6; color:var(--body2); }
+@media (min-width:901px){ .fu-temp b.ev-d{ margin-top:14px; } }
+@media (max-width:900px){ .loss{ gap:20px; } .ev-list{ margin-top:64px; } .ev-list li{ grid-template-columns:44px minmax(0,1fr); } }
+@media (max-width:345px){ .kl-tx h2,.kl-tx h3{ font-size:23px; } .kl-tx p{ font-size:14.5px; } }

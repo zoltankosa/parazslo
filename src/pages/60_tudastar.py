@@ -1,6 +1,6 @@
 ART = [('Történet', 'A palotától a parasztházig', 'tudastar/a-palotatol-a-paraszthazig/', 'Hatszáz év, Visegrádtól Kalotaszegig.'),
  ('Működés', 'Hogyan működik a cserépkályha?', 'tudastar/hogyan-mukodik/', 'Menj végig a füsttel a tűztértől a kéményig, és nézd meg, mi marad bent.'),
- ('Tudás', 'Öt szabály a helyes fűtéshez', 'tudastar/ot-szabaly/', 'Öt kártya és egy rövid kvíz arról, hogyan fűts biztonságosan és jól.'),
+ ('Tudás', 'Öt szabály a helyes fűtéshez', 'tudastar/ot-szabaly/', 'Egy este, öt döntés. Nézd meg, mennyi hő marad reggelre.'),
  ('Csempetár', 'Hatszáz év csempéi', 'csempetar/', 'Gótikus mérművektől a gyári mintalapig, egy 1879-es mintakönyvvel és egy játékkal.'),
  ('Műhely', 'Tanoncnapló', 'tanoncnaplo/', 'Amit a képzésen és a műhelyben tanulok, hibákkal együtt.')]
 

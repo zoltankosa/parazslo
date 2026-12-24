@@ -20,7 +20,7 @@ STRAIGHT = 'M212 372C214 320 210 250 214 200C218 176 240 176 240 158C240 120 250
 SPOTS = [(347, 300, 'Kémény'), (190, 484, 'Lábazat'), (212, 410, 'Ajtó'), (212, 432, 'Tűztér'), (212, 280, 'Füstjárat'), (115, 320, 'Csempék'), (187, 156, 'Párkány és füstcső')]
 
 
-def svg(play=True):
+def svg(play=True, extra=''):
     o = '''<defs><radialGradient id="kl-g"><stop offset="0" stop-color="#F2A65A" stop-opacity=".62"/><stop offset="1" stop-color="#F2A65A" stop-opacity="0"/></radialGradient>
 <radialGradient id="kl-h"><stop offset="0" stop-color="#E8843A" stop-opacity=".6"/><stop offset="1" stop-color="#E8843A" stop-opacity="0"/></radialGradient>
 <linearGradient id="kl-s" gradientUnits="userSpaceOnUse" x1="0" y1="372" x2="0" y2="0"><stop offset="0" stop-color="#FFB35C"/><stop offset=".6" stop-color="#C9A98A"/><stop offset="1" stop-color="#9A968F"/></linearGradient>
@@ -56,7 +56,7 @@ def svg(play=True):
     o += '<g class="cat">' + F('M10 500C2 470 24 448 48 456C66 448 82 462 76 482C74 494 66 500 58 500Z', 'catf') + L('M4 498C-4 464 22 442 44 452L45 438L55 447L67 440L69 456C76 468 70 482 56 482C46 482 40 474 42 466M4 498C14 504 48 503 58 496C64 490 56 484 46 488C36 491 24 492 18 486') + L('M50 462C52 464 55 464 57 462M61 462C63 464 65 463 66 461', 1.6) + '</g>'
     o += L('M-300 501C-100 500 20 499 72 500M302 500C330 502 500 499 700 501')
     if not play:
-        o += '<g class="ember"><circle r="15" opacity=".25"/><circle r="8"/></g>'
+        o += '<g class="ember"><circle r="15" opacity=".25"/><circle r="8"/></g>' if not extra else extra
         return f'<svg class="kl-svg" viewBox="0 0 390 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Félbevágott cserépkályha: a füst a tűztértől négy terelőlap között kanyarogva jut a kéménybe">{o}</svg>'
     # gyufa
     o += '<g class="match" role="button" tabindex="-1" aria-label="Gyufa: meggyújtom a gyújtóst"><circle cx="286" cy="418" r="46" fill="transparent"/><circle class="m-r" cx="300" cy="428" r="28"/><path d="M250 398L300 428" stroke="#F0D3A2" stroke-width="6" stroke-linecap="round"/><path class="m-f" d="M250 400C236 396 240 382 236 370C252 376 260 388 256 398Z" fill="#FFD58A"/><circle cx="251" cy="398" r="4.5" fill="#B0102A"/></g>'

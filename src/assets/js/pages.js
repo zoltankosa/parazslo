@@ -25,27 +25,6 @@
     sel(0);
   }
 
-  /* Rakd meg a tüzet */
-  var stk = $('.stack');
-  if (stk) {
-    var ssvg = $('.stack-svg', stk), layers = $$('.layer', stk), smsg = $('[data-smsg]', stk), sres = $('[data-sreset]', stk), tb = $$('.tray-b', stk), need = 0;
-    var NEXT = ['Mi kerül legalulra?', 'Jó: alul a vastag hasábok. Mi jön rájuk?', 'Keresztben, hogy legyen hely a levegőnek. És most?', 'A gyújtós felülre kerül. Mivel kap lángra könnyen?', 'Minden a helyén. Mi hiányzik még?'];
-    var DONE = '<b>Ég a tűz, felülről lefelé.</b> Így a füst átmegy a forró lángon, és elég. Tisztább égés, kevesebb korom, és nem kell piszkálni.';
-    function sset(t, bad) { smsg.innerHTML = t; smsg.classList.toggle('bad', !!bad); }
-    tb.forEach(function (b) {
-      b.addEventListener('click', function () {
-        b.classList.remove('nope'); void b.offsetWidth;
-        if (b.dataset.kind === 'no') { b.classList.add('nope', 'used'); sset('<b>' + $('b', b).textContent + ': nem.</b> ' + b.dataset.why, true); return; }
-        var i = +b.dataset.i;
-        if (i !== need) { b.classList.add('nope'); sset('Még nem. Felülről gyújtunk: alul a vastag fa, fölötte a vékonyabb, legfelül a gyújtós.', true); return; }
-        b.classList.add('used'); layers[i].classList.add('on'); need++;
-        if (need === 5) { ssvg.classList.add('lit'); sset(DONE); sres.hidden = false; tb.forEach(function (x) { x.classList.add('used'); }); }
-        else sset(NEXT[need]);
-      });
-    });
-    sres.addEventListener('click', function () { need = 0; layers.forEach(function (l) { l.classList.remove('on'); }); ssvg.classList.remove('lit'); tb.forEach(function (x) { x.classList.remove('used', 'nope'); }); sres.hidden = true; sset(NEXT[0]); });
-  }
-
   /* olvasási csík és képnagyítás a cikkben */
   var art = $('.article-body');
   if (art) {
@@ -89,41 +68,6 @@
       cs.forEach(function (c) { io.observe(c); });
     }
   });
-  /* kártyák (III.) */
-  $$('.card').forEach(function (c) {
-    c.addEventListener('click', function () { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
-  });
-
-  /* kvíz (III.) */
-  var quiz = $('.quiz');
-  if (quiz) {
-    var data = JSON.parse($('#quiz-data').textContent), qi = 0, score = 0;
-    var qc = $('.q-count', quiz), q = $('.q', quiz), ans = $('.ans', quiz), fb = $('.fb', quiz);
-    var render = function () {
-      fb.className = 'fb'; fb.innerHTML = '';
-      if (qi >= data.length) {
-        qc.textContent = 'Eredmény'; q.textContent = score + ' / ' + data.length;
-        ans.innerHTML = '<button class="btn" type="button">Újra</button>';
-        ans.firstChild.addEventListener('click', function () { qi = 0; score = 0; render(); });
-        ans.firstChild.focus(); return;
-      }
-      qc.textContent = (qi + 1) + ' / ' + data.length; q.textContent = data[qi][0];
-      ans.innerHTML = '<button class="btn ghost" type="button" data-v="1">Igaz</button><button class="btn ghost" type="button" data-v="0">Hamis</button>';
-      $$('button', ans).forEach(function (b) {
-        b.addEventListener('click', function () {
-          var right = (b.dataset.v === '1') === data[qi][1];
-          if (right) score++;
-          fb.className = 'fb ' + (right ? 'ok' : 'no');
-          fb.innerHTML = '<b>' + (right ? 'Így van.' : 'Nem egészen.') + '</b> ' + (data[qi][1] ? 'Igaz' : 'Hamis') + ': ' + data[qi][2];
-          ans.innerHTML = '<button class="btn" type="button">' + (qi === data.length - 1 ? 'Eredmény' : 'Következő') + '</button>';
-          ans.firstChild.addEventListener('click', function () { qi++; render(); });
-          ans.firstChild.focus();
-        });
-      });
-    };
-    render();
-  }
-
   /* tábla-néző (IV.) */
   var viewer = $('.viewer');
   if (viewer) {

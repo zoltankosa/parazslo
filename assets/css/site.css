@@ -75,7 +75,7 @@ ul,ol{ padding:0; list-style:none; }
 .menu-btn{ display:none; align-items:center; gap:10px; min-height:44px; padding:0; background:none; border:0; font-size:13px; cursor:pointer; }
 @media (max-width:900px){
   .site-header{ height:64px; }
-  .brand img{ height:28px; } .brand span{ font-size:24px; }
+  .brand{ gap:12px; } .brand img{ height:34px; } .brand span{ font-size:29.3px; }
   .nav{ display:none; }
   .menu-btn{ display:flex; }
 }

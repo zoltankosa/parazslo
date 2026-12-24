@@ -7,7 +7,7 @@ NAV = [('Tudástár', 'tudastar/'), ('Csempetár', 'csempetar/'), ('Galéria', '
 ISSUE = [
     ('I.', 'A palotától a parasztházig', 'tudastar/a-palotatol-a-paraszthazig/', 'Hatszáz év, Visegrádtól Kalotaszegig.'),
     ('II.', 'Hogyan működik a cserépkályha?', 'tudastar/hogyan-mukodik/', 'Menj végig a füsttel a tűztértől a kéményig.'),
-    ('III.', 'Öt szabály a helyes fűtéshez', 'tudastar/ot-szabaly/', 'Öt kártya és egy rövid kvíz.'),
+    ('III.', 'Öt szabály a helyes fűtéshez', 'tudastar/ot-szabaly/', 'Egy este, öt döntés. Mennyi hő marad reggelre?'),
     ('IV.', 'Csempetár', 'csempetar/', 'Hatszáz év csempéi és egy játék: melyik századból való?'),
     ('V.', 'Tanoncnapló', 'tanoncnaplo/', 'Amit a műhelyben tanulok, hétről hétre.'),
 ]
