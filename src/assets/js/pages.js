@@ -226,10 +226,35 @@
     var vimg = $('.v-stage img', viewer), vstage = $('.v-stage', viewer);
     var vi = 0, z = 1, tx = 0, ty = 0, last = null, lastFocus = null;
     var apply = function () { vimg.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + z + ')'; };
+    // a kép soha nem maradhat az előzőn: előbb a már betöltött kicsi, aztán a nagy
+    var ready = {}, smalls = {};
+    $$('.plate').forEach(function (b, i) { smalls[b.dataset.i !== undefined ? +b.dataset.i : i] = $('img', b); });
+    var load = function (i, cb) {
+      i = (i + plates.length) % plates.length;
+      if (ready[i]) { cb && cb(); return; }
+      var im = new Image(); im.onload = function () { ready[i] = true; cb && cb(); }; im.src = plates[i].src;
+    };
+    var setPic = function (i) {
+      var sm = smalls[i], has = sm && sm.complete && sm.naturalWidth;
+      vimg.alt = plates[i].title;
+      if (ready[i]) vimg.src = plates[i].src;
+      else if (has) vimg.src = sm.currentSrc || sm.src;
+      else vimg.removeAttribute('src');
+      vstage.classList.toggle('loading', !ready[i] && !has);
+      if (!ready[i] && !has && sm) {
+        sm.loading = 'eager';
+        sm.addEventListener('load', function () { if (vi === i && !ready[i]) { vimg.src = sm.currentSrc || sm.src; vstage.classList.remove('loading'); } }, { once: true });
+      }
+      load(i, function () {
+        if (vi !== i) return;
+        vimg.src = plates[i].src; vstage.classList.remove('loading');
+        load(i + 1); load(i - 1);
+      });
+    };
     var show = function (i) {
       vi = (i + plates.length) % plates.length; z = 1; tx = 0; ty = 0;
       var pl = plates[vi];
-      vimg.src = pl.src; vimg.alt = pl.title;
+      setPic(vi);
       $('.count', viewer).textContent = (vi + 1) + ' / ' + plates.length;
       $('h2', viewer).textContent = pl.title;
       var sub = $('.v-sub', viewer), cr = $('.v-cred', viewer);
