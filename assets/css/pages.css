@@ -289,3 +289,9 @@
 .next-ch.big .arr{ right:40px; font-size:28px; color:#F2A65A; transition:transform .3s; }
 .next-ch.big:hover{ background:#1F1A15; } .next-ch.big:hover .arr{ transform:translate(8px,-50%); }
 @media (max-width:600px){ .next-ch.big{ margin-top:64px; padding:28px 64px 28px 24px; } .next-ch.big .arr{ right:24px; } }
+
+.nvids{ display:grid; grid-auto-flow:column; grid-auto-columns:240px; gap:16px; margin-top:24px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; }
+.nvids figure{ min-width:0; margin:0; scroll-snap-align:start; }
+.nvids video{ display:block; width:100%; aspect-ratio:9 / 16; object-fit:contain; background:#14110E; }
+.nvids figcaption{ margin-top:10px; font-size:13px; line-height:1.45; color:var(--grey); }
+@media (max-width:600px){ .nvids{ grid-auto-columns:76%; gap:12px; } .nvids.one{ grid-auto-columns:100%; } .nvids.one video{ max-height:72svh; } }

@@ -32,6 +32,11 @@
     var rq = 0, upd = function () { rq = 0; var r = art.getBoundingClientRect(), tot = r.height - innerHeight * 0.6; rb.style.transform = 'scaleX(' + Math.max(0, Math.min(1, -r.top / Math.max(1, tot))).toFixed(3) + ')'; };
     addEventListener('scroll', function () { if (!rq) rq = requestAnimationFrame(upd); }, { passive: true }); upd();
   }
+  /* egyszerre csak egy videó szóljon */
+  document.addEventListener('play', function (e) {
+    $$('video').forEach(function (v) { if (v !== e.target) v.pause(); });
+  }, true);
+
   $$('img[data-zoom]').forEach(function (im) {
     (im.closest('button') || im).addEventListener('click', function () {
       var ov = document.createElement('div'); ov.className = 'zoom-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', im.alt);

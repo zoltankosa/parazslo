@@ -1,7 +1,30 @@
 # Új bejegyzés: másold le a minta szótárt, töltsd ki, és tedd a lista ELEJÉRE (legújabb elöl).
 # 'minta': True -> nem jelenik meg az oldalon. Üres szövegmező címe sem jelenik meg.
+# 'videok': (név az assets/video mappában: név.mp4 + név.jpg borítókép, képaláírás)
 # 'kepek': (fájl az assets/img/naplo mappában, képaláírás, leírás, vágás helye)
 ENTRIES = [
+    {'datum': '', 'cim': 'Ég a tűz', 'cimkek': ['Tűztér'],
+     'mit_csinaltam': '', 'mit_tanultam': '', 'ami_nem_sikerult': '', 'kepek': [],
+     'videok': [('eg-a-tuz', 'Parázs az üvegajtó mögött, barna mázas kályhában.')]},
+    {'datum': '2026. december 24.', 'cim': 'Bontott kályha a műhelyben', 'cimkek': ['Csempe'],
+     'mit_csinaltam': '', 'mit_tanultam': '', 'ami_nem_sikerult': '',
+     'videok': [('bontott-kalyha', 'Körbejárás a műhelyben: bontott csempék és a sarokelem belseje.')],
+     'kepek': [
+        ('ives-csempek.jpg', 'Íves mintájú csempék a fal mellett.', 'Drapp, íves díszítésű kályhacsempék egy fal mellé állítva', '50% 50%'),
+        ('samott-az-asztalon.jpg', 'Bontott téglák az asztalon, mögöttük barna mázas kályha.', 'Kormos téglák és törmelék egy kis asztalon, mellette barna kályha és fehér csempék', '50% 45%'),
+     ]},
+    {'datum': '2026. december 6.', 'cim': 'Munka a tűztérben', 'cimkek': ['Tűztér', 'Agyag'],
+     'mit_csinaltam': '', 'mit_tanultam': '', 'ami_nem_sikerult': '',
+     'videok': [
+        ('tuzter-elotte', 'A kályha és a nyitott tűztér a munka elején.'),
+        ('tuzter-belul', 'Benyúlás a tűztérbe.'),
+        ('tuzter-tapasztas', 'Tapasztás a tűztér falára.'),
+        ('tuzter-lampaval', 'A tűztér falai lámpafényben.'),
+     ],
+     'kepek': [
+        ('tuzter-belulrol.jpg', 'A tűztér belülről, alul a rostéllyal.', 'Egy kályha tűzterének belseje tapasztott falakkal és rostéllyal', '52% 50%'),
+        ('barna-kalyha-nappaliban.jpg', 'A barna mázas kályha a nappaliban. A kutya alszik.', 'Nagy, sötétbarna mázas cserépkályha egy nappaliban, a kanapén alvó kutya', '50% 42%'),
+     ]},
     {'datum': '', 'cim': 'Képek a műhelyből', 'cimkek': ['Csempe'],
      'mit_csinaltam': '', 'mit_tanultam': '', 'ami_nem_sikerult': '',
      'kepek': [
@@ -25,9 +48,11 @@ def build(g):
     rows = ''
     for i, e in enumerate(shown):
         pics = ''.join(f'<figure><button type="button" class="np-b" aria-label="Kép nagyban: {alt}"><img src="{{P}}assets/img/naplo/{f}" alt="{alt}" loading="lazy" decoding="async" data-zoom style="object-position:{pos}"></button><figcaption>{cap}</figcaption></figure>' for f, cap, alt, pos in e['kepek'])
+        vids = ''.join(f'<figure><video controls playsinline preload="none" poster="{{P}}assets/video/{v}.jpg" aria-label="{cap}"><source src="{{P}}assets/video/{v}.mp4" type="video/mp4"></video><figcaption>{cap}</figcaption></figure>' for v, cap in e.get('videok', []))
+        if vids: vids = f'<div class="nvids{" one" if len(e["videok"]) == 1 else ""}">{vids}</div>'
         text = ''.join(f'<h3>{h}</h3><p>{e[k]}</p>' for h, k in (('Mit csináltam', 'mit_csinaltam'), ('Mit tanultam', 'mit_tanultam'), ('Ami nem sikerült', 'ami_nem_sikerult')) if e[k])
         date = f'<p class="nd">{e["datum"]}</p>' if e['datum'] else ''
-        rows += f'''<article class="nentry entry" data-tags="{','.join(e['cimkek'])}">{date}<h2>{e['cim']}</h2>{text}{f'<div class="npics">{pics}</div>' if pics else ''}</article>'''
+        rows += f'''<article class="nentry entry" data-tags="{','.join(e['cimkek'])}">{date}<h2>{e['cim']}</h2>{text}{vids}{f'<div class="npics">{pics}</div>' if pics else ''}</article>'''
     body = f'''
 <div class="wrap">
   <header class="page-head">
