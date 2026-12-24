@@ -25,102 +25,6 @@
     sel(0);
   }
 
-  /* metszet (II.) */
-  var cut = $('.cut');
-  if (cut) {
-    var markers = $$('.marker', cut), listBtns = $$('.cut-list button', cut);
-    var num = $('.cut-panel .num'), title = $('.cut-panel h2'), text = $('.cut-panel .desc');
-    var pick = function (i) {
-      markers.forEach(function (m, k) { m.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
-      listBtns.forEach(function (m, k) { m.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
-      $$('.part', cut).forEach(function (p) { p.classList.toggle('on', p.dataset.part === String(i + 1)); });
-      var m = markers[i];
-      num.textContent = '0' + (i + 1); title.textContent = m.dataset.title; text.textContent = m.dataset.text;
-    };
-    markers.forEach(function (m, i) {
-      m.addEventListener('click', function () { pick(i); });
-      m.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); } });
-    });
-    listBtns.forEach(function (b, i) { b.addEventListener('click', function () { pick(i); }); });
-    pick(0);
-    var smokeBtn = $('[data-smoke]'), smoke = $('.smoke', cut);
-    if (smokeBtn && smoke) smokeBtn.addEventListener('click', function () {
-      smoke.classList.add('show');
-      if (reduce.matches || !smoke.animate) return;
-      var len = smoke.getTotalLength();
-      smoke.style.strokeDasharray = len; smoke.style.strokeDashoffset = len;
-      var a = smoke.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 3200, easing: 'ease-in-out', fill: 'forwards' });
-      a.onfinish = function () { smoke.style.strokeDasharray = '6 8'; smoke.style.strokeDashoffset = 0; };
-    });
-  }
-
-  /* Kövesd a füstöt */
-  var fol = $('.follow');
-  if (fol) {
-    var fsvg = $('.follow-svg', fol), trail = $('.trail', fol), puff = $('.puff', fol), puffC = $('.puff-c', fol);
-    var fr = $('#follow-range'), ft = $('[data-ft]', fol), fk = $('[data-fk]', fol), fbar = $('[data-fbar]', fol), ffact = $('[data-ffact]', fol), fplay = $('[data-fplay]', fol), exitT = $('.exit-t', fol);
-    var bafs = $$('.baf .glow', fol), L = trail.getTotalLength(), S = [], NS = 240;
-    for (var k = 0; k <= NS; k++) { var pt = trail.getPointAtLength(L * k / NS); S.push([pt.x, pt.y]); }
-    trail.style.strokeDasharray = L; trail.style.strokeDashoffset = L;
-    // a járat szakaszai (hossz-arány), hol melyik terelőlap fölött jár a füst
-    var segs = [], acc = 0, P = [[180,420],[180,372],[276,372],[276,312],[84,312],[84,252],[276,252],[276,192],[84,192],[84,132],[276,132],[276,72],[338,72],[338,8]];
-    for (var q = 1; q < P.length; q++) { acc += Math.hypot(P[q][0] - P[q-1][0], P[q][1] - P[q-1][1]); segs.push(acc / L); }
-    var legEnd = [segs[1], segs[3], segs[5], segs[7], segs[9], 1];
-    var FACTS = [
-      '<b>Tűztér, 800–900 °C.</b> Itt ég el a fa, nagy lánggal. Ilyen forrón ég tisztán, kevés füsttel.',
-      '<b>Első forduló.</b> A forró füst nekiütközik az első samott terelőlapnak, és a hője nagy részét már itt átadja.',
-      '<b>Második forduló.</b> A füst visszafordul. A samott falak egyre melegebbek, a füst egyre hűvösebb.',
-      '<b>Harmadik forduló.</b> Ezért kanyarog a járat: minél hosszabb az út, annál több hő marad a kályhában.',
-      '<b>Negyedik forduló.</b> Már csak langyos füst jár itt. A felső csempék is kapnak a melegből.',
-      '<b>Kémény.</b> A kéménybe már csak kb. 150 °C-os füst jut. A hő többi része a kályha tömegében maradt: ezt adja vissza órákon át.'
-    ];
-    var f = 0, playing = 0, lastLeg = -1;
-    function temp(x) { return 150 + 750 * Math.exp(-3.4 * x) - 750 * Math.exp(-3.4) * x; }
-    function heatCol(T) { var k = Math.max(0, Math.min(1, (T - 150) / 750)); var r = Math.round(150 + 105 * Math.min(1, k * 1.6)), g = Math.round(140 + 60 * k), b = Math.round(130 - 90 * k); return 'rgb(' + r + ',' + g + ',' + b + ')'; }
-    function setF(x, fromRange) {
-      f = Math.max(0, Math.min(1, x));
-      var pt = trail.getPointAtLength(L * f), T = temp(f);
-      puff.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ')');
-      puff.style.color = heatCol(T); puffC.setAttribute('r', (16 + 6 * f).toFixed(1));
-      puff.setAttribute('aria-valuenow', Math.round(f * 100));
-      trail.style.strokeDashoffset = L * (1 - f);
-      ft.textContent = Math.round(T / 10) * 10 + ' °C';
-      var kept = Math.round((900 - T) / (900 - 20) * 100); fk.textContent = kept + '%'; fbar.style.width = kept + '%';
-      var leg = 0; while (leg < legEnd.length - 1 && f > legEnd[leg] + 0.001) leg++;
-      bafs.forEach(function (g, i) {
-        var passed = f >= legEnd[i] - 0.02; var Ti = temp(legEnd[i]);
-        g.style.opacity = passed ? (0.15 + 0.7 * (Ti - 150) / 750).toFixed(2) : 0;
-      });
-      if (leg !== lastLeg) { ffact.innerHTML = FACTS[leg]; lastLeg = leg; }
-      exitT.textContent = f > 0.97 ? 'kb. 150 °C' : '';
-      if (!fromRange) fr.value = Math.round(f * 1000);
-      fr.style.setProperty('--p', (f * 100) + '%');
-    }
-    fr.addEventListener('input', function () { stopPlay(); setF(fr.value / 1000, true); });
-    function svgPt(e) { var r = fsvg.getBoundingClientRect(), vb = fsvg.viewBox.baseVal, s = Math.min(r.width / vb.width, r.height / vb.height), ox = (r.width - vb.width * s) / 2, oy = (r.height - vb.height * s) / 2; return [(e.clientX - r.left - ox) / s, (e.clientY - r.top - oy) / s]; }
-    var dragging = false;
-    function near(e) {
-      var p = svgPt(e), best = -1, bd = 1e9, lo = Math.max(0, Math.floor((f - 0.12) * NS)), hi = Math.min(NS, Math.ceil((f + 0.12) * NS));
-      for (var k = lo; k <= hi; k++) { var dx = S[k][0] - p[0], dy = S[k][1] - p[1], d = dx * dx + dy * dy; if (d < bd) { bd = d; best = k; } }
-      return best / NS;
-    }
-    puff.addEventListener('pointerdown', function (e) { dragging = true; stopPlay(); puff.setPointerCapture(e.pointerId); e.preventDefault(); });
-    puff.addEventListener('pointermove', function (e) { if (dragging) setF(near(e)); });
-    puff.addEventListener('pointerup', function () { dragging = false; });
-    puff.addEventListener('pointercancel', function () { dragging = false; });
-    puff.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { setF(f + 0.04); e.preventDefault(); } if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { setF(f - 0.04); e.preventDefault(); } });
-    function stopPlay() { if (playing) { cancelAnimationFrame(playing); playing = 0; fplay.innerHTML = 'Indítsd el <span aria-hidden="true">▶</span>'; } }
-    fplay.addEventListener('click', function () {
-      if (playing) { stopPlay(); return; }
-      if (f >= 0.999) setF(0);
-      if (reduce.matches) { setF(1); return; }
-      fplay.innerHTML = 'Megállítom <span aria-hidden="true">❚❚</span>';
-      var t0 = performance.now(), f0 = f;
-      (function tick(t) { var x = f0 + (t - t0) / 9000; setF(x); if (x < 1) playing = requestAnimationFrame(tick); else { playing = 0; fplay.innerHTML = 'Újra <span aria-hidden="true">↺</span>'; } })(t0);
-    });
-    setF(0);
-  }
-
   /* Rakd meg a tüzet */
   var stk = $('.stack');
   if (stk) {
@@ -185,21 +89,6 @@
       cs.forEach(function (c) { io.observe(c); });
     }
   });
-  var seg = $('.seg');
-  if (seg) {
-    var sbtns = $$('button', seg);
-    sbtns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        sbtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        $$('.cmp-chart .ln').forEach(function (l) {
-          var on = l.dataset.k === b.dataset.k;
-          l.style.opacity = on ? 1 : 0.25; l.style.strokeWidth = on ? 3 : 1.5;
-        });
-      });
-    });
-    sbtns[1].click();
-  }
-
   /* kártyák (III.) */
   $$('.card').forEach(function (c) {
     c.addEventListener('click', function () { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });

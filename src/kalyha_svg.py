@@ -20,7 +20,7 @@ STRAIGHT = 'M212 372C214 320 210 250 214 200C218 176 240 176 240 158C240 120 250
 SPOTS = [(347, 300, 'Kémény'), (190, 484, 'Lábazat'), (212, 410, 'Ajtó'), (212, 432, 'Tűztér'), (212, 280, 'Füstjárat'), (115, 320, 'Csempék'), (187, 156, 'Párkány és füstcső')]
 
 
-def svg():
+def svg(play=True):
     o = '''<defs><radialGradient id="kl-g"><stop offset="0" stop-color="#F2A65A" stop-opacity=".62"/><stop offset="1" stop-color="#F2A65A" stop-opacity="0"/></radialGradient>
 <radialGradient id="kl-h"><stop offset="0" stop-color="#E8843A" stop-opacity=".6"/><stop offset="1" stop-color="#E8843A" stop-opacity="0"/></radialGradient>
 <linearGradient id="kl-s" gradientUnits="userSpaceOnUse" x1="0" y1="372" x2="0" y2="0"><stop offset="0" stop-color="#FFB35C"/><stop offset=".6" stop-color="#C9A98A"/><stop offset="1" stop-color="#9A968F"/></linearGradient>
@@ -30,7 +30,7 @@ def svg():
     o += L(rect(28, 14, 96, 100)) + L('M76 14C77 48 75 80 76 114M28 64C60 63 92 65 124 64', 2)
     o += '<ellipse class="warm" cx="184" cy="320" rx="190" ry="220" fill="url(#kl-h)"/>'
     # tervrajz
-    o += '<g class="plan"><path d="M326 0V500M368 0V500M72 470H302V500H72ZM84 170H290V470H84ZM72 145H302V163H72Z"/></g>'
+    if play: o += '<g class="plan"><path d="M326 0V500M368 0V500M72 470H302V500H72ZM84 170H290V470H84ZM72 145H302V163H72Z"/></g>'
     o += P(1, F(rect(334, -30, 42, 532), 'brk2') + L('M326 -30C327 60 325 88 326 98M326 124C327 250 325 380 326 500M368 -30C366 160 369 340 368 500') + L('M326 40H346M348 74H368M326 170H344M350 214H368M326 268H346M348 330H368M326 392H344M350 446H368', 1.6, 'opacity=".5"'))
     o += P(2, F(rect(80, 476, 230, 30), 'stone') + L(rect(72, 470, 230, 30)))
     o += P(4, F('M156 350H268V470H156Z', 'back') + F('M150 350H162V470H150ZM262 350H274V470H262ZM162 460H262V470H162Z', 'brk') + L('M150 470C151 430 149 390 150 350L162 350V470M274 470C273 430 275 390 274 350L262 350V470M162 460C194 458 230 461 262 460', 2.2))
@@ -38,7 +38,7 @@ def svg():
     for i, (x, y) in enumerate([(162, 340), (184, 292), (162, 244), (184, 196)]):
         o += P('5b', F(rect(x + 3, y + 3, 78, 11), 'brk') + L(rect(x, y, 78, 11), 2.2), f'style="--d:{i * 170}ms"')
     # füst
-    o += f'<path class="stream" d="{WIND}"/><path class="smoke" d="{WIND}"/><path class="route" d="{WIND}"/><path class="wrong" d="{STRAIGHT}"/>'
+    o += f'<path class="stream" d="{WIND}"/><path class="smoke" d="{WIND}"/>' + (f'<path class="route" d="{WIND}"/><path class="wrong" d="{STRAIGHT}"/>' if play else '')
     o += '<ellipse class="glow" cx="212" cy="404" rx="190" ry="170" fill="url(#kl-g)"/>'
     # hamu, fa, láng
     o += '<g class="ash">' + F('M168 462C180 446 206 452 216 446C232 442 250 452 258 462Z', 'ashf') + L('M164 460C178 442 204 450 214 443C232 438 250 450 258 460', 2.2) + '</g>'
@@ -55,6 +55,9 @@ def svg():
     o += '<g class="waves">' + ''.join(f'<path d="M{x} {y}C{x - 12} {y + 12} {x + 8} {y + 22} {x - 6} {y + 38}"/><path opacity=".45" d="M{x - 18} {y + 6}C{x - 28} {y + 16} {x - 12} {y + 24} {x - 24} {y + 36}"/>' for x, y in ((58, 206), (48, 280), (60, 354))) + '</g>'
     o += '<g class="cat">' + F('M10 500C2 470 24 448 48 456C66 448 82 462 76 482C74 494 66 500 58 500Z', 'catf') + L('M4 498C-4 464 22 442 44 452L45 438L55 447L67 440L69 456C76 468 70 482 56 482C46 482 40 474 42 466M4 498C14 504 48 503 58 496C64 490 56 484 46 488C36 491 24 492 18 486') + L('M50 462C52 464 55 464 57 462M61 462C63 464 65 463 66 461', 1.6) + '</g>'
     o += L('M-300 501C-100 500 20 499 72 500M302 500C330 502 500 499 700 501')
+    if not play:
+        o += '<g class="ember"><circle r="15" opacity=".25"/><circle r="8"/></g>'
+        return f'<svg class="kl-svg" viewBox="0 0 390 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Félbevágott cserépkályha: a füst a tűztértől négy terelőlap között kanyarogva jut a kéménybe">{o}</svg>'
     # gyufa
     o += '<g class="match" role="button" tabindex="-1" aria-label="Gyufa: meggyújtom a gyújtóst"><circle cx="286" cy="418" r="46" fill="transparent"/><circle class="m-r" cx="300" cy="428" r="28"/><path d="M250 398L300 428" stroke="#F0D3A2" stroke-width="6" stroke-linecap="round"/><path class="m-f" d="M250 400C236 396 240 382 236 370C252 376 260 388 256 398Z" fill="#FFD58A"/><circle cx="251" cy="398" r="4.5" fill="#B0102A"/></g>'
     o += ''.join(f'<g class="spot" data-s="{i}" role="button" tabindex="-1" aria-label="{n} felépítése"><circle cx="{x}" cy="{y}" r="36" fill="transparent"/><circle class="s1" cx="{x}" cy="{y}" r="28"/><circle class="s2" cx="{x}" cy="{y}" r="18"/><path d="M{x - 7} {y}H{x + 7}M{x} {y - 7}V{y + 7}"/></g>' for i, (x, y, n) in enumerate(SPOTS))

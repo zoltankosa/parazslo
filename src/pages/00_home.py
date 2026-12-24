@@ -151,4 +151,4 @@ def build(g):
 '''
     g['page']('', 'Parázsló – füzetek a cserépkályháról',
               'Egy kályhás tanonc füzete a cserépkályháról: történet, működés, fűtési tanácsok, egy 1879-es mintakönyv és műhelynapló.',
-              body, css=('home.css',), js=('home.js', 'kalyha.js'), header_inside=True)
+              body, css=('home.css', 'kalyha.css'), js=('home.js', 'kalyha.js'), header_inside=True)
