@@ -80,20 +80,23 @@ def build(g):
     <div class="hero-body grid">
       <div class="hero-main">
         <p class="label amber">Egy kályhás tanonc füzete · 2026 tél</p>
-        <h1 class="h1" id="hero-title">Miért fűt<br><em>még másnap is?</em></h1>
-        <p class="lead">A cserépkályha egyszer, rövid tűzzel kap meleget, aztán egy egész napon át adja vissza. Három fejezetben járunk utána: honnan jön, hogyan működik, és milyen szép lehet.</p>
-        <a class="hero-go" href="#hatszaz-ev">Kezdjük az elején <span aria-hidden="true">↓</span></a>
+        <h1 class="h1" id="hero-title">Miért fűt a cserépkályha <em>még másnap is?</em></h1>
+        <p class="lead">Egyszer, rövid tűzzel kap meleget, aztán egy egész napon át adja vissza. Görgess: felépítjük, befűtjük, aztán megnézzük, honnan jön.</p>
+        <a class="hero-go" href="#epites">Építsük fel a kályhát <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </div>
 </section>
 
+{kalyha}
+
 <section class="act1" id="hatszaz-ev" aria-labelledby="act1-title">
+  <div class="act1-run">
   <div class="act1-fit">
   <div class="wrap">
     <div class="act-head grid">
-      <p class="label ink">I. fejezet · Honnan jön</p>
-      <div class="act1-title"><h2 class="h2" id="act1-title">Hatszáz év, <br><em>hét kép.</em></h2><p class="sub">Lapozz végig a kályha történetén. Minden kép a saját korából való.</p></div>
+      <p class="label ink">II. fejezet · Honnan jön</p>
+      <div class="act1-title"><h2 class="h2" id="act1-title">Hatszáz év, <br><em>hét kép.</em></h2><p class="sub">Görgess végig a kályha történetén. Minden kép a saját korából való.</p></div>
     </div>
   </div>
   <div class="eras" data-eras>
@@ -107,19 +110,18 @@ def build(g):
     </div>
   </div>
   </div>
+  </div>
   <div class="wrap">
     <p class="era-more"><a class="link" href="{{P}}tudastar/a-palotatol-a-paraszthazig/">A teljes történet a füzetben {ARROW}</a></p>
-    <a class="next-line" href="#kalyha"><span>Következik · II. fejezet</span>Mi van a csempék mögött? <i aria-hidden="true">↓</i></a>
+    <a class="next-line" href="#csempe"><span>Következik · III. fejezet</span>Milyen szép lehet <i aria-hidden="true">↓</i></a>
   </div>
 </section>
-
-{kalyha}
 
 <section class="ch4" id="csempe" aria-labelledby="ch4-title">
   <div class="wrap">
     <div class="act-head grid">
       <p class="label ink">III. fejezet · Milyen szép lehet</p>
-      <div class="act1-title"><h2 class="h2" id="ch4-title">Hatszáz év<br><em>csempéi.</em></h2><p class="sub">A kályha a szoba ékszere is. Gótikus mérművek, lovagok, festett tájak. Tegyél egy próbát: melyik századból való ez a csempe?</p></div>
+      <div class="act1-title"><h2 class="h2" id="ch4-title">Csempék<br><em>közelről.</em></h2><p class="sub">A kályha a szoba ékszere is. Gótikus mérművek, lovagok, festett tájak. Tegyél egy próbát: melyik századból való ez a csempe?</p></div>
     </div>
     <div class="teaser grid">
       <div class="t-img"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/This_stove_tile_depicts_King_Matthias_from_Buda_castle_1480.jpg/500px-This_stove_tile_depicts_King_Matthias_from_Buda_castle_1480.jpg" alt="Királyt ábrázoló, zöld és barna mázas kályhacsempe" loading="lazy"><span class="cap">Budai vár · Wikimedia Commons, CC BY-SA 4.0</span></div>
@@ -155,4 +157,4 @@ def build(g):
 '''
     g['page']('', 'Parázsló – füzetek a cserépkályháról',
               'Egy kályhás tanonc füzete a cserépkályháról: történet, működés, fűtési tanácsok, egy 1879-es mintakönyv és műhelynapló.',
-              body, css=('home.css', 'kalyha.css'), js=('home.js', 'kalyha.js'), header_inside=True)
+              body, css=('home.css', 'kalyha.css'), js=('scrolly.js', 'home.js', 'kalyha.js'), header_inside=True)

@@ -41,8 +41,8 @@ def build(g):
     <div class="kl-scene">{K.svg(play=False)}</div>
     <div class="kl-tx" aria-live="polite"><h2 id="fust-t"></h2><p></p></div>
     <div class="kl-ct"><div>
-      <div class="fu-track"><i data-fill></i>{''.join(f'<s style="left:{k * 25}%"></s>' for k in range(5))}<span class="c-dot" aria-hidden="true"></span><input type="range" min="0" max="400" step="1" value="0" aria-label="Hol jár a füst"></div>
-      <button class="kl-btn" type="button" data-fgo></button>
+      <div class="fu-track"><i data-fill></i>{''.join(f'<s style="left:{k * 25}%"></s>' for k in range(5))}<span class="c-dot" aria-hidden="true"></span></div>
+      <p class="sc-hint" data-hint></p>
     </div></div>
   </div>
   <ol class="fu-data">{data}</ol>
@@ -51,7 +51,7 @@ def build(g):
   <p class="kl-note">Tervezési átlagértékek, nem egy adott kályha mérése. Forrás: <a href="{NOTE}" rel="noopener">Kályhás jegyzet, Magyar Kereskedelmi és Iparkamara</a></p>
   <section class="vs" aria-labelledby="cmp-title">
     <h2 class="h2" id="cmp-title">Kandalló <em>vagy cserépkályha?</em></h2>
-    <p class="vs-sub">Mindkettőben egyszerre gyújtottál be. Húzd el az időt.</p>
+    <p class="vs-sub">Mindkettőben egyszerre gyújtottunk be. Nézd, mi történik egy nap alatt.</p>
     <div class="vs-pair">
       <figure data-v="k">{kandallo}<figcaption><b>Kandalló</b><span data-vk></span></figcaption></figure>
       <figure data-v="c">{kalyha}<figcaption><b>Cserépkályha</b><span data-vc></span></figcaption></figure>
@@ -65,4 +65,4 @@ def build(g):
 '''
     g['page']('tudastar/hogyan-mukodik', 'Hogyan működik a cserépkályha? – Parázsló',
               'Menj végig a füsttel a tűztértől a kéményig, és nézd meg, hogyan marad bent a hő. Kandalló vagy cserépkályha?',
-              body, css=('pages.css', 'kalyha.css'), js=('fust.js',), current='tudastar/')
+              body, css=('pages.css', 'kalyha.css'), js=('scrolly.js', 'fust.js'), current='tudastar/')

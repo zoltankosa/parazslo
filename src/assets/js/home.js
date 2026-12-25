@@ -5,7 +5,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var ease = function (k) { return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; };
 
-  /* ---------- I. felvonás: korszak-kártyák ---------- */
+  /* ---------- II. fejezet: korszak-kártyák ---------- */
   var track = $('.era-track'), eras = $$('.era'), dots = $$('.era-dot'), efill = $('.era-fill');
   var prevB = $('[data-prev]'), nextB = $('[data-next]'), eCur = 0;
   function eraSet(i) {
@@ -31,13 +31,6 @@
       if (best !== eCur) eraSet(best);
     });
   }, { passive: true });
-  var fit = $('.act1-fit');
-  function fitScreen() { // telefonon a fejezet lapozáskor beáll egy képernyőre
-    if (!fit || innerWidth > 900) return;
-    var t = fit.getBoundingClientRect().top;
-    if (Math.abs(t) > 8 && Math.abs(t) < innerHeight * .4) window.scrollTo({ top: window.pageYOffset + t, behavior: reduce ? 'auto' : 'smooth' });
-  }
-  if (fit) { fit.addEventListener('click', function (e) { if (!e.target.closest('a')) fitScreen(); }); track.addEventListener('touchend', function () { setTimeout(fitScreen, 350); }, { passive: true }); }
   dots.forEach(function (d) { d.addEventListener('click', function () { eraGo(+d.dataset.i); }); });
   prevB.addEventListener('click', function () { eraGo(eCur - 1); });
   nextB.addEventListener('click', function () { eraGo(eCur + 1); });
@@ -52,6 +45,24 @@
     if (moved) { track.classList.remove('dragging'); eraGo(eCur + (d < -40 && eras[eCur].offsetLeft - track.scrollLeft > -10 ? 0 : 0)); }
   });
   track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  /* telefonon görgetésre lapoz; a húzás és a nyilak ugyanezt a helyet állítják */
+  var fit = $('.act1-fit');
+  if (fit && window.scrolly) {
+    var at = 0, held = false, wait = 0;
+    var sc = window.scrolly($('.act1-run'), fit, eras.length, function (v) { var i = Math.round(v); if (!held && i !== at) { at = i; eraGo(i); } }, { per: .45, when: matchMedia('(max-width:900px)') });
+    var go = eraGo;
+    var settle = function () { // lapozás után a lap görgetése utoléri a képet; a kép a helyén marad
+      clearTimeout(wait); wait = setTimeout(function () { held = false; if (sc.active() && eCur !== at) { at = eCur; window.scrollTo({ top: sc.at(at), behavior: 'auto' }); } }, 160);
+    };
+    track.addEventListener('touchstart', function () { held = true; }, { passive: true });
+    track.addEventListener('touchend', settle, { passive: true }); track.addEventListener('touchcancel', settle, { passive: true });
+    track.addEventListener('scroll', function () { if (held) settle(); }, { passive: true });
+    fit.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-prev],[data-next],.era-dot'); if (!b || !sc.active()) return;
+      e.stopPropagation(); var i = b.classList.contains('era-dot') ? +b.dataset.i : eCur + (b.hasAttribute('data-next') ? 1 : -1);
+      window.scrollTo({ top: sc.at(Math.max(0, Math.min(eras.length - 1, i))), behavior: reduce ? 'auto' : 'smooth' });
+    }, true);
+  }
   eraSet(0);
 
   /* ---------- IV. ízelítő-kvíz ---------- */
@@ -75,7 +86,7 @@
   }
 
   /* ---------- fejezetsáv ---------- */
-  var CH = [['hatszaz-ev', 'I. Honnan jön'], ['kalyha', 'II. Hogyan működik'], ['csempe', 'III. Milyen szép lehet'], ['tanonc', 'A tanonc']];
+  var CH = [['kalyha', 'I. Hogyan működik'], ['hatszaz-ev', 'II. Honnan jön'], ['csempe', 'III. Milyen szép lehet'], ['tanonc', 'A tanonc']];
   var nav = document.createElement('nav'); nav.className = 'chap'; nav.setAttribute('aria-label', 'Fejezetek');
   nav.innerHTML = CH.map(function (c) { return '<a href="#' + c[0] + '"><span>' + c[1] + '</span><i aria-hidden="true"></i></a>'; }).join('');
   document.body.appendChild(nav);

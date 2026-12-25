@@ -1,4 +1,4 @@
-"""II. fejezet: félbevágott cserépkályha tusvonallal. Minden réteg egy SVG-ben, az állapotot a kalyha.js adja."""
+"""I. fejezet: félbevágott cserépkályha tusvonallal. Minden réteg egy SVG-ben, az állapotot a kalyha.js adja."""
 
 
 def poly(pts, close=True, b=.012):
@@ -16,8 +16,6 @@ def P(n, inner, x=''): return f'<g class="p p{n}" {x}>{inner}</g>'
 
 
 WIND = 'M212 372C222 360 251 366 251 344C251 322 238 320 212 319C186 318 173 318 173 297C173 276 188 273 212 272C238 271 251 270 251 249C251 228 238 226 212 225C186 224 173 222 173 202C173 184 190 182 212 182C236 182 240 176 240 158C240 120 250 112 280 111C320 110 347 104 347 70L347 -30'
-STRAIGHT = 'M212 372C214 320 210 250 214 200C218 176 240 176 240 158C240 120 250 112 280 111C320 110 347 104 347 70L347 -30'
-SPOTS = [(347, 300, 'Kémény'), (190, 484, 'Lábazat'), (212, 410, 'Ajtó'), (212, 432, 'Tűztér'), (212, 280, 'Füstjárat'), (115, 320, 'Csempék'), (187, 156, 'Párkány és füstcső')]
 
 
 def svg(play=True, extra=''):
@@ -38,7 +36,7 @@ def svg(play=True, extra=''):
     for i, (x, y) in enumerate([(162, 340), (184, 292), (162, 244), (184, 196)]):
         o += P('5b', F(rect(x + 3, y + 3, 78, 11), 'brk') + L(rect(x, y, 78, 11), 2.2), f'style="--d:{i * 170}ms"')
     # füst
-    o += f'<path class="stream" d="{WIND}"/><path class="smoke" d="{WIND}"/>' + (f'<path class="route" d="{WIND}"/><path class="wrong" d="{STRAIGHT}"/>' if play else '')
+    o += f'<path class="stream" d="{WIND}"/><path class="smoke" d="{WIND}"/>' + (f'<path class="route" d="{WIND}"/>' if play else '')
     o += '<ellipse class="glow" cx="212" cy="404" rx="190" ry="170" fill="url(#kl-g)"/>'
     # hamu, fa, láng
     o += '<g class="ash">' + F('M168 462C180 446 206 452 216 446C232 442 250 452 258 462Z', 'ashf') + L('M164 460C178 442 204 450 214 443C232 438 250 450 258 460', 2.2) + '</g>'
@@ -58,16 +56,6 @@ def svg(play=True, extra=''):
     if not play:
         o += '<g class="ember"><circle r="15" opacity=".25"/><circle r="8"/></g>' if not extra else extra
         return f'<svg class="kl-svg" viewBox="0 0 390 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Félbevágott cserépkályha: a füst a tűztértől négy terelőlap között kanyarogva jut a kéménybe">{o}</svg>'
-    # gyufa
-    o += '<g class="match" role="button" tabindex="-1" aria-label="Gyufa: meggyújtom a gyújtóst"><circle cx="286" cy="418" r="46" fill="transparent"/><circle class="m-r" cx="300" cy="428" r="28"/><path d="M250 398L300 428" stroke="#F0D3A2" stroke-width="6" stroke-linecap="round"/><path class="m-f" d="M250 400C236 396 240 382 236 370C252 376 260 388 256 398Z" fill="#FFD58A"/><circle cx="251" cy="398" r="4.5" fill="#B0102A"/></g>'
-    # két út, amit a rajzon lehet megérinteni
-    def card(way, x, w, path, head, label, name):
-        cx = x + w / 2
-        return (f'<g data-way="{way}" role="button" tabindex="0" aria-label="{name}"><rect class="pk-hit" x="{x}" y="112" width="{w}" height="350" rx="10"/>'
-                f'<path class="pk-path" d="{path}"/><path class="pk-head" d="{head}"/><rect class="pk-pill" x="{cx - 66}" y="126" width="132" height="44" rx="22"/><text x="{cx}" y="154">{label}</text></g>')
-    o += '<g class="pick">' + card('straight', 74, 136, 'M184 352L184 196', 'M172 208L184 190L196 208', 'Egyenes', 'Egyenesen fel menjen a füst') + card(
-        'wind', 214, 136, 'M238 352C238 330 262 332 262 312C262 294 232 298 232 278C232 260 262 264 262 244C262 226 232 230 232 210L232 196', 'M220 208L232 190L244 208', 'Kanyargós', 'Kanyarogva menjen a füst') + '</g>'
-    o += ''.join(f'<g class="spot" data-s="{i}" role="button" tabindex="-1" aria-label="{n} felépítése"><circle cx="{x}" cy="{y}" r="36" fill="transparent"/><circle class="s1" cx="{x}" cy="{y}" r="28"/><circle class="s2" cx="{x}" cy="{y}" r="18"/><path d="M{x - 7} {y}H{x + 7}M{x} {y - 7}V{y + 7}"/></g>' for i, (x, y, n) in enumerate(SPOTS))
     return f'<svg class="kl-svg" viewBox="0 0 390 520" preserveAspectRatio="xMidYMax meet" role="group" aria-label="Félbevágott cserépkályha, amelyet te építesz fel">{o}</svg>'
 
 
@@ -75,30 +63,26 @@ def html(arrow):
     return f'''<section class="kl-sec" id="kalyha" aria-labelledby="act2-title">
   <div class="wrap">
     <div class="act-head grid">
-      <p class="label ink">II. fejezet · Hogyan működik</p>
-      <div class="act2-title"><h2 class="h2" id="act2-title">Építsd fel,<br><em>aztán gyújts be.</em></h2>
+      <p class="label ink">I. fejezet · Hogyan működik</p>
+      <div class="act2-title"><h2 class="h2" id="act2-title">Felépül,<br><em>aztán befűt.</em></h2>
       <p class="sub">Egy este és egy reggel a kályha mellett. A végén tudni fogod, miért fűt még másnap is.</p></div>
     </div>
   </div>
-  <div class="kl" data-mood="nap" data-phase="build">
+  <div class="kl" id="epites" data-mood="nap" data-phase="build">
     <div class="kl-in">
       <ol class="kl-ph" aria-label="Lépések"><li class="on">Építés</li><li>Tűz</li><li>Egy éjszaka</li></ol>
       <div class="kl-scene">{svg()}</div>
       <div class="kl-tx" aria-live="polite"><h3></h3><p></p></div>
       <div class="kl-ct">
-        <div data-c="dots"><div class="kl-dots" aria-hidden="true">{'<i></i>' * 7}<span></span></div></div>
-        <div data-c="go" hidden><button class="kl-btn" type="button" data-go></button></div>
-        <div data-c="wood" class="kl-row" hidden><button type="button" data-wood="szaraz"><b>Száraz bükk</b><i>két nyáron át száradt</i></button><button type="button" data-wood="friss"><b>Friss fa</b><i>ősszel vágták</i></button><button type="button" data-wood="festett"><b>Festett deszka</b><i>régi ablakkeret</i></button></div>
-        <div data-c="match" hidden><button class="kl-lk" type="button" data-light>Inkább koppintok</button></div>
+        <div><div class="kl-dots" aria-hidden="true">{'<i></i>' * 7}<span></span></div></div>
         <div data-c="day" hidden>
           <div class="kl-curve"><svg viewBox="0 0 342 92" preserveAspectRatio="none" aria-hidden="true"><path class="c-fire"/><path class="c-heat"/><path class="c-all"/><path class="c-line"/></svg><span class="c-dot" aria-hidden="true"></span>
-          <input type="range" min="0" max="12" step="1" value="0" aria-label="Hány órája gyújtottál be"></div>
+</div>
           <div class="kl-lab" aria-hidden="true"><span style="left:0">Begyújtás</span><span style="left:25%">Kialszik</span><span style="left:41.7%">Éjfél</span><span style="right:0">Reggel</span></div>
-          <button class="kl-btn" type="button" data-next></button>
         </div>
       </div>
     </div>
   </div>
   <div class="wrap"><p class="kl-note"><span class="k1"></span>a tűz <span class="k2"></span>a csempe melege · Szemléltető görbe, nem mérés.</p>
-  <a class="next-line" href="#csempe"><span>Következik · III. fejezet</span>Milyen szép lehet <i aria-hidden="true">↓</i></a></div>
+  <a class="next-line" href="#hatszaz-ev"><span>Következik · II. fejezet</span>Honnan jön a kályha? <i aria-hidden="true">↓</i></a></div>
 </section>'''
