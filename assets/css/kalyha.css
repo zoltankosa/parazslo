@@ -131,3 +131,9 @@
 @media (min-width:901px){ .fu-temp b.ev-d{ margin-top:14px; } }
 @media (max-width:900px){ .loss{ gap:20px; } .ev-list{ margin-top:64px; } .ev-list li{ grid-template-columns:44px minmax(0,1fr); } }
 @media (max-width:345px){ .kl-tx h2,.kl-tx h3{ font-size:23px; } .kl-tx p{ font-size:14.5px; } }
+
+.kl .pick{ display:none; } .kl.ask .pick{ display:inline; animation:klin .4s; }
+.pick > g{ cursor:pointer; outline:none; -webkit-tap-highlight-color:transparent; }
+.pk-hit{ fill:#E5A53A; fill-opacity:0; } .pick > g:hover .pk-hit,.pick > g:active .pk-hit,.pick > g:focus-visible .pk-hit{ fill-opacity:.16; }
+.pk-path,.pk-head{ fill:none; stroke:#B0102A; stroke-width:6; stroke-linecap:round; stroke-linejoin:round; } .pk-path{ stroke-dasharray:2 13; animation:pkm 1s linear infinite; } @keyframes pkm{ to{ stroke-dashoffset:-15; } }
+.pk-pill{ fill:#161412; } .pick text{ font:500 21px var(--sans); fill:#FAF8F5; text-anchor:middle; } .pick > g:focus-visible .pk-pill{ stroke:#E5A53A; stroke-width:4; }

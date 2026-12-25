@@ -89,10 +89,11 @@ def build(g):
 </section>
 
 <section class="act1" id="hatszaz-ev" aria-labelledby="act1-title">
+  <div class="act1-fit">
   <div class="wrap">
     <div class="act-head grid">
       <p class="label ink">I. fejezet · Honnan jön</p>
-      <div class="act1-title"><h2 class="h2" id="act1-title">Hatszáz év,<br><em>hét kép.</em></h2><p class="sub">Lapozz végig a kályha történetén. Minden kép a saját korából való.</p></div>
+      <div class="act1-title"><h2 class="h2" id="act1-title">Hatszáz év, <br><em>hét kép.</em></h2><p class="sub">Lapozz végig a kályha történetén. Minden kép a saját korából való.</p></div>
     </div>
   </div>
   <div class="eras" data-eras>
@@ -104,6 +105,9 @@ def build(g):
       <div class="era-line" role="group" aria-label="Évszámok"><span class="era-fill"></span>{dots}</div>
       <button class="era-arrow" type="button" data-next aria-label="Következő korszak">→</button>
     </div>
+  </div>
+  </div>
+  <div class="wrap">
     <p class="era-more"><a class="link" href="{{P}}tudastar/a-palotatol-a-paraszthazig/">A teljes történet a füzetben {ARROW}</a></p>
     <a class="next-line" href="#kalyha"><span>Következik · II. fejezet</span>Mi van a csempék mögött? <i aria-hidden="true">↓</i></a>
   </div>

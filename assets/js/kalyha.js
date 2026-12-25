@@ -40,7 +40,7 @@
     if (lock || step > 6 || K.classList.contains('ask')) return;
     align();
     if (step === 4) { // kérdés: merre menjen a füst
-      put('5a'); spot(-1); K.classList.add('ask'); ctl('ask'); say('Merre menjen a füst?', 'Te döntöd el, milyen úton jut a kéménybe.'); return;
+      put('5a'); spot(-1); K.classList.add('ask'); ctl('dots'); say('Merre menjen a füst?', 'Koppints a rajzon arra az útra, amelyiket választod.'); return;
     }
     place(step === 2 ? 3 : step === 3 ? 4 : step + 1);
   }
@@ -54,10 +54,13 @@
   spots.forEach(function (s) { s.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); advance(); if (spots[step]) setTimeout(function () { spots[step] && spots[step].focus({ preventScroll: true }); }, 800); } }); });
   $('.kl-scene').addEventListener('click', function () { if (K.dataset.phase === 'build') advance(); });
   $$('[data-way]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      if (b.dataset.way === 'straight') { K.classList.remove('bad'); void K.offsetWidth; K.classList.add('bad'); say('Így hamar kint van.', 'És viszi magával a hőt. Próbáld meg a másik utat.'); return; }
+    function choose(e) {
+      e.stopPropagation(); if (!K.classList.contains('ask')) return;
+      if (b.getAttribute('data-way') === 'straight') { K.classList.remove('bad'); void K.offsetWidth; K.classList.add('bad'); say('Így hamar kint van.', 'És viszi magával a hőt. Koppints a másik útra.'); return; }
       K.classList.remove('ask', 'bad'); K.classList.add('routed'); ctl('dots'); place('5b');
-    });
+    }
+    b.addEventListener('click', choose);
+    b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(e); } });
   });
 
   /* ---- begyújtás ---- */

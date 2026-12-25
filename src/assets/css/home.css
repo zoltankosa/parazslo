@@ -404,3 +404,23 @@
 .tan-who .tan-quote{ margin-top:0; }
 @media (max-width:600px){ .tan-who{ grid-template-columns:104px minmax(0,1fr); gap:16px; align-items:start; margin-top:24px; } .tan-who .tan-quote{ font-size:19px; } }
 
+
+/* I. fejezet telefonon: egy képernyő, a lapozás a hüvelykujjnál */
+@media (max-width:900px){
+  .act1{ padding:0 0 48px; }
+  .act1-fit > .wrap{ width:100%; } .act1-fit .act-head{ display:block; }
+  .act1-fit{ display:flex; flex-direction:column; height:100vh; height:100svh; min-height:560px; max-height:860px; padding:18px 0 10px; }
+  .act1-fit .act-head .label{ margin:0; } .act1-fit .act-head .act1-title{ margin-top:8px; } .act1-fit .h2{ font-size:28px; line-height:1.15; } .act1-fit .h2 br,.act1-fit .sub{ display:none; }
+  .act1-fit .eras{ flex:1; min-height:0; display:flex; flex-direction:column; margin-top:12px; }
+  .act1-fit .era-track{ flex:1; min-height:0; gap:12px; padding-top:0; padding-bottom:0; align-items:stretch; }
+  .act1-fit .era{ flex-basis:84vw; display:flex; flex-direction:column; min-height:0; }
+  .act1-fit .era-pic{ flex:1; height:auto; min-height:0; margin:0; }
+  .act1-fit .era-body{ flex:none; height:166px; padding-top:10px; overflow:hidden; }
+  .act1-fit .era-txt{ margin-top:4px; font-size:15px; line-height:1.45; } .act1-fit .era-cred{ margin-top:6px; }
+  .act1-fit .era-nav{ margin-top:6px; gap:0; }
+  .act1-fit .era-arrow{ display:block; width:52px; height:52px; border-color:var(--ink); font-size:20px; }
+  .act1-fit .era-line{ margin:0 18px; height:52px; } .act1-fit .era-line::before{ top:19px; } .act1-fit .era-fill{ top:18px; } .act1-fit .era-dot{ width:30px; height:52px; } .act1-fit .era-dot::before{ top:14px; }
+  .act1-fit .era-dot span{ top:32px; visibility:hidden; } .act1-fit .era-dot.on span{ visibility:visible; }
+  .act1 .era-more{ margin-top:16px; text-align:center; }
+}
+@media (max-width:345px){ .act1-fit .era-txt{ font-size:13.5px; } .act1-fit .h2{ font-size:25px; } .act1-fit .era-body{ height:162px; } }

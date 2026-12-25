@@ -27,6 +27,8 @@ document.documentElement.classList.add('js');
       if (y < window.innerHeight) top.classList.remove('show');
       else if (!small.matches || end || dy < -4) top.classList.add('show');
       else if (dy > 4) top.classList.remove('show');
+      // ne takarja a lapozót vagy a játék gombjait, amíg azok töltik ki a képernyőt
+      if (small.matches && [].some.call(document.querySelectorAll('.act1-fit,.kl-in'), function (b) { var r = b.getBoundingClientRect(); return r.top < 90 && r.bottom > window.innerHeight - 90; })) top.classList.remove('show');
       if (Math.abs(dy) > 4) lastY = y;
       clearTimeout(idle);
       if (small.matches && !end) idle = setTimeout(function () { top.classList.remove('show'); }, 2500);

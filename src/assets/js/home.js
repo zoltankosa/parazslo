@@ -31,6 +31,13 @@
       if (best !== eCur) eraSet(best);
     });
   }, { passive: true });
+  var fit = $('.act1-fit');
+  function fitScreen() { // telefonon a fejezet lapozáskor beáll egy képernyőre
+    if (!fit || innerWidth > 900) return;
+    var t = fit.getBoundingClientRect().top;
+    if (Math.abs(t) > 8 && Math.abs(t) < innerHeight * .4) window.scrollTo({ top: window.pageYOffset + t, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  if (fit) { fit.addEventListener('click', function (e) { if (!e.target.closest('a')) fitScreen(); }); track.addEventListener('touchend', function () { setTimeout(fitScreen, 350); }, { passive: true }); }
   dots.forEach(function (d) { d.addEventListener('click', function () { eraGo(+d.dataset.i); }); });
   prevB.addEventListener('click', function () { eraGo(eCur - 1); });
   nextB.addEventListener('click', function () { eraGo(eCur + 1); });

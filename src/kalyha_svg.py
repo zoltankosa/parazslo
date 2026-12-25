@@ -60,6 +60,13 @@ def svg(play=True, extra=''):
         return f'<svg class="kl-svg" viewBox="0 0 390 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Félbevágott cserépkályha: a füst a tűztértől négy terelőlap között kanyarogva jut a kéménybe">{o}</svg>'
     # gyufa
     o += '<g class="match" role="button" tabindex="-1" aria-label="Gyufa: meggyújtom a gyújtóst"><circle cx="286" cy="418" r="46" fill="transparent"/><circle class="m-r" cx="300" cy="428" r="28"/><path d="M250 398L300 428" stroke="#F0D3A2" stroke-width="6" stroke-linecap="round"/><path class="m-f" d="M250 400C236 396 240 382 236 370C252 376 260 388 256 398Z" fill="#FFD58A"/><circle cx="251" cy="398" r="4.5" fill="#B0102A"/></g>'
+    # két út, amit a rajzon lehet megérinteni
+    def card(way, x, w, path, head, label, name):
+        cx = x + w / 2
+        return (f'<g data-way="{way}" role="button" tabindex="0" aria-label="{name}"><rect class="pk-hit" x="{x}" y="112" width="{w}" height="350" rx="10"/>'
+                f'<path class="pk-path" d="{path}"/><path class="pk-head" d="{head}"/><rect class="pk-pill" x="{cx - 66}" y="126" width="132" height="44" rx="22"/><text x="{cx}" y="154">{label}</text></g>')
+    o += '<g class="pick">' + card('straight', 74, 136, 'M184 352L184 196', 'M172 208L184 190L196 208', 'Egyenes', 'Egyenesen fel menjen a füst') + card(
+        'wind', 214, 136, 'M238 352C238 330 262 332 262 312C262 294 232 298 232 278C232 260 262 264 262 244C262 226 232 230 232 210L232 196', 'M220 208L232 190L244 208', 'Kanyargós', 'Kanyarogva menjen a füst') + '</g>'
     o += ''.join(f'<g class="spot" data-s="{i}" role="button" tabindex="-1" aria-label="{n} felépítése"><circle cx="{x}" cy="{y}" r="36" fill="transparent"/><circle class="s1" cx="{x}" cy="{y}" r="28"/><circle class="s2" cx="{x}" cy="{y}" r="18"/><path d="M{x - 7} {y}H{x + 7}M{x} {y - 7}V{y + 7}"/></g>' for i, (x, y, n) in enumerate(SPOTS))
     return f'<svg class="kl-svg" viewBox="0 0 390 520" preserveAspectRatio="xMidYMax meet" role="group" aria-label="Félbevágott cserépkályha, amelyet te építesz fel">{o}</svg>'
 
@@ -80,7 +87,6 @@ def html(arrow):
       <div class="kl-tx" aria-live="polite"><h3></h3><p></p></div>
       <div class="kl-ct">
         <div data-c="dots"><div class="kl-dots" aria-hidden="true">{'<i></i>' * 7}<span></span></div></div>
-        <div data-c="ask" class="kl-row" hidden><button type="button" data-way="straight">Egyenesen fel</button><button type="button" data-way="wind">Kanyarogjon</button></div>
         <div data-c="go" hidden><button class="kl-btn" type="button" data-go></button></div>
         <div data-c="wood" class="kl-row" hidden><button type="button" data-wood="szaraz"><b>Száraz bükk</b><i>két nyáron át száradt</i></button><button type="button" data-wood="friss"><b>Friss fa</b><i>ősszel vágták</i></button><button type="button" data-wood="festett"><b>Festett deszka</b><i>régi ablakkeret</i></button></div>
         <div data-c="match" hidden><button class="kl-lk" type="button" data-light>Inkább koppintok</button></div>
