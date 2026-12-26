@@ -45,24 +45,6 @@
     if (moved) { track.classList.remove('dragging'); eraGo(eCur + (d < -40 && eras[eCur].offsetLeft - track.scrollLeft > -10 ? 0 : 0)); }
   });
   track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-  /* telefonon görgetésre lapoz; a húzás és a nyilak ugyanezt a helyet állítják */
-  var fit = $('.act1-fit');
-  if (fit && window.scrolly) {
-    var at = 0, held = false, wait = 0;
-    var sc = window.scrolly($('.act1-run'), fit, eras.length, function (v) { var i = Math.round(v); if (!held && i !== at) { at = i; eraGo(i); } }, { per: .45, when: matchMedia('(max-width:900px)') });
-    var go = eraGo;
-    var settle = function () { // lapozás után a lap görgetése utoléri a képet; a kép a helyén marad
-      clearTimeout(wait); wait = setTimeout(function () { held = false; if (sc.active() && eCur !== at) { at = eCur; window.scrollTo({ top: sc.at(at), behavior: 'auto' }); } }, 160);
-    };
-    track.addEventListener('touchstart', function () { held = true; }, { passive: true });
-    track.addEventListener('touchend', settle, { passive: true }); track.addEventListener('touchcancel', settle, { passive: true });
-    track.addEventListener('scroll', function () { if (held) settle(); }, { passive: true });
-    fit.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-prev],[data-next],.era-dot'); if (!b || !sc.active()) return;
-      e.stopPropagation(); var i = b.classList.contains('era-dot') ? +b.dataset.i : eCur + (b.hasAttribute('data-next') ? 1 : -1);
-      window.scrollTo({ top: sc.at(Math.max(0, Math.min(eras.length - 1, i))), behavior: reduce ? 'auto' : 'smooth' });
-    }, true);
-  }
   eraSet(0);
 
   /* ---------- IV. ízelítő-kvíz ---------- */

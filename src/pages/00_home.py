@@ -91,12 +91,11 @@ def build(g):
 {kalyha}
 
 <section class="act1" id="hatszaz-ev" aria-labelledby="act1-title">
-  <div class="act1-run">
   <div class="act1-fit">
   <div class="wrap">
     <div class="act-head grid">
       <p class="label ink">II. fejezet · Honnan jön</p>
-      <div class="act1-title"><h2 class="h2" id="act1-title">Hatszáz év, <br><em>hét kép.</em></h2><p class="sub">Görgess végig a kályha történetén. Minden kép a saját korából való.</p></div>
+      <div class="act1-title"><h2 class="h2" id="act1-title">Hatszáz év, <br><em>hét kép.</em></h2><p class="sub">Lapozz végig a kályha történetén. Minden kép a saját korából való.</p></div>
     </div>
   </div>
   <div class="eras" data-eras>
@@ -108,7 +107,6 @@ def build(g):
       <div class="era-line" role="group" aria-label="Évszámok"><span class="era-fill"></span>{dots}</div>
       <button class="era-arrow" type="button" data-next aria-label="Következő korszak">→</button>
     </div>
-  </div>
   </div>
   </div>
   <div class="wrap">
