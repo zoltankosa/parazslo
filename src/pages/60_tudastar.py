@@ -1,7 +1,7 @@
 ART = [('Történet', 'A palotától a parasztházig', 'tudastar/a-palotatol-a-paraszthazig/', 'Hatszáz év, Visegrádtól Kalotaszegig.'),
  ('Működés', 'Hogyan működik a cserépkályha?', 'tudastar/hogyan-mukodik/', 'Menj végig a füsttel a tűztértől a kéményig, és nézd meg, mi marad bent.'),
  ('Tudás', 'Öt szabály a helyes fűtéshez', 'tudastar/ot-szabaly/', 'Egy este a kályha mellett, öt szabállyal.'),
- ('Csempetár', 'Hatszáz év csempéi', 'csempetar/', 'Gótikus mérművektől a gyári mintalapig, egy 1879-es mintakönyvvel és egy játékkal.'),
+ ('Csempetár', 'Hatszáz év csempéi', 'csempetar/', 'Gótikus mérművektől a gyári mintalapig és egy 1879-es mintakönyvvel.'),
  ('Műhely', 'Tanoncnapló', 'tanoncnaplo/', 'Amit a képzésen és a műhelyben tanulok, hibákkal együtt.')]
 
 def build(g):
@@ -12,7 +12,6 @@ def build(g):
     <p class="label">Tudástár</p>
     <h1 class="h1">Tudás<em>tár</em></h1>
     <p class="lead">Minden, amit eddig összegyűjtöttem a cserépkályháról: történet, működés, fűtés és régi minták. Ajánlott sorrendben.</p>
-    <p data-fuzet aria-live="polite"></p>
   </header>
   <ul class="arch">{items}</ul>
 </div>

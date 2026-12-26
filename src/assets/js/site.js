@@ -49,10 +49,6 @@ document.documentElement.classList.add('js');
     var pth = a.pathname.replace(/index\.html$/, '');
     CH.forEach(function (c) { if (pth.slice(-c.length) === c && seen.indexOf(c) >= 0) { a.classList.add('seen'); if (!a.querySelector('.seen-m')) { var m = document.createElement('span'); m.className = 'seen-m'; m.textContent = '✓ olvastad'; (a.querySelector('.t') || a.querySelector('h2') || a).appendChild(m); } } });
   });
-  document.querySelectorAll('[data-fuzet]').forEach(function (el) {
-    var n = seen.length; el.innerHTML = '<span class="fz-bar"><i style="width:' + (n / CH.length * 100) + '%"></i></span><span class="fz-t">' + (n ? n + ' / ' + CH.length + ' fejezetet olvastál' + (n === CH.length ? ' · végigértél a füzeten!' : '') : 'Még egy fejezetet sem olvastál. Kezdd az elsővel!') + '</span>';
-  });
-
   // megjelenés görgetéskor
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduce.matches) {

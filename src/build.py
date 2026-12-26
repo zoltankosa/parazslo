@@ -8,7 +8,7 @@ ISSUE = [
     ('I.', 'A palotától a parasztházig', 'tudastar/a-palotatol-a-paraszthazig/', 'Hatszáz év, Visegrádtól Kalotaszegig.'),
     ('II.', 'Hogyan működik a cserépkályha?', 'tudastar/hogyan-mukodik/', 'Menj végig a füsttel a tűztértől a kéményig.'),
     ('III.', 'Öt szabály a helyes fűtéshez', 'tudastar/ot-szabaly/', 'Egy este a kályha mellett, öt szabállyal.'),
-    ('IV.', 'Csempetár', 'csempetar/', 'Hatszáz év csempéi és egy játék: melyik századból való?'),
+    ('IV.', 'Csempetár', 'csempetar/', 'Hatszáz év csempéi, közelről.'),
     ('V.', 'Tanoncnapló', 'tanoncnaplo/', 'Amit a műhelyben tanulok, hétről hétre.'),
 ]
 ARROW = '<span class="arr" aria-hidden="true">→</span>'
@@ -67,13 +67,13 @@ def footer(p):
 
 def issue_foot(p, current_href):
     items = ''.join(
-        f'<li><a href="{p}{h}"' + (' aria-current="page"' if h == current_href else '') + f'><span class="n">{n}</span><span class="t">{t}</span>{ARROW}</a></li>'
+        f'<li><a href="{p}{h}"' + (' aria-current="page"' if h == current_href else '') + f'><span class="t">{t}</span>{ARROW}</a></li>'
         for n, t, h, _ in ISSUE)
     idx = next((i for i, it in enumerate(ISSUE) if it[2] == current_href), None)
     nxt = ''
     if idx is not None and idx < 3:
         n, t, h, d = ISSUE[idx + 1]
-        nxt = f'<div class="wrap"><a class="next-ch big" href="{p}{h}"><span>Következő fejezet · {n}</span><b>{t}</b><i>{d}</i>{ARROW}</a></div>'
+        nxt = f'<div class="wrap"><a class="next-ch big" href="{p}{h}"><span>Következő</span><b>{t}</b><i>{d}</i>{ARROW}</a></div>'
     return nxt + f'''<section class="issue-foot" aria-labelledby="issue-foot-title">
   <div class="wrap grid">
     <p class="label ink" style="grid-column:1 / 5; margin-top:8px" id="issue-foot-title">Ebben a számban</p>

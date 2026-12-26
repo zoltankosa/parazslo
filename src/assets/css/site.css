@@ -134,7 +134,7 @@ ul,ol{ padding:0; list-style:none; }
 .issue-foot{ border-top:1px solid var(--line); padding:104px 0; }
 .issue-list li{ border-top:1px solid var(--line); }
 .issue-list li:last-child{ border-bottom:1px solid var(--line); }
-.issue-list a{ display:grid; grid-template-columns:56px minmax(0,1fr) 24px; align-items:center; min-height:56px; padding:12px 0; transition:color .2s; }
+.issue-list a{ display:grid; grid-template-columns:minmax(0,1fr) 24px; align-items:center; min-height:56px; padding:12px 0; transition:color .2s; }
 .issue-list a .n{ font-family:var(--serif); font-style:italic; font-weight:300; color:var(--grey3); }
 .issue-list a .t{ font-size:16px; }
 .issue-list a .arr{ color:var(--grey3); transition:transform .25s, color .25s; }

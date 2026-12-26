@@ -47,16 +47,6 @@
   track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   eraSet(0);
 
-  /* ---------- IV. ízelítő-kvíz ---------- */
-  var topts = $$('.t-opts button'), tfb = $('.t-fb');
-  topts.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var ok = b.dataset.c === '15';
-      topts.forEach(function (x) { x.disabled = true; if (x.dataset.c === '15') x.className = 'right'; });
-      if (!ok) b.className = 'wrong';
-      tfb.innerHTML = '<b>' + (ok ? 'Így van!' : 'Nem egészen.') + '</b> 1480 körül készült a budai várban, és maga Mátyás király ül rajta, jogarral és országalmával.';
-    });
-  });
   /* ---------- a tanonc: hol tart a képzés ---------- */
   var tp = $('.tan-prog');
   if (tp) {
@@ -68,8 +58,8 @@
   }
 
   /* ---------- fejezetsáv ---------- */
-  var CH = [['kalyha', 'I. Hogyan működik'], ['hatszaz-ev', 'II. Honnan jön'], ['csempe', 'III. Milyen szép lehet'], ['tanonc', 'A tanonc']];
-  var nav = document.createElement('nav'); nav.className = 'chap'; nav.setAttribute('aria-label', 'Fejezetek');
+  var CH = [['kalyha', 'Hogyan működik'], ['hatszaz-ev', 'Honnan jön'], ['csempe', 'Milyen szép lehet'], ['tanonc', 'A szerző']];
+  var nav = document.createElement('nav'); nav.className = 'chap'; nav.setAttribute('aria-label', 'Oldalrészek');
   nav.innerHTML = CH.map(function (c) { return '<a href="#' + c[0] + '"><span>' + c[1] + '</span><i aria-hidden="true"></i></a>'; }).join('');
   document.body.appendChild(nav);
   if ('IntersectionObserver' in window) {

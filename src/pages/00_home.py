@@ -30,7 +30,7 @@ def build(g):
     ISSUE, ARROW, header = g['ISSUE'], g['ARROW'], g['header']
     _items = list(ISSUE)
     contents = ''.join(
-        f'<li><a href="{{P}}{h}"><span class="n">·</span><span><span class="t">{t}</span><span class="tease">{tz}</span></span>{ARROW}</a></li>'
+        f'<li><a href="{{P}}{h}"><span><span class="t">{t}</span><span class="tease">{tz}</span></span>{ARROW}</a></li>'
         for k, (n, t, h, tz) in enumerate(_items))
     quote = '<p class="hero-quote">„Kályhás tanonc vagyok. Ezt a füzetet azért írom, hogy amit a mesterségről tanulok, ne csak az enyém legyen.” <span>— Zoltán</span></p>'
 
@@ -94,7 +94,7 @@ def build(g):
   <div class="act1-fit">
   <div class="wrap">
     <div class="act-head grid">
-      <p class="label ink">II. fejezet · Honnan jön</p>
+      <p class="label ink">Honnan jön</p>
       <div class="act1-title"><h2 class="h2" id="act1-title">Hatszáz év, <br><em>hét kép.</em></h2><p class="sub">Lapozz végig a kályha történetén. Minden kép a saját korából való.</p></div>
     </div>
   </div>
@@ -111,44 +111,48 @@ def build(g):
   </div>
   <div class="wrap">
     <p class="era-more"><a class="link" href="{{P}}tudastar/a-palotatol-a-paraszthazig/">A teljes történet a füzetben {ARROW}</a></p>
-    <a class="next-line" href="#csempe"><span>Következik · III. fejezet</span>Milyen szép lehet <i aria-hidden="true">↓</i></a>
+    <a class="next-line" href="#csempe"><span>Következik</span>Milyen szép lehet <i aria-hidden="true">↓</i></a>
   </div>
 </section>
 
 <section class="ch4" id="csempe" aria-labelledby="ch4-title">
   <div class="wrap">
     <div class="act-head grid">
-      <p class="label ink">III. fejezet · Milyen szép lehet</p>
-      <div class="act1-title"><h2 class="h2" id="ch4-title">Csempék<br><em>közelről.</em></h2><p class="sub">A kályha a szoba ékszere is. Gótikus mérművek, lovagok, festett tájak. Tegyél egy próbát: melyik századból való ez a csempe?</p></div>
+      <p class="label ink">Milyen szép lehet</p>
+      <div class="act1-title"><h2 class="h2" id="ch4-title">Csempék<br><em>közelről.</em></h2><p class="sub">A kályha a szoba ékszere is. Gótikus mérművek, lovagok, festett tájak. Ez itt Mátyás király, egy kályha oldalán.</p></div>
     </div>
     <div class="teaser grid">
       <div class="t-img"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/This_stove_tile_depicts_King_Matthias_from_Buda_castle_1480.jpg/500px-This_stove_tile_depicts_King_Matthias_from_Buda_castle_1480.jpg" alt="Királyt ábrázoló, zöld és barna mázas kályhacsempe" loading="lazy"><span class="cap">Budai vár · Wikimedia Commons, CC BY-SA 4.0</span></div>
       <div class="t-side">
-        <p class="t-q">Melyik századból való?</p>
-        <div class="t-opts">{''.join(f'<button type="button" data-c="{c}">{c}. század</button>' for c in (15, 16, 17, 18))}</div>
-        <p class="t-fb" aria-live="polite"></p>
-        <a class="link" href="{{P}}csempetar/">Még nyolc csempe a Csempetárban {ARROW}</a>
+        <a class="link" href="{{P}}csempetar/">Még több csempe a Csempetárban {ARROW}</a>
         <a class="link" href="{{P}}galeria/">Mai kályhák a Galériában {ARROW}</a>
       </div>
     </div>
-    <a class="next-line" href="#tanonc"><span>Végül</span>Ki írja ezt a füzetet? <i aria-hidden="true">↓</i></a>
+    <a class="next-line" href="#tanonc"><span>Végül</span>Aki a füzetet írja <i aria-hidden="true">↓</i></a>
   </div>
 </section>
 
 <section class="tanonc on-dark" id="tanonc" aria-labelledby="tan-title">
   <div class="wrap grid">
-    <p class="label amber">A tanonc</p>
+    <p class="label amber">A szerző</p>
     <div class="tan-main">
-      <h2 class="h2" id="tan-title">Ki írja <em>ezt a füzetet?</em></h2>
-      <div class="tan-who"><img src="{{P}}assets/img/zoltan.jpg" alt="Zoltán" width="480" height="600" loading="lazy" decoding="async"><div>
-      <p class="tan-quote">„Kályhás tanonc vagyok. Ezt a füzetet azért írom, hogy amit a mesterségről tanulok, ne csak az enyém legyen.”</p>
-      <p class="tan-by">Zoltán</p>
-      </div></div>
-      <div class="tan-prog" data-start="2026-09-01" data-end="2028-04-30"><span class="tp-bar"><i></i></span><span class="tp-txt"></span></div>
+      <div class="author">
+        <img src="{{P}}assets/img/zoltan.jpg" alt="Kósa-Szánthó Zoltán" width="480" height="600" loading="lazy" decoding="async">
+        <div>
+          <h2 class="h2" id="tan-title">Kósa-Szánthó<br><em>Zoltán</em></h2>
+          <p class="au-role">Kreatív igazgató és tervező · kályhásképzésben</p>
+          <p class="au-lead">Huszonöt éve tervezek márkákat, arculatot és digitális felületeket, szabadúszóként. Most ugyanezt a figyelmet kapja a kályha: a szerkezetét tanulom, és azt, hogyan lehet a szoba legszebb darabja.</p>
+        </div>
+      </div>
+      <dl class="au-facts">
+        <div><dt>25 év</dt><dd>tervezés, márkaépítés, stratégia</dd></div>
+        <div><dt>2026–2028</dt><dd>akkreditált kályhásképzés, Békés Megyei Népművészeti Egyesület</dd></div>
+        <div><dt>A cél</dt><dd>művészi igénnyel tervezett és megépített kályhák</dd></div>
+      </dl>
+      <p class="au-go"><a href="{{P}}kapcsolat/">Írj nekem</a><a href="{{P}}tanoncnaplo/">A műhelymunkám</a></p>
       <h3 class="tan-h" id="more-title">Olvass tovább a füzetben</h3>
-      <p data-fuzet aria-live="polite"></p>
       <ul class="contents">{contents}</ul>
-      <p class="tan-contact" id="kapcsolat">Van egy régi kályhád története, vagy tudsz egy mesterről? <a href="{{P}}kapcsolat/">Írj nekem</a></p>
+      <p class="tan-contact" id="kapcsolat">Van egy régi kályhád története, vagy tudsz egy mesterről? <a href="{{P}}kapcsolat/">Meséld el</a></p>
     </div>
   </div>
 </section>

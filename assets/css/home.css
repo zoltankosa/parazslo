@@ -424,3 +424,20 @@
   .act1 .era-more{ margin-top:16px; text-align:center; }
 }
 @media (max-width:345px){ .act1-fit .era-txt{ font-size:13.5px; } .act1-fit .h2{ font-size:25px; } .act1-fit .era-body{ height:162px; } }
+
+/* a szerző */
+.author{ display:grid; grid-template-columns:minmax(0,260px) minmax(0,1fr); gap:32px; align-items:end; }
+.author img{ width:100%; height:auto; display:block; border-radius:4px; }
+.au-role{ margin-top:12px; font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--amber-light); }
+.au-lead{ margin-top:16px; font-size:18px; line-height:1.55; }
+.au-facts{ margin:32px 0 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 24px; }
+.au-facts div{ border-top:1px solid rgba(236,226,196,.28); padding:16px 0; }
+.au-facts dt{ font-family:var(--serif); font-weight:300; font-size:32px; line-height:1.1; color:var(--amber-light); }
+.au-facts dd{ margin:8px 0 0; font-size:15px; line-height:1.45; }
+.au-go{ display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
+.au-go a{ padding:14px 22px; border:1px solid var(--amber-light); color:var(--on-dark-head); text-decoration:none; font-weight:500; }
+.au-go a:first-child{ background:var(--amber-light); color:#161412; }
+@media (max-width:700px){ .author{ grid-template-columns:1fr; gap:20px; } .author img{ aspect-ratio:1/1; object-fit:cover; object-position:50% 20%; } .au-facts{ grid-template-columns:1fr; margin-top:24px; } .au-lead{ font-size:17px; } }
+.author h2{ hyphens:manual; -webkit-hyphens:manual; }
+@media (min-width:901px){ .tanonc .grid > .label{ align-self:start; margin-top:8px; } .author h2{ font-size:52px; white-space:nowrap; } }
+.tanonc .contents a{ grid-template-columns:minmax(0,1fr) auto; }

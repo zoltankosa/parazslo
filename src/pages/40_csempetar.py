@@ -52,7 +52,7 @@ PLATES = [('01-cimlap', 'Címlap', ['A gyár neve díszes keretben.', 'A keret m
 
 
 def build(g):
-    items, chapters, game = [], '', []
+    items, chapters = [], ''
     for key, name, years, intro, tiles in ERAS:
         cards = ''
         for f, t, where, notes, cred, cent in tiles:
@@ -61,8 +61,6 @@ def build(g):
             cards += (f'<button class="tcard plate" type="button" data-i="{i}" aria-label="{html.escape(t)} megnyitása nagyban">'
                       f'<span class="tc-img"><img src="{wm(f)}" alt="{html.escape(t)}" loading="lazy" decoding="async"></span>'
                       f'<span class="tc-t">{t}</span><span class="tc-s">{where}</span></button>')
-            if cent:
-                game.append({'src': wm(f), 'title': t, 'sub': where, 'c': cent})
         chapters += f'''<section class="era-ch" id="{key}" aria-labelledby="{key}-t">
   <div class="wrap"><div class="ch-head"><p class="ch-years">{years}</p><h2 class="h2" id="{key}-t">{name}</h2><p class="ch-intro">{intro}</p></div></div>
   <div class="rail" tabindex="0" aria-label="{name}: csempék, vízszintesen lapozható">{cards}</div>
@@ -72,8 +70,7 @@ def build(g):
         i = len(items)
         items.append({'src': '{P}assets/img/mintakonyv-1879-' + f + '.jpg', 'title': t, 'sub': 'Hausleiter & Eisenbeis, Frankfurt, 1879', 'notes': notes, 'cred': 'közkincs', 'url': ''})
         pcards += f'<button class="plate pl" type="button" data-i="{i}" aria-label="{t} megnyitása nagyban"><span class="frame"><img src="{{P}}assets/img/tabla-kicsi/mintakonyv-1879-{f}.jpg" alt="{t}" loading="lazy" width="700" height="1000"></span><p><span>{f[:2]}</span>{t}</p></button>'
-    game.append({'src': '{P}assets/img/tabla-kicsi/mintakonyv-1879-01-cimlap.jpg', 'title': 'Mintakönyv címlapja', 'sub': 'Hausleiter & Eisenbeis, Frankfurt, 1879', 'c': 19})
-    chips = ''.join(f'<a href="#{k}">{n}</a>' for k, n, *_ in ERAS) + '<a href="#mintakonyv">Mintakönyv, 1879</a><a href="#jatek">Játék</a>'
+    chips = ''.join(f'<a href="#{k}">{n}</a>' for k, n, *_ in ERAS) + '<a href="#mintakonyv">Mintakönyv, 1879</a>'
     body = f'''
 <div class="wrap">
   <header class="page-head">
@@ -82,29 +79,14 @@ def build(g):
     <p class="lead">Mérművek, lovagok, festett tájak, gyári minták. Lapozz végig a korokon, koppints egy csempére, és nézd meg közelről. A végén kiderül, mennyit láttál meg.</p>
   </header>
 </div>
-<nav class="chips" aria-label="Fejezetek"><div class="chips-in">{chips}</div></nav>
+<nav class="chips" aria-label="Korszakok"><div class="chips-in">{chips}</div></nav>
 {chapters}
 <section class="era-ch" id="mintakonyv" aria-labelledby="mk-t">
   <div class="wrap"><div class="ch-head"><p class="ch-years">1879</p><h2 class="h2" id="mk-t">Mintakönyv, <em>1879</em></h2><p class="ch-intro">A frankfurti Hausleiter & Eisenbeis kályhagyár mintakönyvének hét táblája. Ebből választott a vevő, ahogy ma egy katalógusból. Közkincs.</p></div>
   <div class="plates">{pcards}</div></div>
 </section>
-<section class="game" id="jatek" aria-labelledby="game-t">
-  <div class="wrap">
-    <div class="ch-head"><p class="ch-years">Játék</p><h2 class="h2" id="game-t">Melyik <em>századból?</em></h2><p class="ch-intro">Nyolc csempe, öt század. Nézd meg a mázat, a rajzot, a keretet, és tippelj.</p></div>
-    <div class="g-box">
-      <div class="g-img"><img alt="" data-gimg><span class="g-n" data-gn></span></div>
-      <div class="g-side">
-        <p class="g-q" data-gq aria-live="polite"></p>
-        <div class="g-opts" role="group" aria-label="Századok">{''.join(f'<button type="button" data-c="{c}">{c}. század</button>' for c in (15, 16, 17, 18, 19))}</div>
-        <p class="g-fb" data-gfb aria-live="polite"></p>
-        <button class="btn" type="button" data-gnext hidden>Következő</button>
-      </div>
-    </div>
-  </div>
-  <script type="application/json" id="game-data">{json.dumps(game, ensure_ascii=False)}</script>
-</section>
 <div class="wrap"><div class="sources"><h2>Képek</h2><p class="cap">A csempefotók a Wikimedia Commonsból valók, a fotósok nevével és licencével (a nagy nézetben a forrásra is kattinthatsz). A mintakönyv táblái közkincsek.</p></div>
-<p style="margin-top:40px"><a class="next-ch big" href="{{P}}galeria/"><span>Következő fejezet</span><b>Galéria: mai kályhák</b>{g['ARROW']}</a></p></div>
+<p style="margin-top:40px"><a class="next-ch big" href="{{P}}galeria/"><span>Következő</span><b>Galéria: mai kályhák</b>{g['ARROW']}</a></p></div>
 <div class="viewer" role="dialog" aria-modal="true" aria-label="Csempe nagyban">
   <div class="v-stage"><img src="" alt=""></div>
   <div class="v-side">
@@ -120,6 +102,6 @@ def build(g):
 {g['issue_foot']('{P}', 'csempetar/')}
 '''
     g['page']('csempetar', 'Csempetár: hatszáz év csempéi – Parázsló',
-              'Gótikus, reneszánsz, barokk és századfordulós kályhacsempék, egy 1879-es mintakönyv, és egy játék: melyik századból való?',
+              'Gótikus, reneszánsz, barokk és századfordulós kályhacsempék, egy 1879-es mintakönyv.',
               body, css=('pages.css',), js=('pages.js',), current='csempetar/')
     g['redirect']('mintakonyv-1879', 'csempetar/#mintakonyv')
