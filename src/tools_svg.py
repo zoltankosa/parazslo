@@ -1,115 +1,105 @@
-"""Szerszámok és anyagok egyetlen, kártyáról kártyára futó tusvonallal.
-Minden rajz a (0,196) ponton lép be és a (320,196) ponton lép ki, így a vonal összeér.
-Pont: (x, y) = lágy ív, (x, y, 1) = sarok. Az adatok forrása: MKIK Kályhás jegyzet, 2. fejezet."""
+"""Szerszámok és anyagok tusvonallal, egy közös, kártyáról kártyára futó asztalvonalon.
+A színfolt mindig a tárgy saját körvonala, kicsit elcsúsztatva, ezért az arányok nem csúszhatnak szét.
+Lista és használat: MKIK Kályhás jegyzet 2.2–2.3 és 5.1; formák: Ofen- und Keramikmuseum Velten, Karl Dahm (Ofensetzer-készlet)."""
 import math
 
 SRC = 'https://mkik.hu/download/125/kalyhas-jegyzet'
+SRC2 = 'https://okmhb.de/objekt-des-monats-maerz-2023/'
+R, O, G, C, S, B, V = '#B0102A', '#E5A53A', '#4F7F6C', '#D9734A', '#DCCDB2', '#BFD0CB', '#8FA59B'
 
 
-def line(pts):
-    """Catmull–Rom ív a sarkok között; a két végén vízszintes érintő."""
-    pts = [(0, 196)] + list(pts) + [(320, 196)]
-    runs, cur = [], [pts[0]]
-    for p in pts[1:]:
-        cur.append(p)
-        if len(p) > 2:
-            runs.append(cur); cur = [p]
-    runs.append(cur)
-    d = 'M0 196'
-    for ri, r in enumerate(runs):
-        for i in range(len(r) - 1):
-            p1, p2 = r[i], r[i + 1]
-            p0 = r[i - 1] if i else ((-40, 196) if ri == 0 else p1)
-            p3 = r[i + 2] if i + 2 < len(r) else ((360, 196) if ri == len(runs) - 1 else p2)
-            if len(r) == 2 and 0 < ri < len(runs) - 1:   # két sarok között: enyhe, kézzel húzott ív
-                dx, dy = p2[0] - p1[0], p2[1] - p1[1]; b = .018 * (1 if ri % 2 else -1)
-                c1 = (p1[0] + dx / 3 - dy * b, p1[1] + dy / 3 + dx * b); c2 = (p1[0] + dx * 2 / 3 - dy * b, p1[1] + dy * 2 / 3 + dx * b)
-            else:
-                c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6); c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
-            d += f'C{c1[0]:.1f} {c1[1]:.1f} {c2[0]:.1f} {c2[1]:.1f} {p2[0]} {p2[1]}'
-    return d
+def P(*pts, z=True):
+    """Sokszög kézzel húzott, alig ívelt élekkel."""
+    n = len(pts); d = f'M{pts[0][0]:.1f} {pts[0][1]:.1f}'
+    for i in range(n if z else n - 1):
+        (x1, y1), (x2, y2) = pts[i], pts[(i + 1) % n]; b = .012 * (1 if i % 2 else -1)
+        d += f'Q{(x1 + x2) / 2 - (y2 - y1) * b:.1f} {(y1 + y2) / 2 + (x2 - x1) * b:.1f} {x2:.1f} {y2:.1f}'
+    return d + ('Z' if z else '')
+
+
+def E(cx, cy, rx, ry=None):
+    ry = ry or rx
+    return f'M{cx - rx} {cy}A{rx} {ry} 0 1 1 {cx + rx} {cy}A{rx} {ry} 0 1 1 {cx - rx} {cy}Z'
 
 
 def coil():
-    pts = [(26, 192), (48, 164)]
-    for i in range(0, 73):
-        a = math.pi * .9 + i * 2 * math.pi / 16; k = i / 73
-        pts.append((round(134 + 9 * math.sin(k * 9) + (74 - 15 * math.sin(k * 7) ** 2) * math.cos(a), 1), round(112 + 16 * k + (40 + 7 * math.sin(k * 11)) * math.sin(a), 1)))
-    return line(pts + [(196, 176), (222, 192), (238, 176), (240, 112, 1), (282, 110, 1), (281, 170), (292, 194)])
+    d = ''
+    for k, (dx, dy) in enumerate(((0, 0), (5, -4), (-4, 3), (3, 6), (-6, -3))):
+        d += E(108 + dx, 128 + dy, 58 - k * 1.5, 56 - k * 1.5)
+    return d
 
 
-R, O, G, C, S, B = '#B0102A', '#E5A53A', '#1F3A31', '#D9734A', '#E6D9C3', '#BFD0CB'
-def f(c, d): return f'<path fill="{c}" d="{d}"/>'
-def st(c, w, d): return f'<path fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="butt" stroke-linejoin="round" d="{d}"/>'
-c = 1
+def dots(pts): return ''.join(f'M{x} {y}h.1' for x, y in pts)
 
+
+# (név, leírás, [(szín, körvonal), …], [részletvonalak], elforgatás)
 TOOLS = [
-    ('Kályháskalapács', 'Kapcsot üt, bélést bont, téglát és cserepet farag.',
-     f(G, 'M128 62L148 34C196 58 238 92 268 146C236 122 206 110 184 108Z') + st(O, 17, 'M112 214L176 104'),
-     line([(58, 199), (92, 206, c), (128, 150), (160, 96, c), (119, 57, c), (137, 29, c), (190, 56), (232, 92), (258, 138, c), (222, 112), (178, 103, c), (146, 156), (106, 214, c), (92, 206, c), (160, 203), (240, 197)])),
-    ('Kályhásfogó', 'Méretre vágja a drótot, és a csempe bordájára illeszti a kapcsot.',
-     st(R, 18, 'M168 106C142 128 122 152 118 194') + st(R, 18, 'M172 106C200 128 220 152 224 194') + f(S, 'M146 36C132 60 138 84 168 98C198 84 204 60 190 34L170 64Z'),
-     line([(62, 198), (92, 202), (108, 186), (118, 146), (156, 100), (186, 70), (178, 28, c), (161, 60, c), (143, 28, c), (134, 70), (164, 100), (174, 88), (160, 76), (148, 88), (162, 102), (200, 146), (212, 186), (228, 202), (262, 198)])),
-    ('Kályháskés', 'Levágja a csempe védőszegélyét, és finoman farag.',
-     f(S, 'M160 122L276 66C262 104 220 132 170 148Z') + f(R, 'M84 158C104 146 130 134 156 126L168 150C140 164 112 180 92 188C78 184 74 170 84 158Z'),
-     line([(40, 193), (68, 178), (66, 160), (84, 146), (146, 118, c), (204, 88), (262, 56, c), (248, 96), (206, 124), (158, 142, c), (146, 118, c), (158, 142, c), (112, 166), (78, 184), (92, 196), (170, 199), (250, 197)])),
-    ('Gumikalapács', 'Szintbe üti a takaró- és fedőcsempéket.',
-     f(G, 'M120 74C124 56 138 36 152 26C188 44 224 68 256 92C250 110 238 128 224 142C190 122 154 100 120 74Z') + st(O, 17, 'M110 212L174 112'),
-     line([(58, 199), (92, 206, c), (124, 152), (156, 98, c), (111, 69, c), (141, 21, c), (196, 52), (245, 87, c), (215, 135, c), (170, 107, c), (140, 160), (106, 212, c), (92, 206, c), (160, 203), (240, 197)])),
-    ('Véső', 'Helyet nyit a füstcsőnek és az összekötő elemeknek.',
-     f(S, 'M112 192L90 168L128 144L138 156Z') + st(C, 19, 'M134 150L246 50') + f(O, 'M242 32L262 52L250 58L236 44Z'),
-     line([(52, 197), (103, 184, c), (81, 160, c), (119, 137, c), (231, 37, c), (235, 24, c), (255, 46, c), (241, 49, c), (129, 149, c), (103, 184, c), (160, 199), (240, 197)])),
+    ('Kályháskalapács', 'Hegyes vége leveri a kapcsokat és kiszedi a bélést, a lapos téglát és cserepet farag.',
+     [(O, 'M34 176Q30 184 36 194L62 193L230 168L228 146Q140 158 60 172Z'), (V, 'M230 196L262 196L259 146Q258 122 246 98Q234 74 222 34Q219 28 216 36Q216 78 224 106Q230 128 230 150Z')], ['M60 172Q57 184 62 193', 'M231 180L261 180', 'M230 146Q244 140 259 146'], ''),
+    ('Kőműveskalapács', 'Lapos, éles vége téglát tör, a tompa helyére ütögeti.',
+     [(O, 'M34 178Q30 186 36 196L64 194L190 172L188 150Q120 162 62 174Z'), (V, 'M186 196L224 196L222 118Q224 92 246 56L238 48Q202 76 190 112Z')], ['M187 180L223 180', 'M189 146Q206 140 222 146', 'M232 62L242 70'], ''),
+    ('Kályháskés', 'Acélpenge, nyél nélkül. Kalapáccsal ütve levágja a csempe védőszegélyét.',
+     [(V, 'M40 128L282 128L282 180L190 180Q184 150 160 150Q136 150 130 180L40 180Z')], ['M52 128L52 180', 'M270 128L270 180', 'M70 140L108 140'], 'rotate(-17 160 150) translate(0 -24)'),
+    ('Lyukasztó', 'Hegyes acél, 10–15 centis. Kalapáccsal ütve vágja a csempét.',
+     [(R, 'M52 136Q46 148 52 160L214 160L214 136Z'), (V, 'M214 136L252 142L280 148L252 154L214 160Z')], ['M52 148L214 148', 'M252 142L252 154'], 'rotate(-24 160 148) translate(0 -8)'),
+    ('Kályhásfogó', 'Lecsípi a kályhásdrótot, és a csempe bordájára illeszti a kapcsot.',
+     [(G, 'M150 84Q124 70 124 44Q126 18 156 16L157 26Q142 30 142 46Q144 62 168 72Q176 84 172 96Q198 140 208 192Q202 200 194 194Q180 140 152 104Z'),
+      (G, 'M170 84Q196 70 196 44Q194 18 164 16L163 26Q178 30 178 46Q176 62 152 72Q144 84 148 96Q122 140 112 192Q118 200 126 194Q140 140 168 104Z')], [E(160, 87, 6), 'M130 28L147 32', 'M190 28L173 32'], ''),
+    ('Véső', 'Fémszerszám, 25–30 centis. Helyet nyit a füstcső bekötésének.',
+     [(V, 'M44 136L58 134L58 164L44 162Z'), (V, 'M58 138L224 138L268 130L274 130L274 168L268 168L224 160L58 160Z')], ['M262 131L262 167', 'M58 149L222 149'], 'rotate(-20 160 150) translate(0 -2)'),
+    ('Gumikalapács', 'Kemény, de rugalmas fej. Szintbe üti a fedőcsempéket.',
+     [(O, 'M150 104L170 104L172 196L148 196Z'), (G, 'M96 44Q88 74 96 104L224 104Q232 74 224 44Z')], ['M112 44Q104 74 112 104', 'M208 44Q216 74 208 104'], ''),
     ('Kőműveskanál', 'Téglakályhához, lábazathoz és kemencéhez.',
-     f(S, 'M70 184C96 150 124 112 156 82C168 104 176 130 184 160C146 172 108 180 70 184Z') + f(R, 'M214 66C234 40 262 22 284 30C296 44 280 66 262 78C244 88 224 88 212 82Z'),
-     'M0 196C24 198 40 190 56 172C84 138 112 100 142 72C150 64 158 70 160 80C164 104 168 126 172 148C173 158 166 162 156 163C122 168 88 172 56 172C90 160 130 138 166 114C180 106 178 88 192 82C200 78 206 80 210 74C218 56 250 34 270 36C284 38 284 54 274 64C258 82 232 92 216 88C208 86 206 80 210 74C226 104 262 126 262 160C262 186 288 196 320 196'),
+     [(V, 'M36 188L148 138Q160 148 158 192Q96 200 36 188Z'), (R, 'M206 118Q214 102 232 98L282 92Q292 96 288 106Q286 114 276 116L222 126Q210 128 206 118Z')], ['M150 164Q172 160 176 138Q180 122 206 118', 'M156 172Q182 168 184 142Q188 130 210 125', 'M228 99Q224 112 230 124'], ''),
+    ('Talpas derékszög', 'Talpa a csempe élének fekszik. Megmutatja, pontos-e a sarok.',
+     [(S, P((70, 26), (96, 26), (96, 164), (70, 164))), (O, P((52, 164), (272, 164), (272, 196), (52, 196))), (G, P((52, 164), (74, 146), (294, 146), (272, 164))), (G, P((272, 164), (294, 146), (294, 178), (272, 196)))], [''.join(f'M96 {y}h{-12 if k % 5 == 0 else -7}' for k, y in enumerate(range(38, 144, 9)))], ''),
     ('Vízmérték', 'Beállítja a függőlegest és a vízszintest.',
-     f(G, 'M58 142C130 118 200 98 272 82C280 96 282 108 282 118C212 142 142 160 70 176C62 166 58 154 58 142Z') + f'<ellipse fill="{O}" cx="166" cy="134" rx="36" ry="18" transform="rotate(-15 166 134)"/>',
-     'M0 196C24 198 42 194 58 187C50 176 46 162 48 150C118 130 190 110 260 92C268 102 272 116 272 128C202 148 130 168 58 187C90 176 118 166 134 154C122 138 134 128 150 124C166 118 186 114 192 126C198 140 184 146 170 150C156 154 142 160 134 154C144 146 150 138 160 136C170 132 174 142 164 144C156 146 152 140 160 136C186 128 208 166 240 184C262 196 290 196 320 196'),
-    ('Derékszög', 'Megmutatja, pontos-e a sarok.',
-     f(O, 'M106 48L136 48L134 164L262 166L260 192L106 192Z'),
-     line([(56, 196), (96, 184, c), (96, 36, c), (124, 37, c), (124, 156, c), (252, 155, c), (253, 184, c), (96, 184, c), (170, 201), (250, 197)])),
+     [(G, P((26, 150), (294, 150), (294, 196), (26, 196))), (O, 'M134 156L186 156Q190 164 186 172L134 172Q130 164 134 156Z')], [P((38, 150), (38, 196), z=False), P((282, 150), (282, 196), z=False), 'M150 156L150 172M170 156L170 172', E(160, 164, 7, 5), E(66, 173, 13), 'M61 162L61 184M71 162L71 184', E(254, 173, 13), 'M243 168L265 168M243 178L265 178'], ''),
     ('Colstok', 'Összehajtható mérce a hosszméréshez.',
-     st(O, 15, 'M62 190L100 74L142 186L190 66L232 182L270 84'),
-     line([(24, 196), (46, 188, c), (90, 54, c), (133, 166, c), (180, 46, c), (222, 162, c), (256, 70, c), (270, 76, c), (223, 196, c), (180, 82, c), (134, 199, c), (91, 92, c), (60, 194, c), (150, 203), (250, 198)])),
-    ('Kézi csiszoló', 'Csiszolópapír van rajta. Simára dolgozza a felületet.',
-     f(C, 'M84 160L254 158L252 192L86 194Z') + st(G, 20, 'M120 158C122 104 212 100 216 158'),
-     line([(46, 196), (76, 184, c), (76, 151, c), (100, 150, c), (108, 112), (160, 88), (212, 112), (220, 150, c), (200, 150, c), (192, 124), (160, 110), (128, 126), (120, 150, c), (246, 151, c), (245, 184, c), (76, 184, c), (160, 201), (250, 197)])),
-    ('Ecset', 'Puha szőrű. Tisztít, és anyagot visz fel.',
-     f(O, 'M134 126L206 126C208 150 212 172 216 194L126 194C130 172 132 150 134 126Z') + f(G, 'M136 124C154 106 158 70 156 44C160 28 180 28 184 44C182 72 184 106 204 124Z'),
-     line([(66, 199), (112, 188, c), (124, 118, c), (146, 102), (152, 70), (146, 38), (160, 20), (174, 38), (168, 70), (174, 102), (196, 118, c), (124, 118, c), (196, 118, c), (208, 188, c), (190, 168, c), (176, 190, c), (160, 168, c), (144, 190, c), (130, 168, c), (112, 188, c), (170, 203), (250, 197)])),
+     [(O, P((44, 192), (88, 70), (102, 75), (58, 197))), (O, P((88, 74), (102, 69), (146, 191), (132, 196))), (O, P((132, 192), (176, 70), (190, 75), (146, 197))), (O, P((176, 74), (190, 69), (234, 191), (220, 196))), (O, P((220, 192), (264, 70), (278, 75), (234, 197)))],
+     [E(95, 78, 3), E(139, 188, 3), E(183, 78, 3), E(227, 188, 3)] + [f'M{x0 + t * 5.2:.1f} {172 - t * 14.4:.1f}l7 2.5' for x0 in (52, 140, 228) for t in range(6)], ''),
+    ('Alumínium jelölő', 'Benedvesítve a csempe mázán is nyomot hagy.',
+     [(B, 'M60 138L226 138L262 150L226 162L60 162Q54 150 60 138Z')], ['M226 138Q220 150 226 162', 'M60 150L222 150'], 'rotate(28 160 150) translate(-10 -2)'),
+    ('Csiszolókő', 'Durva szemcséjű kő, 20×12×3 centis. A csempe élét csiszolja.',
+     [(V, P((38, 150), (128, 92), (284, 116), (208, 180))), (G, P((38, 150), (208, 180), (208, 200), (38, 168))), (G, P((208, 180), (284, 116), (284, 136), (208, 200)))],
+     [dots([(96, 138), (126, 118), (150, 146), (178, 128), (206, 150), (228, 126), (142, 106), (184, 158), (110, 152), (248, 122), (166, 114), (74, 146)])], 'translate(0 -4)'),
+    ('Rakóléc', 'Egyenesen tartja a falat, amíg a csempesor rögzül. Háromszögű drótkapocs fogja oda.',
+     [(O, P((20, 160), (216, 160), (216, 196), (20, 196)))], ['M32 172Q90 168 130 174T206 172', 'M40 185Q100 182 150 186T208 184', 'M236 193L266 134L298 193Z'], ''),
+    ('Gyökérkefe', 'Kemény növényi szálú kefe a tisztításhoz.',
+     [(C, 'M50 138Q52 112 84 108L236 108Q268 112 270 138L270 146L50 146Z'), (S, 'M62 146L258 146L266 196L54 196Z')], [''.join(f'M{x} 146L{x + (x - 160) * .05:.1f} {188 + (x % 3) * 3}' for x in range(74, 254, 11))], ''),
     ('Keverőláda', 'Ebben készül a habarcs. Ötven-hatvan liter fér bele.',
-     f(S, 'M72 118L268 118L242 192L98 192Z') + f(C, 'M76 116C96 78 128 100 152 78C176 56 196 96 222 84C240 80 254 98 264 116Z'),
-     line([(46, 196), (88, 182, c), (60, 110, c), (90, 86), (124, 94), (152, 68), (184, 86), (214, 76), (240, 90), (260, 110, c), (60, 110, c), (260, 110, c), (232, 182, c), (88, 182, c), (160, 201), (250, 197)])),
+     [(S, P((40, 112), (280, 112), (252, 196), (68, 196))), (C, 'M58 112Q84 84 118 92Q140 66 172 80Q206 68 224 92Q250 90 262 112Z')], ['M34 104L286 104L286 114L34 114Z', 'M100 114L112 196M160 114L160 196M220 114L208 196'], ''),
 ]
 
 MATERIALS = [
-    ('Kályhacsempe', 'A kályha köpenyének fő anyaga.',
-     f(O, 'M102 54L244 50L242 194L104 194Z') + f'<circle fill="{C}" cx="172" cy="122" r="46"/>',
-     line([(50, 196), (92, 184, c), (93, 42, c), (232, 41, c), (233, 184, c), (92, 184, c), (108, 140), (112, 100), (144, 68), (188, 70), (214, 106), (206, 148), (168, 168), (128, 152), (120, 114), (144, 88), (178, 92), (190, 122), (166, 142), (146, 126), (160, 110), (178, 140), (214, 188), (264, 198)])),
-    ('Samott', 'Tűzálló kerámia. Tégla, idom és takarólap készül belőle.',
-     f(C, 'M82 126L208 124C224 112 240 102 256 92C258 112 256 130 258 148C240 162 224 176 210 190L82 190Z'),
-     line([(36, 196), (72, 182, c), (72, 118, c), (116, 86, c), (246, 86, c), (246, 148, c), (198, 182, c), (72, 182, c), (75, 119, c), (198, 118, c), (246, 86, c), (199, 120, c), (198, 182, c), (250, 197)])),
-    ('Agyag', 'Formázható, és égetés után megköt. Habarcs is készül belőle.',
-     f(C, 'M82 178C66 150 82 116 114 114C134 116 140 84 170 82C204 78 220 106 228 124C262 126 272 160 252 184C200 200 130 198 82 178Z'),
-     line([(46, 194), (70, 168), (70, 126), (102, 102), (132, 106), (154, 72), (198, 74), (216, 112), (250, 128), (252, 172), (210, 188), (140, 188), (92, 176), (88, 144), (118, 128), (148, 140), (176, 112), (200, 126), (190, 156), (154, 160), (176, 182), (246, 197)])),
-    ('Homok', 'Az agyaghoz keverik: soványítja és erősíti.',
-     f(O, 'M72 196C112 160 136 112 168 82C188 82 210 130 268 196Z') + ''.join(f'<circle cx="{x}" cy="{y}" r="2.6" fill="#161412"/>' for x, y in [(150, 128), (172, 112), (186, 142), (136, 158), (164, 154), (204, 166), (118, 178), (228, 184), (60, 180), (268, 172)]),
-     line([(48, 194), (92, 168), (132, 112), (160, 70), (182, 78), (214, 140), (254, 184), (214, 194), (166, 184), (150, 174), (176, 168), (204, 186), (256, 197)])),
-    ('Cserép', 'Tetőcserép is lehet. Ezzel bélelik a csempéket.',
-     f(C, 'M112 48L214 46L214 146C204 190 124 192 112 146Z') + f(R, 'M218 70L268 70L268 150C262 178 238 192 214 184C222 172 220 150 218 70Z'),
-     line([(56, 197), (92, 176), (103, 130), (104, 36, c), (206, 35, c), (206, 134), (190, 170), (155, 184), (120, 170), (104, 134, c), (120, 170), (155, 184), (190, 170), (206, 134), (207, 60, c), (258, 60, c), (258, 140), (240, 174), (206, 182, c), (250, 197)])),
-    ('Kályhásdrót', 'Lágyított acélhuzal. A kályhásfogó szabja méretre.', f'<circle fill="{O}" cx="146" cy="112" r="56"/>', coil()),
-    ('Öntöttvas', 'Tűztérajtó, hamuajtó és rostély készül belőle.',
-     f('#8FA59B', 'M106 50L236 50L234 190L108 190Z') + f(R, 'M132 130C136 88 190 86 200 130Z'),
-     line([(50, 197), (96, 180, c), (96, 38, c), (225, 39, c), (224, 180, c), (96, 180, c), (112, 164, c), (112, 55, c), (208, 55, c), (208, 164, c), (112, 164, c), (124, 124, c), (136, 94), (160, 84), (184, 94), (196, 124, c), (124, 124, c), (196, 124, c), (184, 148), (170, 156), (200, 178), (256, 197)])),
-    ('Hőálló üveg', 'Üvegkerámia az ajtóban. Bírja a hirtelen hőváltozást.',
-     f(B, 'M110 46L232 46L232 190L110 190Z') + f(R, 'M170 72C174 110 204 126 194 164C186 184 150 186 142 164C132 136 166 120 170 72Z'),
-     line([(50, 197), (100, 180, c), (101, 36, c), (221, 36, c), (220, 180, c), (172, 178), (188, 156), (180, 116), (160, 62, c), (152, 104), (130, 132), (134, 164), (156, 180), (210, 197)])),
+    ('Kályhacsempe', 'Hátul üreges. A bordák közé kerül a bélés, a bordákra a drótkapocs.',
+     [(G, P((84, 40), (236, 40), (236, 192), (84, 192))), (C, P((104, 60), (216, 60), (216, 172), (104, 172)))], [P((116, 72), (204, 72), (204, 160), (116, 160)), 'M104 60L116 72M216 60L204 72M216 172L204 160M104 172L116 160', 'M130 100Q160 92 188 100M130 124Q160 116 188 124'], ''),
+    ('Samott', 'Tűzálló kerámia. Téglából, idomból és takarólapból épül belőle a tűztér.',
+     [(O, P((34, 142), (92, 112), (268, 112), (214, 142))), (C, P((34, 142), (214, 142), (214, 196), (34, 196))), (C, P((214, 142), (268, 112), (268, 164), (214, 196)))], [dots([(62, 162), (92, 178), (124, 160), (152, 180), (184, 164), (76, 184), (168, 152), (108, 126), (168, 124), (222, 122)])], ''),
+    ('Agyag', 'Vízzel formázható, száradva megszilárdul. Ebből készül az agyaghabarcs.',
+     [(C, 'M52 196Q38 162 72 148Q74 112 116 112Q134 78 176 88Q214 88 222 124Q264 128 266 162Q278 184 262 196Z')], ['M72 148Q92 146 104 156', 'M116 112Q136 114 144 128', 'M222 124Q206 126 200 140', 'M128 170Q160 158 190 172', 'M146 100Q160 96 172 102'], ''),
+    ('Homok', 'Soványítja az agyagot. Kevésbé zsugorodik és reped tőle a habarcs.',
+     [(O, 'M34 196Q92 168 128 118Q152 84 170 92Q192 104 214 144Q240 178 290 196Z')], [dots([(150, 118), (168, 110), (184, 136), (140, 146), (164, 150), (200, 160), (118, 166), (150, 176), (184, 178), (222, 180), (92, 184), (250, 188), (128, 188)]), 'M170 92Q160 128 176 156'], ''),
+    ('Hódfarkú cserép', 'Lapos tetőcserép. Darabjait agyagba ágyazva bélelik és ékelik a csempét.',
+     [(C, 'M70 34L158 34L158 150Q154 188 114 194Q74 188 70 150Z'), (R, P((186, 122), (262, 112), (272, 158), (238, 196), (192, 196)))], ['M104 34L104 46L124 46L124 34', 'M92 64L92 168M114 64L114 180M136 64L136 168', 'M210 126L214 190M236 122L240 182'], ''),
+    ('Kályhásdrót', '2,8 milliméteres acélhuzal. A belőle hajlított kapocs fogja össze a csempéket.',
+     [(O, E(108, 128, 60) + E(108, 128, 44))], [coil(), 'M196 196L200 156Q201 148 210 148L276 148Q285 148 286 156L290 196'], ''),
+    ('Öntöttvas', 'Ajtók és rostélyok anyaga. Bírja a hőt, de rideg, ütésre törik.',
+     [(V, P((82, 34), (238, 34), (238, 196), (82, 196))), (G, 'M100 126L100 92Q104 54 160 52Q216 54 220 92L220 126Z'), (G, P((100, 142), (220, 142), (220, 184), (100, 184)))], ['M74 58L86 58L86 78L74 78ZM74 104L86 104L86 124L74 124Z', 'M206 96L228 96L228 104L206 104Z', 'M124 153L196 153M124 163L196 163M124 173L196 173', 'M160 112Q138 104 150 84Q154 90 157 90Q156 74 168 66Q168 82 176 90Q184 106 160 112Z'], ''),
+    ('Üvegkerámia', 'Az ajtó ablaka. A hőtől alig tágul, ezért nem reped el.',
+     [(B, P((84, 36), (236, 36), (236, 196), (84, 196))), (R, 'M160 178Q112 172 124 132Q130 116 142 104Q144 122 152 126Q148 88 172 64Q172 96 188 112Q208 142 194 162Q184 176 160 178Z')], ['M160 178Q144 166 156 142Q172 156 160 178', 'M98 76L126 48M98 96L146 48', 'M222 156L202 176'], ''),
 ]
 
 
+def draw(parts, details, tf):
+    t = f' transform="{tf}"' if tf else ''
+    colour = ''.join(f'<path fill="{c}" fill-rule="evenodd" d="{d}"/>' for c, d in parts if c)
+    ink = ''.join(f'<path class="tl-l" pathLength="1" d="{d}"/>' for _, d in parts) + ''.join(f'<path class="tl-l tl-d" pathLength="1" d="{d}"/>' for d in details)
+    return f'<path class="tl-l" pathLength="1" d="M0 196H320"/><g class="tl-c" transform="translate(8 7)"><g{t}>{colour}</g></g><g{t}>{ink}</g>'
+
+
 def rail(items, label):
-    cards = ''.join(f'<li class="tl-card"><svg viewBox="0 0 320 240" aria-hidden="true"><g class="tl-c">{shapes}</g><path class="tl-l" pathLength="1" d="{ln}"/></svg><div class="tl-txt"><h4>{t}</h4><p>{d}</p></div></li>' for t, d, shapes, ln in items)
+    cards = ''.join(f'<li class="tl-card"><svg viewBox="0 0 320 240" aria-hidden="true">{draw(p, dt, tf)}</svg><div class="tl-txt"><h4>{t}</h4><p>{d}</p></div></li>' for t, d, p, dt, tf in items)
     return f'<ul class="tl-rail" tabindex="0" aria-label="{label}, vízszintesen lapozható">{cards}</ul><div class="tl-dots" aria-hidden="true">{"<i></i>" * len(items)}</div>'
 
 
@@ -119,5 +109,5 @@ def html():
     <h2 class="h2" id="tools-title" style="margin-top:20px">Ezekkel <em>dolgozik a kályhás.</em></h2>
     <h3 class="tl-h">Kéziszerszámok</h3>{rail(TOOLS, 'Kéziszerszámok')}
     <h3 class="tl-h">Anyagok</h3>{rail(MATERIALS, 'Anyagok')}
-    <p class="tl-src">Válogatás. Forrás: <a href="{SRC}" rel="noopener">Kályhás jegyzet, Magyar Kereskedelmi és Iparkamara</a></p>
+    <p class="tl-src">Válogatás. Források: <a href="{SRC}" rel="noopener">Kályhás jegyzet, Magyar Kereskedelmi és Iparkamara</a>; a szerszámok formájához <a href="{SRC2}" rel="noopener">Ofen- und Keramikmuseum, Velten</a></p>
   </section>'''

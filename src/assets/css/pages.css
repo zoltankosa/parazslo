@@ -223,6 +223,7 @@
 .tl-card{ min-width:0; }
 .tl-card svg{ display:block; width:100%; height:auto; overflow:visible; }
 .tl-l{ fill:none; stroke:var(--ink); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+.tl-l.tl-d{ stroke-width:1.7; }
 .tl-c{ mix-blend-mode:multiply; }
 .tl-txt{ padding:4px 32px 0 0; }
 .tl-h{ margin-top:56px; font-size:16px; font-weight:500; }

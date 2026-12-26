@@ -5,6 +5,7 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var h3 = $('.kl-tx h3'), p = $('.kl-tx p'), dots = $$('.kl-dots i'), hint = $('.kl-dots span'), curve = $('[data-c="day"]');
   K.classList.add('on');
+  var SNAP = '(max-width:900px) and (min-height:520px)';
   var ALL = ['1', '2', '3', '4', '5a', '5b', '6', '7'];
   // [cím, szöveg, részek száma, állapotok, napszak, fázis, óra]
   var S = [
@@ -46,10 +47,10 @@
     ALL.forEach(function (n, k) { $$('.p' + n).forEach(function (e) { e.classList.toggle('in', k < s[2]); }); });
     ['routed', 'built', 'loaded', 'lit', 'dead', 'cat'].forEach(function (c) { K.classList.toggle(c, s[3].split(' ').indexOf(c) >= 0); });
     h3.textContent = s[0]; p.textContent = s[1]; var t = $('.kl-tx'); t.classList.remove('in'); void t.offsetWidth; t.classList.add('in');
-    dots.forEach(function (d, k) { d.className = k < i ? 'ok' : k === i ? 'on' : ''; }); hint.textContent = i < S.length - 1 ? 'Görgess tovább ↓' : '';
+    dots.forEach(function (d, k) { d.className = k < i ? 'ok' : k === i ? 'on' : ''; }); hint.textContent = i < S.length - 1 ? 'Görgess tovább ↓' : matchMedia(SNAP).matches ? 'Honnan jön? ↓' : '';
     curve.hidden = s[5] !== 2;
     if (s[5] === 2) night(s[6]); else { cancelAnimationFrame(raf); shown = 0; heat(s[5] ? 1 : 0, s[5] ? .2 : 0, 0); }
   }
   $('.c-all').setAttribute('d', area(T, 12, 78));
-  window.scrolly(K, $('.kl-in'), S.length, function (v) { show(Math.round(v)); });
+  window.scrolly(K, $('.kl-in'), S.length, function (v) { show(Math.round(v)); }, { per: .5, snap: SNAP, next: document.getElementById('hatszaz-ev') });
 })();

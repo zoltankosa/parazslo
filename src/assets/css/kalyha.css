@@ -140,3 +140,23 @@
   .kl:not(.fu) .kl-ct{ order:3; margin-top:4px; justify-content:flex-start; }
 }
 @media (max-width:345px){ .kl .kl-tx h2,.kl .kl-tx h3{ font-size:18.5px; } }
+
+/* Hogyan működik telefonon: egyetlen, álló képernyő */
+.kl-mh,.kl-mn{ display:none; }
+.sn-m{ position:absolute; left:0; width:1px; height:1px; pointer-events:none; }
+@media (max-width:900px) and (min-height:520px){
+  html.snap{ scroll-snap-type:y proximity; }
+  html.snap .sn-m,html.snap #hatszaz-ev{ scroll-snap-align:start; scroll-snap-stop:always; }
+  #kalyha{ padding-top:0; }
+  #kalyha > .wrap:first-child{ position:absolute; width:1px; height:1px; padding:0; margin:0; overflow:hidden; clip-path:inset(50%); }
+  #kalyha > .wrap:last-child{ display:none; }
+  #kalyha .kl{ margin-top:0; position:relative; }
+  #kalyha .kl-in{ height:100vh; height:100lvh; min-height:0; max-height:none; padding-bottom:18px; padding-bottom:calc(14px + 100lvh - 100svh); }
+  #kalyha .kl-mh{ display:block; flex:none; margin:0 0 12px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; opacity:.7; }
+  #kalyha .kl-tx{ height:88px; }
+  #kalyha .kl-ct{ height:134px; margin-top:0; }
+  #kalyha .kl-dots{ min-height:32px; margin-bottom:6px; }
+  #kalyha .kl-lab{ height:22px; }
+  #kalyha .kl-mn{ display:block; margin:0; font-size:12px; line-height:18px; opacity:.75; }
+  .kl-mn i{ display:inline-block; width:8px; height:8px; margin-right:5px; background:#B0102A; } .kl-mn .k2{ margin-left:8px; background:#E5A53A; }
+}

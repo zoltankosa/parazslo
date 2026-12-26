@@ -70,6 +70,7 @@ def html(arrow):
   </div>
   <div class="kl" id="epites" data-mood="nap" data-phase="build">
     <div class="kl-in">
+      <p class="kl-mh" aria-hidden="true">Hogyan működik</p>
       <ol class="kl-ph" aria-label="Lépések"><li class="on">Építés</li><li>Tűz</li><li>Egy éjszaka</li></ol>
       <div class="kl-scene">{svg()}</div>
       <div class="kl-tx" aria-live="polite"><h3></h3><p></p></div>
@@ -79,6 +80,7 @@ def html(arrow):
           <div class="kl-curve"><svg viewBox="0 0 342 92" preserveAspectRatio="none" aria-hidden="true"><path class="c-fire"/><path class="c-heat"/><path class="c-all"/><path class="c-line"/></svg><span class="c-dot" aria-hidden="true"></span>
 </div>
           <div class="kl-lab" aria-hidden="true"><span style="left:0">Begyújtás</span><span style="left:25%">Kialszik</span><span style="left:41.7%">Éjfél</span><span style="right:0">Reggel</span></div>
+          <p class="kl-mn"><i></i>tűz <i class="k2"></i>csempe melege · szemléltető görbe</p>
         </div>
       </div>
     </div>
