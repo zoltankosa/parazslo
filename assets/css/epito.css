@@ -1,0 +1,56 @@
+/* Kályhaépítő */
+.ke{ --bg:#FAF8F5; --k:#161412; --fl:#EFE8DC; --li:rgba(22,20,18,.35); display:grid; grid-template-columns:minmax(0,1fr) 440px; height:calc(100vh - 72px); min-height:640px; max-height:920px; border-bottom:1px solid var(--line); }
+.ke-stage{ position:relative; min-width:0; min-height:0; overflow:hidden; background:var(--bg); color:var(--k); transition:background-color .6s, color .6s; }
+.ke.lit{ --bg:#17120F; --k:#F3E8D6; --fl:#241B16; --li:rgba(243,232,214,.3); }
+.ke-svg{ position:absolute; inset:0; width:100%; height:100%; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; touch-action:pan-y; }
+.ke.paint .ke-svg{ touch-action:none; } .ke.paint [data-k]{ cursor:crosshair; }
+.ke-floor{ fill:var(--fl); transition:fill .6s; } .ke-line{ stroke:var(--li); stroke-width:1; }
+.ke-svg [data-p]{ cursor:pointer; }
+.ke-dim path{ fill:none; stroke:currentColor; opacity:.55; } .ke-dim text{ fill:currentColor; font-family:var(--sans); font-weight:500; }
+.ke-kn{ cursor:grab; touch-action:none; } .ke-kc{ fill:#B0102A; transition:r .15s; } .ke.drag .ke-svg{ cursor:grabbing; touch-action:none; } @media (hover:hover){ .ke-kn:hover .ke-kc{ r:15px; } }
+.ke-svg.grow use{ animation:kegrow .45s cubic-bezier(.2,.7,.25,1) both; animation-delay:calc(var(--dl) * 55ms); } @keyframes kegrow{ from{ opacity:0; } }
+.ke-fl{ animation:kefl 1.1s ease-in-out infinite alternate; } @keyframes kefl{ to{ opacity:.82; } }
+.ke-title{ position:absolute; left:var(--m); top:28px; margin:0; font-family:var(--serif); font-weight:300; font-size:44px; line-height:1; letter-spacing:-.02em; pointer-events:none; }
+.ke-fire{ position:absolute; right:24px; top:24px; min-height:44px; padding:0 18px; border:1px solid currentColor; background:var(--bg); color:inherit; font-size:14px; font-weight:500; cursor:pointer; }
+.lit .ke-fire{ background:#F2A65A; color:#161412; border-color:#F2A65A; }
+.ke-hint{ position:absolute; left:0; right:0; bottom:0; margin:0; padding:7px 16px; background:#161412; color:#F7EFE3; font-size:13px; line-height:1.35; text-align:center; pointer-events:none; } .ke-hint:empty{ display:none; }
+.ke-toast{ position:absolute; left:50%; top:84px; transform:translate(-50%,-8px); width:max-content; max-width:86%; padding:10px 16px; background:#161412; color:#F7EFE3; font-size:14px; opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; } .ke-toast.on{ opacity:1; transform:translate(-50%,0); }
+.ke-side{ display:flex; flex-direction:column; min-width:0; min-height:0; padding:24px 32px; border-left:1px solid var(--line); background:#fff; }
+.ke-sum{ margin:0; font-size:15px; font-weight:500; font-variant-numeric:tabular-nums; }
+.ke-tabs{ display:flex; margin-top:20px; border-bottom:1px solid var(--line); }
+.ke-tabs button{ flex:1 1 auto; min-height:48px; padding:0 4px; border:0; border-bottom:2px solid transparent; margin-bottom:-1px; background:none; font-size:15px; color:var(--grey2); cursor:pointer; } .ke-tabs button[aria-selected="true"]{ color:var(--ink); font-weight:500; border-color:#B0102A; }
+.ke-panel{ flex:1 1 0; min-height:0; overflow-y:auto; padding:20px 0; }
+.ke-rail{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px 12px; }
+.ke-panel[data-tab="reszek"] .ke-rail{ display:block; }
+.ke-gr p{ margin:0 0 8px; font-size:13px; color:var(--grey2); } .ke-gr > div{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px 8px; } .ke-gr + .ke-gr{ margin-top:20px; }
+.ke-ch{ min-width:0; padding:0; border:0; background:none; text-align:center; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.ke-im{ display:flex; align-items:center; justify-content:center; aspect-ratio:1; padding:8px; background:var(--bg); outline:1px solid var(--line); outline-offset:-1px; transition:outline-color .15s; } .ke-im svg{ width:100%; height:100%; pointer-events:none; }
+.ke-t{ display:block; margin-top:6px; font-size:13px; line-height:1.25; }
+.ke-ch[aria-pressed="true"] .ke-im{ outline:2.5px solid #B0102A; outline-offset:-2.5px; } .ke-ch[aria-pressed="true"] .ke-t{ font-weight:500; } .ke-ch:disabled{ opacity:.35; cursor:default; } @media (hover:hover){ .ke-ch:not(:disabled):not([aria-pressed="true"]):hover .ke-im{ outline-color:var(--ink); } }
+.ke-pm{ font-size:30px; font-weight:300; line-height:1; }
+.ke-seg{ display:flex; } .ke-seg button{ flex:1; min-height:44px; padding:0 8px; border:1px solid var(--ink); background:none; font-size:14px; cursor:pointer; white-space:nowrap; } .ke-seg button + button{ border-left:0; } .ke-seg [aria-pressed="true"]{ background:var(--ink); color:#fff; }
+.ke-panel > .ke-seg{ margin-bottom:20px; }
+.ke-st{ display:grid; grid-template-columns:minmax(0,1fr) 52px 76px 52px; align-items:center; min-height:64px; font-size:15px; } .ke-st > button{ height:44px; border:1px solid var(--ink); background:none; font-size:22px; line-height:1; cursor:pointer; touch-action:manipulation; } .ke-st > button:active{ background:var(--ink); color:#fff; } .ke-st > button:disabled{ opacity:.25; } .ke-st output{ text-align:center; font-weight:500; font-variant-numeric:tabular-nums; } .ke-st .ke-seg{ grid-column:2 / 5; } .ke-st .ke-seg button{ font-size:13px; padding:0 2px; }
+.ke-act{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; padding-top:12px; border-top:1px solid var(--line); }
+.ke-act button{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:52px; padding:0; border:0; background:none; font-size:12px; cursor:pointer; } .ke-act button:disabled{ opacity:.3; } .ke-act svg{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.ke-info{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 64px; padding-top:72px; padding-bottom:96px; max-width:1120px; } .ke-info p{ margin-top:12px; font-size:17px; line-height:1.55; color:var(--body2); } .ke-info h2{ font-size:20px; font-weight:500; } .ke-info .ke-lk{ display:flex; flex-wrap:wrap; gap:8px 32px; margin-top:16px; }
+@media (max-width:1100px) and (min-width:901px){ .ke{ grid-template-columns:minmax(0,1fr) 380px; } .ke-side{ padding:20px; } }
+@media (max-width:900px){
+  .ke{ display:flex; flex-direction:column; height:calc(100vh - 72px); height:calc(100svh - 72px); min-height:540px; max-height:900px; }
+  .ke-stage{ flex:1 1 0; }
+  .ke-title{ top:19px; font-size:21px; } .ke-fire{ right:var(--m); top:8px; padding:0 12px; } .ke-rail{ position:relative; }
+  .ke-side{ flex:none; padding:0; border-left:0; border-top:1px solid var(--line); }
+  .ke-sum{ padding:7px 12px 0; font-size:13px; line-height:20px; text-align:center; }
+  .ke-tabs{ margin-top:0; padding:0 12px; } .ke-tabs button{ min-height:44px; font-size:14.5px; }
+  .ke-panel{ flex:none; height:172px; padding:10px 0 0; overflow:hidden; }
+  .ke-rail,.ke-panel[data-tab="reszek"] .ke-rail{ display:flex; gap:10px; padding:0 var(--m) 8px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; } .ke-rail::-webkit-scrollbar{ display:none; }
+  .ke-ch{ flex:0 0 78px; } .ke-panel[data-tab="stilus"] .ke-ch{ flex-basis:100px; } .ke-panel[data-tab="stilus"] .ke-im{ aspect-ratio:auto; height:126px; }
+  .ke-panel > .ke-seg{ margin:0 var(--m) 10px; } .ke-panel > .ke-seg button{ min-height:40px; } .ke-panel > .ke-seg + .ke-rail .ke-ch{ flex-basis:76px; } .ke-im{ padding:6px; }
+  .ke-gr{ flex:none; position:relative; } .ke-gr > div{ display:flex; gap:10px; } .ke-gr + .ke-gr{ margin-top:0; padding-left:14px; border-left:1px solid var(--line); margin-left:4px; } .ke-gr .ke-ch{ flex-basis:84px; } .ke-gr p{ line-height:16px; margin-bottom:6px; }
+  .ke-size{ padding:0 var(--m); margin-top:-6px; } .ke-st{ min-height:41px; font-size:14.5px; } .ke-st > button{ height:37px; } .ke-st .ke-seg button{ min-height:37px; }
+  .ke-act{ padding:0 12px; gap:0; } .ke-act button{ min-height:52px; }
+  .ke-info{ grid-template-columns:minmax(0,1fr); padding-top:56px; padding-bottom:72px; }
+}
+@media (max-width:345px){ .ke-title{ font-size:18px; } .ke-tabs button{ font-size:13.5px; } }
+@media (prefers-reduced-motion:reduce){ .ke *{ animation:none !important; transition:none !important; } }
+.ke.paint .ke-dm,.ke.paint .ke-kn{ display:none; }
