@@ -77,7 +77,35 @@
   function makers(m) { return MK.map(function (k, i) { return i; }).filter(function (i) { return MK[i].m.indexOf(m) >= 0; }); }
   function allow(q) { var F = MK[q.mk].f[q.s] || MK[q.mk].f[0]; return q.up === KER ? MK[q.mk].m.filter(function (m) { return TALL[m]; }) : F[2] || MK[q.mk].m; }
   function ok(q, m) { return allow(q).indexOf(m) >= 0 || (sh(q) === 100 && !makers(m).length); }
-  function resize(q, fn) { var h = q.h * sv(q); fn(); q.h = Math.max(1, Math.round(h / sv(q))); }
+  /* idomok magassága cm-ben gyártónként: mi = minimál párkány, hu = profilos párkány, lb = lábazat, la = áttört lábazat, fr = fríz.
+     Ami hiányzik, azt a gyártó oldalán nem találtuk; -1 = van náluk, de méretet nem közölnek (ilyenkor a szokásos mérettel rajzoljuk). */
+  var EL = [
+    { mi: 7.5, hu: 7.3, lb: 18.2, la: 18.2, fr: 11.35 }, { hu: 7.4, lb: 18, la: 18 }, { mi: 5, hu: 5, lb: 16, fr: 5 }, { mi: 5.5, hu: 7.3, lb: 17.5, la: 17.5, fr: 5 },
+    { hu: -1, lb: -1 }, {}, { mi: -1, hu: -1, fr: -1 }, { mi: 5, hu: 6, lb: 16 }, { mi: 6, hu: 7, lb: 16 }, {}, { mi: 6, hu: 11 }, { mi: -1, hu: -1, lb: -1, la: -1, fr: -1 }
+  ], USU = { mi: 6, hu: 7.3, lb: 17.5, la: 17.5, fr: 8 }, NEV = { mi: 'minimál párkány', hu: 'párkány', lb: 'lábazat', la: 'áttört lábazat', fr: 'fríz' };
+  // egy idom: a saját gyártóé, vagy ha nála nincs, a csempéjéhez szélességben legközelebb álló gyártóé
+  function el(q, k) {
+    var F = MK[q.mk].f[q.s] || MK[q.mk].f[0], h = EL[q.mk][k], b = -1, i; if (h) return { i: q.mk, h: h > 0 ? h : USU[k], own: 1, x: h < 0 ? 1 : 0, d: 0 };
+    for (i = 0; i < MK.length; i++) if (EL[i][k] > 0 && (b < 0 || Math.abs(MK[i].f[0][0] - F[0]) < Math.abs(MK[b].f[0][0] - F[0]) - .01)) b = i;
+    return { i: b, h: EL[b][k], own: 0, x: 0, d: Math.round((MK[b].f[0][0] - F[0]) * 10) };
+  }
+  function topK(q) { return q.top === 0 ? 'mi' : 'hu'; }
+  function baseK(q) { return q.base === 5 ? 'la' : 'lb'; }
+  function topH(q) { return q.top === 0 || q.top === 7 ? el(q, topK(q)).h : TOP[q.top][1]; }
+  function capY(q) { return q.top === 0 || q.top === 7 ? topH(q) : CAPY[q.top]; }
+  function finY(q) { return q.top === 0 || q.top === 7 ? topH(q) : FINY[q.top]; }
+  function soft(q) { return q.base === 0 || q.base === 2 || q.base === 3; } // falazott alap: a magassága igazítható
+  function baseH(q) { return q.base > 3 ? el(q, baseK(q)).h : BASE[q.base][1] + (soft(q) ? q.bj - 5 : 0); }
+  function friH(q) { return q.belt > 3 ? el(q, 'fr').h : 0; }
+  // gyártó- vagy formátumváltás után is ugyanakkora maradjon a kályha: a sorokat és a falazott alapot a legutóbb beállított mérethez számoljuk
+  var AIM = null, hold = false;
+  function match(q) {
+    if (!AIM) return; var l, best = null, i, h, H, n, e; q.bj = 5; l = lim(q);
+    if (q.up !== KER) { q.w = clamp(Math.round(AIM.W / HF), l.w[0], l.w[1]); q.d = clamp(Math.round(Math.min(AIM.D, AIM.k ? 66 : 200) / HF), l.d[0], l.d[1]); }
+    for (h = l.h[0]; h <= l.h[1]; h++) { q.h = h; q.bj = 5; H = geo(q).H; n = soft(q) ? clamp(Math.round(AIM.H - H), -5, 8) : 0; if (H + n > 241) n = 0; e = Math.abs(AIM.H - H - n) + Math.abs(n) * .05; if (!best || e < best[0]) best = [e, h, n]; }
+    q.h = best[1]; q.bj = 5 + best[2]; hold = true;
+  }
+  function resize(q, fn) { fn(); match(q); }
   // csak olyan minta maradjon a kályhán, amit a gyártó ebben a méretben készít
   function clean(q) {
     var a = allow(q); if (!ok(q, q.m)) q.m = a[0]; if (!ok(q, q.m2)) q.m2 = a.indexOf(0) >= 0 && q.m ? 0 : a[1] === undefined ? a[0] : a[1];
@@ -86,8 +114,8 @@
   function setMk(q, i) { resize(q, function () { if (q.up === KER && i !== 0 && i !== 11) { q.up = 0; q.w = 8; } q.mk = i; q.s = 0; }); clean(q); }
   function fitS(q) { if (ok(q, q.m) || q.up === KER) return; var F = MK[q.mk].f, free = !makers(q.m).length; for (var i = 0; i < F.length; i++) if (free || (F[i][2] || MK[q.mk].m).indexOf(q.m) >= 0) { if (i !== q.s) resize(q, function () { q.s = i; }); return; } }
   // s csempeformátum, w/d fél csempében, h sorban; up testforma, bl/br padka (2: hosszú), ni középső elem; m minta, c szín; pat elrendezés, m2/c2 kísérő; cor sarok, cap sarokdísz, fin tetődísz, belt öv, dc a díszek színe
-  var V1 = ['s', 'w', 'd', 'h', 'up', 'bl', 'br', 'ni', 'm', 'c', 'base', 'door', 'top', 'pat', 'm2', 'c2'], KEY3 = V1.concat(['cor', 'cap', 'fin', 'belt', 'dc', 'ds']), KEYS = KEY3.concat(['mk']), OLD = [16, 22, 30];
-  function mk(a) { var o = { mk: 0, s: 0, w: 8, d: 6, h: 7, up: 0, bl: 0, br: 0, ni: 0, m: 0, c: 0, base: 0, door: 0, top: 0, pat: 0, m2: 0, c2: 0, cor: 0, cap: 0, fin: 0, belt: 0, dc: 0, ds: 2, o: {} }; for (var k in a) o[k] = a[k]; return o; }
+  var V1 = ['s', 'w', 'd', 'h', 'up', 'bl', 'br', 'ni', 'm', 'c', 'base', 'door', 'top', 'pat', 'm2', 'c2'], KEY3 = V1.concat(['cor', 'cap', 'fin', 'belt', 'dc', 'ds']), KEY4 = KEY3.concat(['mk']), KEYS = KEY4.concat(['bj']), OLD = [16, 22, 30];
+  function mk(a) { var o = { mk: 0, bj: 5, s: 0, w: 8, d: 6, h: 7, up: 0, bl: 0, br: 0, ni: 0, m: 0, c: 0, base: 0, door: 0, top: 0, pat: 0, m2: 0, c2: 0, cor: 0, cap: 0, fin: 0, belt: 0, dc: 0, ds: 2, o: {} }; for (var k in a) o[k] = a[k]; return o; }
   var STY = [
     ['Gótikus', mk({ mk: 3, w: 10, h: 8, up: 1, m: 3, top: 2, pat: 2, m2: 14, cor: 2, cap: 4 })],
     ['Habán', mk({ mk: 6, up: 1, m: 6, c: 3, c2: 3, m2: 5, base: 1, door: 1, ds: 1, top: 3, dc: 4 })],
@@ -123,14 +151,14 @@
   function sv(q) { var F = sz(q); return q.up === KER ? KV : F[1]; }
   function low(q) { return Math.ceil((U + DS[q.ds][1] + 5) / sv(q)); } // ennyi sor kell az ajtónak
   function lim(q) {
-    var v = sv(q), k = q.up === KER, x = BASE[q.base][1] + TOP[q.top][1] + (q.up === 4 ? 2 : q.up && !k ? 1 : 0) * 5 + (q.belt > 3 ? HF * (q.up === 4 ? 3 : q.up && !k ? 2 : 1) : 0);
+    var v = sv(q), k = q.up === KER, x = baseH(q) + topH(q) + (q.up === 4 ? 2 : q.up && !k ? 1 : 0) * el(q, 'hu').h + (q.belt > 3 ? friH(q) * (q.up === 4 ? 3 : q.up && !k ? 2 : 1) : 0);
     return { w: k ? [7, 8] : [Math.ceil(Math.max(64, DS[q.ds][0] + 24) / HF), 16], d: k ? [q.d, q.d] : [4, 9], h: [Math.max(low(q), Math.ceil(84 / v)), Math.max(low(q), Math.floor((240 - x) / v))] };
   }
   function norm(q) { if (!MK[q.mk].f[q.s]) q.s = 0; if (q.up !== KER && sv(q) > 50) { q.bl = q.br = 0; } if (q.up === KER) { q.bl = q.br = 0; if (q.ds === 4) q.ds = 3; } var l = lim(q); ['w', 'd', 'h'].forEach(function (k) { q[k] = clamp(q[k], l[k][0], l[k][1]); }); return q; }
   function copy(q) { return JSON.parse(JSON.stringify(q)); }
   // a kályha testének részei: egymásra állított tömbök (t)
   function geo(q) {
-    var v = sv(q), k = q.up === KER, dia = q.w < 8 ? 76 : 86, fr = q.belt > 3 ? HF : 0, g = { v: v, k: k, W: k ? dia : q.w * HF, D: k ? dia : q.d * HF, b: BASE[q.base][1] };
+    var v = sv(q), k = q.up === KER, dia = q.w < 8 ? 76 : 86, fr = friH(q), lg = el(q, 'hu').h, g = { v: v, k: k, W: k ? dia : q.w * HF, D: k ? dia : q.d * HF, b: baseH(q), lg: lg };
     g.dw = DS[q.ds][0]; g.dh = DS[q.ds][1]; g.dy = g.b + U; var lr = low(q);
     var up = q.up && !k ? Math.min(Math.max(1, Math.round(q.h * (q.up === 4 ? .55 : .42))), q.h - lr) : 0; if (up < 1) up = 0;
     var tier = function (x, z, y, nw, nd, nr, ks) { return { x: x, z: z, y: y, nw: nw, nd: nd, nr: nr, k: ks, W: k ? dia : nw * HF, D: k ? dia : nd * HF, Ht: nr * v, fr: fr, top: y + nr * v + fr }; };
@@ -138,13 +166,13 @@
     var side = q.up === 2 || q.up === 3, rows = q.up === 4 && up > 1 ? [Math.ceil(up / 2), Math.floor(up / 2)] : up ? [up] : [];
     rows.forEach(function (n, i) {
       var p = g.t[g.t.length - 1], nw = side ? Math.max(4, Math.ceil(q.w * .55)) : p.nw > 5 ? p.nw - 2 : p.nw, nd = p.nd > 5 ? p.nd - 2 : p.nd;
-      g.t.push(tier(q.up === 2 ? 0 : q.up === 3 ? g.W - nw * HF : p.x + (p.nw - nw) * HF / 2, p.z + (p.nd - nd) * HF / 2, p.top + 5, nw, nd, n, i ? 'hi' : 'cd'));
+      g.t.push(tier(q.up === 2 ? 0 : q.up === 3 ? g.W - nw * HF : p.x + (p.nw - nw) * HF / 2, p.z + (p.nd - nd) * HF / 2, p.top + lg, nw, nd, n, i ? 'hi' : 'cd'));
     });
-    var l = g.l = g.t[g.t.length - 1]; g.y2 = l.top; g.H = g.y2 + TOP[q.top][1];
+    var l = g.l = g.t[g.t.length - 1]; g.y2 = l.top; g.H = g.y2 + topH(q);
     g.br = Math.min(g.lo - 1, Math.max(1, Math.round((46 - g.b) / v))); g.bh = g.br * v; g.bl = 4 * q.bl; g.brc = 4 * q.br;
     g.xl = -g.bl * HF; g.xr = g.W + g.brc * HF; g.cx = Math.max(g.W + g.D * KX + 10, g.xr + 4);
     if (k) { g.R = dia / 2; g.xl = g.R + g.R * KX - g.R * Math.sqrt(1 + KX * KX); g.xr = 2 * g.R + 2 * g.R * KX - g.xl; g.cx = g.xr + 14; }
-    var bz = (l.z + l.D) * KY; g.T = Math.max(g.H + bz, q.cap && !k ? g.y2 + CAPY[q.top] + 20 + bz : 0, q.fin ? g.y2 + FINY[q.top] + 27 + l.z * KY + (k ? g.R * KY : 0) : 0);
+    var bz = (l.z + l.D) * KY; g.T = Math.max(g.H + bz, q.cap && !k ? g.y2 + capY(q) + 20 + bz : 0, q.fin ? g.y2 + finY(q) + 27 + l.z * KY + (k ? g.R * KY : 0) : 0);
     // középső elem: fülke, sütő vagy dombormű
     var f1 = g.t.length > 1, a = f1 ? l : g.t[0], rel = q.ni > 2, nw = rel ? 2 * U : 2 * U, nh = rel ? 2 * U : 34, from = f1 ? a.y : g.dy + g.dh + 3, room = a.y + a.Ht - from;
     if (nw > a.W - 6) nw = a.W - 6; if (rel) nh = nw = Math.min(nw, Math.max(room - 2, 0)); else nh = Math.min(nh, Math.max(room - 2, 0));
@@ -206,7 +234,7 @@
       o += use(q, a, 175, 'a' + r + '.' + c, [(n[0] - p[0]) / 100, (n[1] - p[1]) / 100, 0, g.v / 175], p[0], p[1], r * 7 + c * 5, r);
     }
     for (c = 0; c < 6; c++) if (shade[c]) { var e = [rim(g, g.R, A0 + c * st6, t.y), rim(g, g.R, A0 + (c + 1) * st6, t.y), rim(g, g.R, A0 + (c + 1) * st6, t.y + t.Ht), rim(g, g.R, A0 + c * st6, t.y + t.Ht)]; o += '<path d="M' + e.map(function (p) { return f(p[0]) + ' ' + f(p[1]); }).join('L') + 'Z" fill="' + INK + '" opacity="' + shade[c] + '" pointer-events="none"/>'; }
-    if (t.fr) { o += '<g data-p="belt">' + disc(g, t.y + t.Ht, HF, g.R + .6, pal[q.dc].g); for (c = 0; c < 6; c++) { var u = rim(g, g.R + .6, A0 + c * st6, t.top), w = rim(g, g.R + .6, A0 + (c + 1) * st6, t.top); o += '<g transform="matrix(' + [(w[0] - u[0]) / U, (w[1] - u[1]) / U, 0, 1].map(f3).join(' ') + ' ' + f(u[0]) + ' ' + f(u[1]) + ')">' + friz(q.belt, pal[q.dc]) + '</g>'; } o += '</g>'; }
+    if (t.fr) { o += '<g data-p="belt">' + disc(g, t.y + t.Ht, t.fr, g.R + .6, pal[q.dc].g); for (c = 0; c < 6; c++) { var u = rim(g, g.R + .6, A0 + c * st6, t.top), w = rim(g, g.R + .6, A0 + (c + 1) * st6, t.top); o += '<g transform="matrix(' + [(w[0] - u[0]) / 22.7, (w[1] - u[1]) / 22.7, 0, t.fr / 11.35].map(f3).join(' ') + ' ' + f(u[0]) + ' ' + f(u[1]) + ')">' + friz(q.belt, pal[q.dc]) + '</g>'; } o += '</g>'; }
     return o;
   }
   function f3(n) { return Math.round(n * 1e4) / 1e4; }
@@ -247,17 +275,17 @@
     var c = '#8C7B6B', x = g.xl, w = g.xr - g.xl, o = '<g data-p="base">';
     if (g.k) {
       var R = g.R + 2, G = pal[q.dc]; if (q.base === 1) o += [A0 + .3, A0 + 1.6, A0 + 2.9].map(function (a) { var p = rim(g, g.R - 6, a, 0); return '<path transform="translate(' + f(p[0]) + ' ' + f(p[1]) + ')" d="M-5 -17H5Q7 -9 3 -6Q5 -2 4 0H-4Q-5 -2 -3 -6Q-7 -9 -5 -17Z" fill="#6E5D50" ' + st + '/>'; }).join('') + disc(g, 15, 5, R, c);
-      else if (q.base > 3) o += disc(g, 0, 5, R, G.gd) + disc(g, 5, 9.2, g.R, G.g) + disc(g, 14.2, 4, R, G.gl);
+      else if (q.base > 3) o += disc(g, 0, g.b * .27, R, G.gd) + disc(g, g.b * .27, g.b * .51, g.R, G.g) + disc(g, g.b * .78, g.b * .22, R, G.gl);
       else o += disc(g, 0, g.b, R, q.base === 3 ? '#B4583A' : c);
     } else if (q.base === 1) {
       var leg = function (lx, z) { var X0 = lx + z * KX, Y0 = -z * KY; return '<path transform="translate(' + f(X0) + ' ' + f(Y0) + ')" d="M-5 -15H5Q7 -9 3 -6Q5 -2 4 0H-4Q-5 -2 -3 -6Q-7 -9 -5 -15Z" fill="#6E5D50" ' + st + '/>'; };
       o += poly([[x, .4, 0], [x + w, .4, 0], [x + w, .4, g.D], [x, .4, g.D]], INK, 'opacity=".16"') + leg(x + w - 7, g.D - 6) + leg(x + 7, 4) + leg(x + w - 7, 4) + (w > 120 ? leg(x + w / 2, 4) : '') + slab(x - 2, 15, -2, w + 4, 5, g.D + 4, c);
     } else if (q.base === 3) {
       o += slab(x - 2, 0, -2, w + 4, g.b, g.D + 4, '#B4583A'); var fr = '', sd = '';
-      for (var r = 0; r < 3; r++) { if (r) { fr += 'M0 ' + -r * 6 + 'H' + (w + 4); sd += 'M0 ' + -r * 6 + 'H' + (g.D + 4); } for (var bx = r % 2 ? 7 : 14; bx < Math.max(w, g.D); bx += 14) { if (bx < w + 2) fr += 'M' + bx + ' ' + -r * 6 + 'v-6'; if (bx < g.D + 2) sd += 'M' + bx + ' ' + -r * 6 + 'v-6'; } }
+      var bn = Math.max(2, Math.round(g.b / 6)), bh = f(g.b / bn); for (var r = 0; r < bn; r++) { if (r) { fr += 'M0 ' + f(-r * bh) + 'H' + (w + 4); sd += 'M0 ' + f(-r * bh) + 'H' + (g.D + 4); } for (var bx = r % 2 ? 7 : 14; bx < Math.max(w, g.D); bx += 14) { if (bx < w + 2) fr += 'M' + bx + ' ' + f(-r * bh) + 'v-' + bh; if (bx < g.D + 2) sd += 'M' + bx + ' ' + f(-r * bh) + 'v-' + bh; } }
       o += '<path transform="translate(' + pt(x - 2, 0, -2) + ')" d="' + fr + '" fill="none" ' + st + '/><path transform="matrix(' + KX + ' ' + -KY + ' 0 1 ' + pt(x + w + 2, 0, -2) + ')" d="' + sd + '" fill="none" ' + st + '/>';
     } else if (q.base > 3) {
-      o += slab(x - 2, 0, -2, w + 4, 5, g.D + 4, pal[q.dc].gd) + slab(x, 5, 0, w, 9.2, g.D, pal[q.dc].g) + (q.base === 5 ? rep(Math.floor(w / 6) - 1, function (i) { return '<path d="M' + pt(x + 6 + i * 6, 6.6, 0) + 'v-6" stroke="' + INK + '" stroke-width="2.2" stroke-linecap="round"/>'; }) : '') + slab(x - 2, 14.2, -2, w + 4, 4, g.D + 4, pal[q.dc].gl);
+      o += slab(x - 2, 0, -2, w + 4, g.b * .27, g.D + 4, pal[q.dc].gd) + slab(x, g.b * .27, 0, w, g.b * .51, g.D, pal[q.dc].g) + (q.base === 5 ? rep(Math.floor(w / 6) - 1, function (i) { return '<path d="M' + pt(x + 6 + i * 6, g.b * .36, 0) + 'v' + f(-g.b * .33) + '" stroke="' + INK + '" stroke-width="2.2" stroke-linecap="round"/>'; }) : '') + slab(x - 2, g.b * .78, -2, w + 4, g.b * .22, g.D + 4, pal[q.dc].gl);
     } else {
       o += slab(x - 2, 0, -2, w + 4, g.b, g.D + 4, c);
       if (q.base === 2) { var a = Math.min(g.W * .62, 80), X1 = g.W / 2 - a / 2 - 2 * KX, by = 2 * KY - 3; o += '<path d="M' + f(X1) + ' ' + f(by) + 'V-17Q' + f(X1 + a / 2) + ' -37 ' + f(X1 + a) + ' -17V' + f(by) + 'Z" fill="#2B211B" ' + st + '/>' + logs(X1 + a * .3, by, 34) + logs(X1 + a * .7, by, 34); }
@@ -287,17 +315,17 @@
   function skew(x, y, z) { return 'matrix(' + KX + ' ' + -KY + ' 0 1 ' + pt(x, y, z) + ')'; }
   function plate(x, y, z, W, d, c, back) { return '<path transform="translate(' + pt(x, y, z + 8) + ')" d="' + d + '" fill="' + back + '" ' + st + '/><path transform="translate(' + pt(x, y, z) + ')" d="' + d + '" fill="' + c + '" ' + st + '/>'; }
   function crown(q, g) {
-    var t = g.l, x = t.x, z = t.z, w = t.W, d = t.D, y = g.y2, c = pal[q.c].g, dk = pal[q.c].gd, bk = mix(dk, INK, .2), dp = pal[q.dc], o = '<g data-p="top">', cy = y + CAPY[q.top], i;
+    var t = g.l, x = t.x, z = t.z, w = t.W, d = t.D, y = g.y2, c = pal[q.c].g, dk = pal[q.c].gd, bk = mix(dk, INK, .2), dp = pal[q.dc], o = '<g data-p="top">', cy = y + capY(q), th = topH(q), i;
     if (g.k) {
       if (q.top === 1) o += disc(g, y, 4, g.R + 1.5, dk) + disc(g, y + 4, 6, g.R + 5, c) + disc(g, y + 10, 4, g.R + 1, dk);
-      else if (q.top === 7) o += disc(g, y, 2.3, g.R + .5, dk) + disc(g, y + 2.3, 5, g.R + 3.5, c);
-      else o += disc(g, y, CAPY[q.top], g.R + 3, c);
+      else if (q.top === 7) o += disc(g, y, th * .3, g.R + .5, dk) + disc(g, y + th * .3, th * .7, g.R + 3.5, c);
+      else o += disc(g, y, capY(q), g.R + 3, c);
       if (q.top === 4) { var rk = g.R * .84; o += at(g.R, y + 6, g.R, '<path d="M' + f(-rk) + ' 0C' + f(-rk) + ' -20 ' + f(-rk * .5) + ' -28 0 -28C' + f(rk * .5) + ' -28 ' + f(rk) + ' -20 ' + f(rk) + ' 0Q0 ' + f(rk * .34) + ' ' + f(-rk) + ' 0Z" fill="' + c + '" ' + st + '/><path d="M0 ' + f(rk * .17) + 'V-28M' + f(rk * .5) + ' ' + f(rk * .12) + 'Q' + f(rk * .55) + ' -20 0 -28M' + f(-rk * .5) + ' ' + f(rk * .12) + 'Q' + f(-rk * .55) + ' -20 0 -28" fill="none" ' + st + '/>'); }
-      o += '</g>'; if (q.fin) o += '<g data-p="fin">' + at(g.R, y + (q.top === 4 ? 34 : TOP[q.top][1] > 15 ? 6 : FINY[q.top]), g.R, finArt(q.fin, dp)) + '</g>'; return o;
+      o += '</g>'; if (q.fin) o += '<g data-p="fin">' + at(g.R, y + (q.top === 4 ? 34 : TOP[q.top][1] > 15 ? 6 : finY(q)), g.R, finArt(q.fin, dp)) + '</g>'; return o;
     }
-    if (q.top === 7) o += slab(x - .5, y, z - .5, w + 1, 2.3, d + 1, dk) + slab(x - 3.5, y + 2.3, z - 3.5, w + 7, 5, d + 7, c) + '<path d="M' + pt(x - 2, y + 5.6, z - 3.5) + 'h' + f(w + 4) + '" stroke="' + pal[q.c].gl + '" stroke-width="1.4" stroke-linecap="round"/>';
+    if (q.top === 7) o += slab(x - .5, y, z - .5, w + 1, th * .3, d + 1, dk) + slab(x - 3.5, y + th * .3, z - 3.5, w + 7, th * .7, d + 7, c) + '<path d="M' + pt(x - 2, y + th * .77, z - 3.5) + 'h' + f(w + 4) + '" stroke="' + pal[q.c].gl + '" stroke-width="1.4" stroke-linecap="round"/>';
     else if (q.top === 1) o += slab(x - 1.5, y, z - 1.5, w + 3, 4, d + 3, dk) + slab(x - 5, y + 4, z - 5, w + 10, 6, d + 10, c) + slab(x - 1, y + 10, z - 1, w + 2, 4, d + 2, dk);
-    else o += slab(x - 3, y, z - 3, w + 6, CAPY[q.top], d + 6, c);
+    else o += slab(x - 3, y, z - 3, w + 6, capY(q), d + 6, c);
     o += '</g>'; var cap = function (X, Z) { return '<g data-p="cap">' + at(X, cy, Z, capArt(q.cap, dp)) + '</g>'; };
     if (q.cap) o += cap(x + 3, z + d - 3) + cap(x + w - 3, z + d - 3);
     o += '<g data-p="top">';
@@ -316,7 +344,7 @@
     if (q.top === 5) { var q5 = 'M0 0V-8H' + f(W * .16) + 'V-15H' + f(W * .3) + 'V-22H' + f(W * .4) + 'V-28H' + f(W * .6) + 'V-22H' + f(W * .7) + 'V-15H' + f(W * .84) + 'V-8H' + f(W) + 'V0Z'; o += plate(px, y + 6, z, W, q5, c, bk) + at(x + w / 2, y + 6, z, '<path d="M-6 0V-10Q-5 -15 0 -18Q5 -15 6 -10V0Z" fill="' + dk + '" ' + st + '/><path d="M0 0V-17" fill="none" ' + st + '/>'); }
     if (q.top === 6) { var lc = function (W) { var n = Math.max(2, Math.round(W / 14)), a = W / n; return 'M0 0V-4' + rep(n, function (i) { return 'Q' + f(i * a + a * .5) + ' -21 ' + f((i + 1) * a) + ' -4'; }) + 'V0Z'; }, ho = function (W) { var n = Math.max(2, Math.round(W / 14)), a = W / n; return rep(n, function (i) { return 'M' + f(i * a + a * .5 - 1.8) + ' -6.4a1.8 1.8 0 1 1 3.6 0a1.8 1.8 0 1 1 -3.6 0Z'; }); }; o += '<path transform="' + skew(x + w, y + 6, z) + '" d="' + lc(d) + '" fill="' + bk + '" ' + st + '/><path transform="translate(' + pt(x, y + 6, z) + ')" d="' + lc(w) + '" fill="' + c + '" ' + st + '/><path transform="translate(' + pt(x, y + 6, z) + ')" d="' + ho(w) + '" fill="' + dk + '" stroke="' + INK + '" stroke-width=".7"/>'; }
     o += '</g>';
-    if (q.fin) o += '<g data-p="fin">' + at(x + w / 2, y + FINY[q.top], q.top === 4 ? z + d / 2 : z, finArt(q.fin, dp)) + '</g>';
+    if (q.fin) o += '<g data-p="fin">' + at(x + w / 2, y + finY(q), q.top === 4 ? z + d / 2 : z, finArt(q.fin, dp)) + '</g>';
     if (q.cap) o += cap(x + 3, z + 2) + cap(x + w - 3, z + 2);
     return o;
   }
@@ -338,7 +366,10 @@
     if (!q.belt || g.k) return ''; var p = pal[q.dc], y = t.top, W = t.W, D = t.D;
     var art = function (L) {
       var o = '', n, a;
-      if (q.belt > 3) { n = Math.max(1, Math.round(L / U)); a = L / n; return '<rect width="' + f(L) + '" height="' + HF + '" fill="' + p.g + '" ' + st + '/>' + rep(n, function (i) { return '<g transform="translate(' + f(i * a) + ' 0) scale(' + f3(a / U) + ' 1)">' + friz(q.belt, p) + '</g>' + (i ? '<path d="M' + f(i * a) + ' 0v' + HF + '" ' + st + '/>' : ''); }); }
+      if (q.belt > 3) {
+        var fh = t.fr, m = Math.max(1, Math.round(HF / fh)), k = fh / 11.35; n = Math.max(1, Math.round(L / U)); a = L / n;
+        return '<rect width="' + f(L) + '" height="' + f(fh) + '" fill="' + p.g + '" ' + st + '/>' + rep(n * m, function (i) { return '<g transform="translate(' + f(i * a / m) + ' 0) scale(' + f3(a / m / 22.7) + ' ' + f3(k) + ')">' + friz(q.belt, p) + '</g>'; }) + rep(n - 1, function (i) { return '<path d="M' + f((i + 1) * a) + ' 0v' + f(fh) + '" ' + st + '/>'; });
+      }
       if (q.belt === 1) { n = Math.round(L / 6); a = L / n; return '<rect width="' + L + '" height="5" fill="' + p.g + '" ' + st + '/>' + rep(n, function (i) { return '<path d="M' + f(i * a) + ' 5Q' + f(i * a + a * .5) + ' 4 ' + f((i + 1) * a) + ' 0" fill="none" ' + st + '/>'; }); }
       if (q.belt === 2) { n = Math.round(L / 7); a = L / n; return '<rect width="' + L + '" height="2.4" fill="' + p.gl + '" ' + st + '/>' + rep(n, function (i) { return '<rect x="' + f(i * a + a * .2) + '" y="2.4" width="' + f(a * .6) + '" height="4.4" fill="' + p.g + '" ' + st + '/>'; }); }
       n = Math.max(1, Math.round(L / 22)); a = L / n; return rep(n, function (i) { var x = i * a; return '<path d="M' + f(x + 1) + ' 1Q' + f(x + a / 2) + ' 19 ' + f(x + a - 1) + ' 1Q' + f(x + a / 2) + ' 9 ' + f(x + 1) + ' 1Z" fill="' + p.g + '" ' + st + '/><circle cx="' + f(x + a / 2) + '" cy="8" r="2.4" fill="' + p.gl + '" ' + st + '/>'; }) + rep(n + 1, function (i) { return '<circle cx="' + f(i * a) + '" cy="2" r="2.2" fill="' + p.gl + '" ' + st + '/>'; });
@@ -369,7 +400,7 @@
     o += base(q, g);
     if (q.bl) o += '<g>' + box(q, 'e', '', g.xl, g.b, 0, g.bl, g.br, q.d, 0) + slabTop(g.xl, -g.xl, g) + '</g>';
     var rows = 0; g.t.forEach(function (t, i) {
-      if (i) { var u = g.t[i - 1]; o += slab(u.x - 2.5, t.y - 5, u.z - 2.5, u.W + 5, 5, u.D + 5, pal[q.c].gd); }
+      if (i) { var u = g.t[i - 1]; o += slab(u.x - 2.5, t.y - g.lg, u.z - 2.5, u.W + 5, g.lg, u.D + 5, pal[q.c].gd); }
       o += (g.k ? drum(q, g, t) : box(q, t.k[0], t.k[1], t.x, t.y, t.z, t.nw, t.nr, t.nd, rows)) + belt(q, g, t) + corners(q, g, t); rows += t.nr;
     });
     // füstcső a kéménybe
@@ -416,7 +447,7 @@
     return '<g class="ke-dim" stroke-width="' + f(1.2 * u) + '"><path d="M0 ' + f(y) + 'H' + f(W) + 'M0 ' + f(y - 5 * u) + 'v' + f(10 * u) + 'M' + f(x) + ' 0V' + f(-g.H) + 'M' + f(x - 5 * u) + ' 0h' + f(10 * u) + '"/><text x="' + f(W / 2) + '" y="' + f(y + 4.5 * u) + '" class="ke-wl" stroke-width="' + f(8 * u) + '" font-size="' + f(fs) + '" text-anchor="middle">' + Math.round(W) + ' cm</text><text transform="translate(' + f(x - 8 * u) + ' ' + f(-g.H / 2) + ') rotate(-90)" font-size="' + f(fs) + '" text-anchor="middle">' + Math.round(g.H) + ' cm</text></g>';
   }
   function render(anim) {
-    g = geo(q); var t = fit();
+    g = geo(q); if (hold) hold = false; else if (!AIM || AIM.w !== g.W || AIM.d !== g.D || AIM.h !== g.H) AIM = { W: g.W, D: g.D, H: g.H }; AIM.k = g.k; AIM.w = g.W; AIM.d = g.D; AIM.h = g.H; var t = fit();
     S.setAttribute('style', vars(q.c)); S.classList.toggle('grow', !!anim && !calm);
     $('.ke-body').innerHTML = draw(q, g, lit); $('.ke-dm').innerHTML = dims(t.u);
     S.setAttribute('aria-label', 'A te kályhád: ' + sum());
@@ -430,17 +461,17 @@
 
   /* ---------- mentés a címbe és a böngészőbe ---------- */
   function enc() { return KEYS.map(function (k) { return q[k].toString(36); }).join('') + Object.keys(q.o).map(function (k) { var o = q.o[k], p = k.slice(1).split('.'); return k[0] + (+p[0]).toString(36) + (+p[1]).toString(36) + (o[0] === null ? '_' : o[0].toString(36)) + (o[1] === null ? '_' : o[1].toString(36)); }).join(''); }
-  var MAX = { s: 3, up: 5, mk: 11, bl: 2, br: 2, ni: 5, m: 25, c: 23, base: 5, door: 5, top: 7, pat: 7, m2: 25, c2: 23, cor: 5, cap: 5, fin: 5, belt: 7, dc: 23, ds: 4 };
+  var MAX = { s: 3, up: 5, mk: 11, bj: 13, bl: 2, br: 2, ni: 5, m: 25, c: 23, base: 5, door: 5, top: 7, pat: 7, m2: 25, c2: 23, cor: 5, cap: 5, fin: 5, belt: 7, dc: 23, ds: 4 };
   function dec(t, ver) {
-    var old = ver === 1, ks = old ? V1 : ver < 4 ? KEY3 : KEYS, L = ks.length; if (!t || !/^[0-9a-z_]+$/.test(t) || t.length < L) return null;
+    var old = ver === 1, ks = old ? V1 : ver < 4 ? KEY3 : ver < 5 ? KEY4 : KEYS, L = ks.length; if (!t || !/^[0-9a-z_]+$/.test(t) || t.length < L) return null;
     var o = mk({}); for (var i = 0; i < L; i++) { o[ks[i]] = parseInt(t[i], 36); if (!(o[ks[i]] >= 0)) return null; } if (old) { o.dc = Math.min(23, o.c); o.ds = 1; }
     for (var k in MAX) if (o[k] > MAX[k]) return null;
     for (i = L; i + 5 <= t.length; i += 5) { if (!/[a-i]/.test(t[i])) return null; var m = t[i + 3] === '_' ? null : parseInt(t[i + 3], 36), c = t[i + 4] === '_' ? null : parseInt(t[i + 4], 36); if ((m === null || m <= 25) && (c === null || c <= 23)) o.o[t[i] + parseInt(t[i + 1], 36) + '.' + parseInt(t[i + 2], 36)] = [m, c]; }
     if (ver < 3) { var z = OLD[o.s]; if (o.s !== 1) o.o = {}; o.w = Math.round(o.w * z / 11.35); o.d = Math.round(o.d * z / 11.35); o.h = Math.round(o.h * z / 22.7); o.s = 0; } // korábbi linkek
     return norm(o);
   }
-  function fromHash() { var h = location.hash.match(/^#k([234]?)=(.+)$/); return h && dec(h[2], +(h[1] || 1)); }
-  function keep() { var t = enc(); try { localStorage.setItem('parazslo-kalyha4', t); } catch (e) { } try { history.replaceState(null, '', '#k4=' + t); } catch (e) { } }
+  function fromHash() { var h = location.hash.match(/^#k([2345]?)=(.+)$/); return h && dec(h[2], +(h[1] || 1)); }
+  function keep() { var t = enc(); try { localStorage.setItem('parazslo-kalyha5', t); } catch (e) { } try { history.replaceState(null, '', '#k5=' + t); } catch (e) { } }
   function push() { hist.push(JSON.stringify(q)); if (hist.length > 60) hist.shift(); }
   function change(fn, anim) { push(); fn(); norm(q); render(anim); panel(); keep(); }
 
@@ -448,8 +479,8 @@
   var P = $('.ke-panel');
   function mini(p, z) {
     p = norm(copy(p)); var h = geo(p), w = h.cx + 26 - h.xl, v = [h.xl - 8, -h.T - 6, w + 14, h.T + 14], m = h.W * .5, a = h.W + h.D * KX + 14;
-    var cy = h.y2 + CAPY[p.top];
-    if (z === 'cap') v = [h.W - 28, -cy - 28, 50, 50]; if (z === 'fin') v = [m - 28, -h.y2 - FINY[p.top] - 32, 56, 56]; if (z === 'belt') v = [h.W - 52, -h.y2 - 16, 60, 60];
+    var cy = h.y2 + capY(p);
+    if (z === 'cap') v = [h.W - 28, -cy - 28, 50, 50]; if (z === 'fin') v = [m - 28, -h.y2 - finY(p) - 32, 56, 56]; if (z === 'belt') v = [h.W - 52, -h.y2 - 16, 60, 60];
     if (z === 'top') v = [-8, -Math.max(h.T, h.y2 + 40) - 3, a, a];
     if (z === 'ds') v = [m - 38, -h.dy - 66, 76, 76];
     if (z === 'base') v = [-10, 6 - a + 8, a + 4, a + 4];
@@ -466,9 +497,15 @@
   function part(k, v) {
     var p = copy(q); p.bl = p.br = p.up = 0; if (k !== 'ni') p.ni = 0; p.o = {}; p.h = 0; p.d = 5; p.w = 8;
     if (k === 'top') p.cap = p.fin = 0; if (k === 'cap') p.fin = 0;
-    if (k === 'up') { p.w = 9; p.h = Math.round(165 / (v === KER ? KV : sv(p))); p.belt = 0; } if (k === 'ni') p.h = Math.round(190 / sv(p));
+    p.bj = 5; if (k === 'up') { p.w = 9; p.h = Math.round(165 / (v === KER ? KV : sv(p))); p.belt = 0; } if (k === 'ni') p.h = Math.round(190 / sv(p));
     if (k === 'bench') { p.bl = BEN[v][0]; p.br = BEN[v][1]; } else p[k] = v; return mini(p, k);
   }
+  // melyik gyártó idoma, milyen magas
+  function whose(k, v) {
+    var e = k === 'top' && (v === 0 || v === 7) ? el(q, v ? 'hu' : 'mi') : k === 'base' && v > 3 ? el(q, v === 5 ? 'la' : 'lb') : k === 'belt' && v > 3 ? el(q, 'fr') : null;
+    return e ? MK[e.i].s + (e.x ? '' : ', ' + cm(e.h)) : k === 'top' || k === 'base' || k === 'belt' ? '&nbsp;' : '';
+  }
+  function cm(n) { return String(Math.round(n * 10) / 10).replace('.', ',') + ' cm'; }
   function panel() {
     var key = tab + mode + (grp[tab] || ''), fresh = P.dataset.key !== key, h = '', l = lim(q), sx = !fresh && P.firstChild ? P.querySelector('.ke-rail') && P.querySelector('.ke-rail').scrollLeft : 0, foc = document.activeElement && P.contains(document.activeElement) ? document.activeElement.getAttribute('data-f') : null;
     if (tab === 'stilus') { styHTML = styHTML || STY.map(function (s) { return mini(s[1]); }); h = '<div class="ke-rail">' + STY.map(function (s, i) { return chip('data-sty="' + i + '" data-f="s' + i + '"', false, styHTML[i], s[0], 0, MK[s[1].mk].s); }).join('') + '</div>'; }
@@ -491,7 +528,7 @@
     }
     if (tab === 'reszek' || tab === 'disz') {
       var list = tab === 'reszek' ? PARTS : DECO, G = list.filter(function (x) { return x[0] === grp[tab]; })[0], cur = G[0] === 'bench' ? benchOf(q) : q[G[0]];
-      h = '<div class="ke-sub">' + list.map(function (x) { return '<button type="button" data-g="' + x[0] + '" data-f="g' + x[0] + '" aria-pressed="' + (x === G) + '">' + x[1] + '</button>'; }).join('') + '</div><div class="ke-rail">' + G[2].map(function (n, i) { return chip('data-r="' + G[0] + '" data-v="' + i + '" data-f="' + G[0] + i + '"', cur === i, part(G[0], i), n); }).join('') + '</div>';
+      h = '<div class="ke-sub">' + list.map(function (x) { return '<button type="button" data-g="' + x[0] + '" data-f="g' + x[0] + '" aria-pressed="' + (x === G) + '">' + x[1] + '</button>'; }).join('') + '</div><div class="ke-rail">' + G[2].map(function (n, i) { return chip('data-r="' + G[0] + '" data-v="' + i + '" data-f="' + G[0] + i + '"', cur === i, part(G[0], i), n, 0, whose(G[0], i)); }).join('') + '</div>';
     }
     P.innerHTML = h; P.dataset.tab = tab; P.dataset.key = key; var ra = $('.ke-rail', P); if (ra) { ra.scrollLeft = sx || 0; var on = fresh && !(tab === 'csempe' && mode === 1) && $('[aria-pressed="true"]', ra); if (on) ra.scrollLeft = on.offsetLeft - ra.clientWidth / 2 + on.offsetWidth / 2; }
     if (foc) { var e = P.querySelector('[data-f="' + foc + '"]'); if (e) e.focus({ preventScroll: true }); }
@@ -588,14 +625,16 @@
       if (k === 'm') { if (round) return g.W < 80 ? (m === 19 || m === 16 ? 2.5 : 1.7) : (m === 19 || m === 16 ? 2.6 : 1.8); if (v3) return [0, 1.5, 2][v3] + (m === 16 || m === 19 ? .8 : 0); return PLAIN[m] ? 1 : PAINT[m] ? 2.7 : 1.8; }
       return { fel: [.8, 1.2, 1.6][v3], sa: [1.5, 2.5, 3.5][v3], fr: 1.5, fs: 1.8, pk: round ? 2 : q.top === 0 ? 2 : 2.5, ps: q.top === 0 ? 2.5 : 3, fd: round ? 2 : .8, lb: round ? 2.5 : q.base === 5 ? 2 : 1.5, ls: 2, tc: 1.2, td: .5 }[k];
     }
-    function cash(k, m) {
-      if (q.mk === 0) return unit(k, m) * CU;
-      if (q.mk === 1) return k === 'm' ? (m === 0 || m === 18 ? 4465 : 8848) : k === 'tc' ? 6663 : k === 'td' ? 2268 : null;
-      if (q.mk === 2) { if (k === 'm') return m === 0 || m === 1 || m === 18 ? [3366, 3556][q.s] : null; return { fel: [3366, 3556][q.s], sa: [6731, 7112][q.s], fr: 3556, fs: 6223, pk: q.top === 0 ? 7112 : 8890, ps: 10668, lb: 5334, ls: 7112, tc: 5334, td: 2845 }[k] || null; }
+    var KIND = { fr: 'fr', fs: 'fr', pk: topK(q), ps: topK(q), lb: baseK(q), ls: baseK(q) }, used = {};
+    function from(k) { return KIND[k] ? el(q, KIND[k]) : { i: q.mk, own: 1 }; }
+    function cash(k, m, i) {
+      if (i === 0) return unit(k, m) * CU;
+      if (i === 1) return k === 'm' ? (m === 0 || m === 18 ? 4465 : 8848) : k === 'tc' ? 6663 : k === 'td' ? 2268 : null;
+      if (i === 2) { var hi = q.mk === 2 ? q.s : 0; if (k === 'm') return m === 0 || m === 1 || m === 18 ? [3366, 3556][hi] : null; return { fel: [3366, 3556][hi], sa: [6731, 7112][hi], fr: 3556, fs: 6223, pk: q.top === 0 ? 7112 : 8890, ps: 10668, lb: q.base === 5 ? null : 5334, ls: 7112, tc: 5334, td: 2845 }[k] || null; }
       return null;
     }
-    function shade(c) { return q.mk === 0 ? (RED[c] ? 1.1 : 1) : q.mk === 2 ? 1 + ({ 3: 0, 9: 0, 10: 0, 1: 10, 2: 12, 5: 12, 6: 5, 0: 15, 7: 15, 11: 15, 12: 15, 13: 15, 14: 15 }[c] === undefined ? 20 : { 3: 0, 9: 0, 10: 0, 1: 10, 2: 12, 5: 12, 6: 5, 0: 15, 7: 15, 11: 15, 12: 15, 13: 15, 14: 15 }[c]) / 100 : 1; }
-    function add(k, name, n, col, m) { var key = k === 'm' ? 'm' + m : k, e = L[key] = L[key] || { t: name, n: 0, s: 0, x: 0, r: 0 }, p = cash(k, m), f0 = shade(col); e.n += n; if (p === null) e.q = 1; else e.s += n * p * f0; e.r += n * unit(k, m) * CU; if (f0 > 1) e.x = 1; }
+    function shade(c, i) { return i === 0 ? (RED[c] ? 1.1 : 1) : i === 2 ? 1 + ({ 3: 0, 9: 0, 10: 0, 1: 10, 2: 12, 5: 12, 6: 5, 0: 15, 7: 15, 11: 15, 12: 15, 13: 15, 14: 15 }[c] === undefined ? 20 : { 3: 0, 9: 0, 10: 0, 1: 10, 2: 12, 5: 12, 6: 5, 0: 15, 7: 15, 11: 15, 12: 15, 13: 15, 14: 15 }[c]) / 100 : 1; }
+    function add(k, name, n, col, m) { var key = k === 'm' ? 'm' + m : k, e = L[key] = L[key] || { t: name, n: 0, s: 0, x: 0, r: 0 }, w = from(k), p = cash(k, m, w.i), f0 = shade(col, w.i); if (KIND[k]) used[KIND[k]] = w; if (!w.own) e.t = name + ' (' + MK[w.i].s + ')'; e.n += n; if (p === null) e.q = 1; else e.s += n * p * f0; e.r += n * unit(k, m) * CU; if (f0 > 1) e.x = 1; }
     var back = M.m.indexOf(0) >= 0 ? 0 : q.m, dim = round ? ', 34 cm' : tall ? ', ' + String(Math.round(g.v * 10) / 10).replace('.', ',') + ' cm' : '';
     function whole(a, n) { var m = tall || round ? (TALL[a[0]] ? a[0] : 0) : a[0]; add('m', MOT[m][0] + (round ? ' íves' : '') + ' csempe' + dim, n, a[1], m); }
     // egy fal n fél csempe széles; a két szélét a sarokcsempe adja
@@ -650,10 +689,21 @@
     if (q.top > 1 && q.top < 7) own.push(TOP[q.top][0].toLowerCase()); if (!round && q.cor && q.cor < 5) own.push('sarokoszlopok'); if (q.cap && !round) own.push('4 sarokcsúcs'); if (q.fin) own.push('tetődísz'); if (q.belt && q.belt < 4 && !round) own.push('díszöv');
     if (q.ni && g.nok) own.push(['', 'fülke', 'sütőajtó', 'dombormű', 'dombormű', 'dombormű'][q.ni]); if (q.bl || q.br) own.push('a padka fedlapja'); if (q.base === 1) own.push('lábak és vaskeret');
     var G = [['Kályhacsempe', tiles1], ['Belső anyagok', inner], ['Ajtó és szerelvények', iron]].map(function (x) { return { t: x[0], r: x[1], s: x[1].reduce(function (m, y) { return m + y[2]; }, 0) }; });
-    return { g: G, own: own, miss: miss, all: miss === order.length, ref: refOK && miss > 2 ? ref : 0, red: order.some(function (k) { return L[k].x && !L[k].q; }), s: G.reduce(function (m, x) { return m + x.s; }, 0) };
+    return { used: used, g: G, own: own, miss: miss, all: miss === order.length, ref: refOK && miss > 2 ? ref : 0, red: order.some(function (k) { return L[k].x && !L[k].q; }), s: G.reduce(function (m, x) { return m + x.s; }, 0) };
   }
   function ft(n, to) { to = to || 100; return String(Math.round(n / to) * to).replace(/\B(?=(\d{3})+$)/g, '\u00a0') + '\u00a0Ft'; }
   var D = document.querySelector('.ke-calc'), last = null;
+  // hogyan illenek össze a méretek
+  function fits(r) {
+    var F = sz(q), o = ['Csempe: ' + (g.k ? 'íves, 34 cm magas' : MK[q.mk].x ? 'a gyártó méretet nem közöl, 22 × 22 cm-rel számoltunk' : cm(F[0]).slice(0, -3) + ' × ' + cm(F[1])) + '.'];
+    Object.keys(r.used).forEach(function (k) {
+      var e = r.used[k], n = NEV[k].charAt(0).toUpperCase() + NEV[k].slice(1) + ': ';
+      if (e.own) o.push(n + (e.x ? 'náluk van, a méretet nem közlik, ' + cm(e.h) + '-rel rajzoltuk.' : cm(e.h) + ' magas, a csempéhez való.'));
+      else o.push(n + MK[e.i].n + ', ' + cm(e.h) + ' magas, ' + (e.d === 0 ? 'szélességre pontosan illik.' : e.d > 0 ? 'darabonként ' + e.d + ' mm-t kell vágni rajta.' : 'a fugája ' + -e.d + ' mm-rel szélesebb lesz.'));
+    });
+    if (Object.keys(r.used).some(function (k) { return !r.used[k].own; })) o.push('Két gyártó máza ritkán egyforma. Kérj mindkettőtől színmintát.');
+    return '<div class="ke-fit"><h3>Méretek összehangolva</h3><ul>' + o.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
+  }
   function cell(y) { return y[2] === null ? y[3] || 'ajánlatra' : ft(y[2]); }
   var SRC = { 0: 'Csempe: <a href="https://www.szentesicserepkalyha.hu/termekek/KALYHACSEMPE/ARLISTA" rel="noopener">Szentesi árlista</a>, 2026. február.', 1: 'Csempe: <a href="https://orbankalyha.hu/termekkategoria/kalyhacsempek-kandallocsempek/nadasd-keramia-kalyhacsempek/" rel="noopener">Orbán Cserépkályhabolt</a> bolti árai, 2026. december.', 2: 'Csempe: <a href="https://www.kalyhahaz.hu/kalyhacsempe/" rel="noopener">Kályhaház árlista</a>, 2025. január, ma több lehet.', 9: 'Csempe: a <a href="https://teracota.ro/categorie-produs/alte-articole/placi-de-teracota/" rel="noopener">gyártó webáruházában</a> 82–88 lej darabja, forintra nem váltottuk át.' };
   function price() {
@@ -661,8 +711,9 @@
       (r.ref ? '<p class="ke-own">' + (M.p === 2 ? '<b>A gyártó lejben árulja a csempét,</b> a sarkot és a párkányt ajánlatra. ' : r.all ? '<b>' + M.n + ' ajánlatra ad árat.</b> ' : '<b>Néhány elemnek nincs nyilvános ára.</b> ') + 'Támpont: ennyi csempe a Szentesi árlistáján kb. ' + ft(r.ref, 10000) + ' lenne.</p>' : r.all ? '<p class="ke-own"><b>' + M.n + ' ajánlatra ad árat.</b> Ezzel a darabszámmal már tudsz kérni.</p>' : '') +
       r.g.map(function (x) { return '<table><caption><span>' + x.t + '</span><b>' + (x.s ? ft(x.s, 1000) : 'ajánlatra') + '</b></caption><tbody>' + x.r.map(function (y) { return '<tr><th scope="row">' + y[0] + '</th><td>' + y[1] + '</td><td>' + cell(y) + '</td></tr>'; }).join('') + '</tbody></table>'; }).join('') +
       (r.own.length ? '<p class="ke-own"><b>Nincs az összegben, erre kérj ajánlatot:</b> ' + r.own.join(', ') + '.</p>' : '');
-    $('.ke-src', D).innerHTML = SRC[q.mk] || M.n + ' honlapján nem találtunk árat.';
-    $('.ke-red', D).textContent = q.mk === 2 ? 'A gyártó színfelárát beleszámoltuk. Ahol a szín nincs a listáján, a legmagasabb, 20%-os felárral számoltunk.' : 'A vörös, terrakotta és mályva mázak 10% felárával számoltunk.';
+    $('.ke-cb', D).insertAdjacentHTML('beforeend', fits(r)); var don = Object.keys(r.used).map(function (k) { return r.used[k]; }).filter(function (e) { return !e.own && SRC[e.i]; }).map(function (e) { return e.i; }).filter(function (i, n, a) { return a.indexOf(i) === n; }).map(function (i) { return ' ' + SRC[i].replace('Csempe:', MK[i].s + ' idomok:'); }).join('');
+    $('.ke-src', D).innerHTML = SRC[q.mk] || M.n + ' honlapján nem találtunk árat.'; $('.ke-src', D).innerHTML += don;
+    $('.ke-red', D).textContent = q.mk !== 0 ? 'A színfelárat beleszámoltuk. Ahol a szín nincs a Kályhaház listáján, a legmagasabb, 20%-os felárral számoltunk.' : 'A vörös, terrakotta és mályva mázak 10% felárával számoltunk.';
     $('.ke-red', D).hidden = !r.red; if (D.showModal) D.showModal(); else D.setAttribute('open', ''); D.scrollTop = 0; $('.ke-cs', D).scrollTop = 0;
   }
   function plain() { return 'Kályhám anyagára: kb. ' + ft(last.s, 10000) + (last.all ? ' csempe nélkül' : last.miss ? ' az ajánlatra váró tételek nélkül' : '') + '\nCsempe: ' + MK[q.mk].n + ', ' + MK[q.mk].t + '\n' + $('.ke-dimt').textContent + '\n' + last.g.map(function (x) { return '\n' + x.t + ': ' + (x.s ? ft(x.s, 1000) : 'ajánlatra') + '\n' + x.r.map(function (y) { return '- ' + y[0] + ': ' + y[1] + ', ' + cell(y); }).join('\n'); }).join('\n') + (last.own.length ? '\n\nNincs benne: ' + last.own.join(', ') : '') + '\n\nBecslés, nem ajánlat. Munkadíj, szállítás és kémény nélkül.\n' + link(); }
@@ -674,7 +725,7 @@
   });
 
   /* ---------- gombok ---------- */
-  function link() { return location.href.split('#')[0] + '#k4=' + enc(); }
+  function link() { return location.href.split('#')[0] + '#k5=' + enc(); }
   function copyText(t) { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t); return Promise.reject(); }
   K.addEventListener('click', function (e) {
     var b = e.target.closest('[data-a]'); if (!b) return; var a = b.dataset.a;
@@ -714,7 +765,7 @@
   }
 
   /* ---------- indulás ---------- */
-  var saved = null; try { ['4', '3', '2', ''].some(function (n) { saved = dec(localStorage.getItem('parazslo-kalyha' + n), +(n || 1)); return saved; }); } catch (e) { }
+  var saved = null; try { ['5', '4', '3', '2', ''].some(function (n) { saved = dec(localStorage.getItem('parazslo-kalyha' + n), +(n || 1)); return saved; }); } catch (e) { }
   q = fromHash() || saved || copy(STY[0][1]); norm(q);
   render(true); panel();
   addEventListener('hashchange', function () { var n = fromHash(); if (n) { q = n; render(true); panel(); } });

@@ -111,3 +111,5 @@
 @media (min-width:901px) and (max-width:1100px){ .ke-makers ul{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:345px){ .ke-mk{ left:8px; font-size:12px; } }
 @media (max-width:900px){ .ke-toast{ top:auto; bottom:50px; font-size:13.5px; padding:8px 14px; } }
+.ke-fit{ margin-top:28px; } .ke-fit h3{ margin:0; padding-bottom:8px; border-bottom:1.5px solid var(--ink); font-family:var(--sans); font-size:16px; font-weight:500; } .ke-fit ul{ list-style:none; margin:0; padding:0; font-size:14.5px; line-height:1.4; } .ke-fit li{ padding:8px 0; border-bottom:1px solid var(--line); }
+@media (max-width:900px){ .ke-panel .ke-sub + .ke-rail .ke-ch{ flex-basis:100px; } .ke-panel .ke-sub + .ke-rail .ke-im{ aspect-ratio:auto; height:88px; } }
