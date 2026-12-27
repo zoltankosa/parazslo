@@ -10,7 +10,8 @@
   function rgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
   function mix(a, b, t) { a = rgb(a); b = rgb(b); return '#' + a.map(function (v, i) { return ('0' + Math.round(v + (b[i] - v) * t).toString(16)).slice(-2); }).join(''); }
   function lum(h) { var c = rgb(h); return (c[0] * .3 + c[1] * .59 + c[2] * .11) / 255; }
-  var COL = [['Zöld', '#3F7A5E'], ['Méz', '#D99A32'], ['Barna', '#7F4728'], ['Fehér', '#F3EBDC'], ['Kék', '#34638F'], ['Fekete', '#34302D'], ['Agyag', '#CB6B43'], ['Türkiz', '#5AA39B'], ['Bordó', '#8E1F2B'], ['Homok', '#D8C4A0'], ['Szürke', '#8D9490'], ['Olíva', '#7F8447']];
+  var COL = [['Zöld', '#3F7A5E'], ['Méz', '#D99A32'], ['Barna', '#7F4728'], ['Fehér', '#F3EBDC'], ['Kék', '#34638F'], ['Fekete', '#34302D'], ['Agyag', '#CB6B43'], ['Türkiz', '#5AA39B'], ['Bordó', '#8E1F2B'], ['Homok', '#D8C4A0'], ['Szürke', '#8D9490'], ['Olíva', '#7F8447'],
+    ['Smaragd', '#1F5B4A'], ['Zsálya', '#A3B59A'], ['Menta', '#BFD8CB'], ['Égkék', '#8FB4CF'], ['Kobalt', '#24479A'], ['Éjkék', '#26345A'], ['Levendula', '#9A8FB5'], ['Szilva', '#5F3252'], ['Rózsa', '#D9A49A'], ['Tégla', '#A8472E'], ['Narancs', '#E07B2E'], ['Napsárga', '#EFC548']];
   var pal = COL.map(function (c) {
     var g = c[1], l = lum(g);
     return { g: g, v: [g, mix(g, '#ffffff', .08), mix(g, INK, .08)], gl: mix(g, '#ffffff', l > .8 ? .55 : .26), gd: mix(g, INK, l > .8 ? .16 : .32), gi: l < .24 ? mix(g, '#ffffff', .42) : mix(g, INK, .78), p: l > .6 ? ['#34638F', '#D9982F', '#4F7F6C'] : ['#F3E3BF', '#E9A948', '#F3E3BF'] };
@@ -28,50 +29,80 @@
     ['Gótikus', '<circle cx="50" cy="50" r="40" fill="var(--gd)" ' + li + '/>' + rep(4, function (i) { return '<g transform="rotate(' + i * 90 + ' 50 50)"><circle cx="50" cy="31" r="15" fill="var(--gl)" ' + li + '/><circle cx="50" cy="31" r="7.5" fill="var(--gd)"/><path fill="var(--gl)" d="M9 9H20Q18 18 9 20Z"/></g>'; }) + '<path fill="var(--g)" ' + li + ' d="M50 38L62 50L50 62L38 50Z"/>'],
     ['Rozettás', rep(8, function (i) { return '<path transform="rotate(' + i * 45 + ' 50 50)" fill="' + (i % 2 ? 'var(--gd)' : 'var(--gl)') + '" ' + li + ' d="M50 50Q36 28 50 12Q64 28 50 50Z"/>'; }) + '<circle cx="50" cy="50" r="9" fill="var(--g)" ' + li + '/>' + rep(4, function (i) { return '<path transform="rotate(' + i * 90 + ' 50 50)" ' + ln + ' d="M8 24Q22 22 24 8"/>'; })],
     ['Virágos', '<path fill="none" stroke="var(--p3)" stroke-width="4" stroke-linecap="round" d="M50 90V52M50 78Q30 76 24 56M50 78Q70 76 76 56"/><path fill="var(--p3)" d="M50 88Q34 90 28 78Q42 76 50 88ZM50 88Q66 90 72 78Q58 76 50 88Z"/><path fill="var(--p1)" ' + li + ' d="M50 54Q28 50 32 20Q42 24 50 14Q58 24 68 20Q72 50 50 54Z"/><path fill="var(--p2)" d="M50 48Q42 38 50 24Q58 38 50 48Z"/><circle cx="22" cy="48" r="9" fill="var(--p2)" ' + li + '/><circle cx="78" cy="48" r="9" fill="var(--p2)" ' + li + '/><circle cx="22" cy="48" r="3" fill="var(--p1)"/><circle cx="78" cy="48" r="3" fill="var(--p1)"/>'],
-    ['Indás', '<path fill="none" stroke="var(--gl)" stroke-width="6" stroke-linecap="round" d="M14 98C10 60 34 58 50 62C76 68 84 40 66 30C52 23 42 36 52 44"/><path fill="var(--gl)" ' + li + ' d="M30 62Q18 40 34 16Q50 38 30 62Z"/><path fill="var(--gd)" ' + li + ' d="M58 65Q82 62 92 84Q66 92 58 65Z"/><path ' + ln + ' d="M31 56Q32 40 34 26M63 69Q76 74 86 82"/><circle cx="55" cy="38" r="5" fill="var(--gd)"/>']
-  ];
+    ['Indás', '<path fill="none" stroke="var(--gl)" stroke-width="6" stroke-linecap="round" d="M14 98C10 60 34 58 50 62C76 68 84 40 66 30C52 23 42 36 52 44"/><path fill="var(--gl)" ' + li + ' d="M30 62Q18 40 34 16Q50 38 30 62Z"/><path fill="var(--gd)" ' + li + ' d="M58 65Q82 62 92 84Q66 92 58 65Z"/><path ' + ln + ' d="M31 56Q32 40 34 26M63 69Q76 74 86 82"/><circle cx="55" cy="38" r="5" fill="var(--gd)"/>'],
+    ['Pikkelyes', rep(4, function (r) { return rep(r % 2 ? 4 : 3, function (c) { var x = (r % 2 ? 8 : 22) + c * 28, y = 16 + r * 19; return '<path fill="' + ((r + c) % 2 ? 'var(--gl)' : 'var(--gd)') + '" ' + li + ' d="M' + Math.max(6, x - 14) + ' ' + y + 'H' + Math.min(94, x + 14) + 'Q' + Math.min(94, x + 14) + ' ' + (y + 14) + ' ' + x + ' ' + (y + 21) + 'Q' + Math.max(6, x - 14) + ' ' + (y + 14) + ' ' + Math.max(6, x - 14) + ' ' + y + 'Z"/>'; }); })],
+    ['Csillagos', '<path fill="var(--gd)" ' + li + ' d="M14 14H86V86H14Z"/>' + rep(8, function (i) { return '<g transform="rotate(' + i * 45 + ' 50 50)"><path fill="var(--gl)" d="M50 50L50 12L59 28Z"/><path fill="var(--g)" d="M50 50L50 12L41 28Z"/></g>'; }) + '<path ' + ln + ' d="M50 12L59 28L77 23L72 41L88 50L72 59L77 77L59 72L50 88L41 72L23 77L28 59L12 50L28 41L23 23L41 28Z"/><circle cx="50" cy="50" r="6" fill="var(--p2)" ' + li + '/>'],
+    ['Szíves', '<path fill="var(--p1)" ' + li + ' d="M50 78C20 58 18 30 34 25C44 22 50 32 50 38C50 32 56 22 66 25C82 30 80 58 50 78Z"/><path fill="var(--p2)" d="M50 64C36 54 34 40 41 38C46 37 50 42 50 46C50 42 54 37 59 38C66 40 64 54 50 64Z"/>' + rep(4, function (i) { return '<g transform="rotate(' + i * 90 + ' 50 50)"><path fill="none" stroke="var(--p3)" stroke-width="4" stroke-linecap="round" d="M10 26Q12 12 26 10"/><circle cx="14" cy="14" r="4.5" fill="var(--p2)"/></g>'; })],
+    ['Madaras', '<path fill="none" stroke="var(--p3)" stroke-width="4" stroke-linecap="round" d="M14 84Q48 92 86 80M70 83Q78 68 86 62"/><path fill="var(--p3)" d="M86 62Q74 60 72 70Q82 72 86 62ZM30 87Q34 76 44 78Q42 88 30 87Z"/><path fill="var(--p1)" ' + li + ' d="M14 44Q22 40 26 42Q30 24 46 28Q54 32 54 44Q66 46 88 34Q82 66 54 70Q30 70 26 50Z"/><path fill="var(--p2)" ' + li + ' d="M44 50Q58 46 70 52Q60 64 48 60Q42 56 44 50Z"/><circle cx="38" cy="38" r="3" fill="var(--g)"/><path ' + ln + ' d="M46 70L44 82M54 70L55 83"/>'],
+    ['Gombos', rep(4, function (i) { var x = i % 2 ? 70 : 30, y = i > 1 ? 70 : 30; return '<circle cx="' + x + '" cy="' + y + '" r="16" fill="var(--gd)" ' + li + '/><circle cx="' + (x - 2) + '" cy="' + (y - 2) + '" r="11" fill="var(--g)"/><circle cx="' + (x - 5) + '" cy="' + (y - 5) + '" r="5" fill="var(--gl)"/>'; }) + '<circle cx="50" cy="50" r="5" fill="var(--gl)" ' + li + '/>'],
+    ['Rácsos', '<path fill="var(--gd)" ' + li + ' d="M10 10H90V90H10Z"/><path fill="none" stroke="var(--gi)" stroke-width="13" d="M10 50L50 10M10 90L90 10M50 90L90 50M50 10L90 50M10 10L90 90M10 50L50 90"/><path fill="none" stroke="var(--gl)" stroke-width="8" d="M10 50L50 10M10 90L90 10M50 90L90 50M50 10L90 50M10 10L90 90M10 50L50 90"/><path ' + ln + ' d="M10 10H90V90H10Z"/>'],
+    ['Csúcsíves', '<path fill="var(--gd)" ' + li + ' d="M12 90V46Q14 22 50 8Q86 22 88 46V90Z"/><path fill="var(--g)" ' + li + ' d="M20 90V58Q21 46 33 38Q46 46 47 58V90ZM53 90V58Q54 46 67 38Q79 46 80 58V90Z"/><circle cx="50" cy="28" r="10" fill="var(--gl)" ' + li + '/><circle cx="50" cy="28" r="4" fill="var(--gd)"/><path fill="var(--gl)" d="M27 90V60L33 50L40 60V90ZM60 90V60L67 50L73 60V90Z"/>'],
+    ['Köríves', '<path fill="var(--gd)" d="M4 96V4A92 92 0 0 1 96 96Z"/><path fill="var(--gl)" d="M4 96V27A69 69 0 0 1 73 96Z"/><path fill="var(--gd)" d="M4 96V50A46 46 0 0 1 50 96Z"/><path fill="var(--g)" d="M4 96V73A23 23 0 0 1 27 96Z"/><path ' + ln + ' d="M4 4A92 92 0 0 1 96 96M4 27A69 69 0 0 1 73 96M4 50A46 46 0 0 1 50 96M4 73A23 23 0 0 1 27 96"/>'],
+    ['Bordás', rep(5, function (i) { var x = 10 + i * 16; return '<path fill="var(--gd)" d="M' + (x + 9) + ' 8h7v84h-7Z"/><path fill="var(--gl)" d="M' + (x + 2) + ' 8h4v84h-4Z"/><path ' + ln + ' d="M' + (x + 16) + ' 8v84"/>'; }) + '<path ' + ln + ' d="M10 8v84"/>'],
+    ['Életfás', '<path fill="none" stroke="var(--p3)" stroke-width="5" stroke-linecap="round" d="M50 90V20M50 74Q28 72 24 54M50 74Q72 72 76 54M50 52Q34 50 32 36M50 52Q66 50 68 36"/><path fill="var(--p2)" ' + li + ' d="M36 92Q38 80 50 80Q62 80 64 92Z"/>' + [[24, 48, 1], [76, 48, 1], [32, 30, 2], [68, 30, 2]].map(function (a) { return '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="8" fill="var(--p' + a[2] + ')" ' + li + '/>'; }).join('') + '<path fill="var(--p1)" ' + li + ' d="M50 28Q38 22 42 8Q47 12 50 6Q53 12 58 8Q62 22 50 28Z"/>']
+  ], FLIP = { 7: 1, 11: 1, 15: 1 };
   defs.innerHTML = '<defs>' + MOT.map(function (m, i) {
     return '<symbol id="ke-m' + i + '" viewBox="0 0 100 100" overflow="visible"><rect x="1" y="1" width="98" height="98" rx="4" fill="var(--gv,var(--g))"/>' + m[1] + '<path d="M8 20V12Q8 7 13 7H40" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".45"/><rect x="1" y="1" width="98" height="98" rx="4" fill="none" stroke="#161412" stroke-width="3"/></symbol>';
   }).join('') + '<radialGradient id="ke-glow"><stop offset="0" stop-color="#F2A65A" stop-opacity=".75"/><stop offset="1" stop-color="#F2A65A" stop-opacity="0"/></radialGradient></defs>';
 
   /* ---------- állapot ---------- */
   var SZ = [16, 22, 30];
-  // s csempeméret, w/d/h csempében; up felső test, bl/br padka, ni fülke; m minta, c szín; pat 1 sakktábla, 2 szegélysorok
-  var KEYS = ['s', 'w', 'd', 'h', 'up', 'bl', 'br', 'ni', 'm', 'c', 'base', 'door', 'top', 'pat', 'm2', 'c2'];
-  function mk(a) { var o = { o: {} }; KEYS.forEach(function (k, i) { o[k] = a[i]; }); return o; }
+  // s csempeméret, w/d/h csempében; up testforma, bl/br padka (2: hosszú), ni középső elem; m minta, c szín; pat elrendezés, m2/c2 kísérő; cor sarok, cap sarokdísz, fin tetődísz, belt öv, dc a díszek színe
+  var V1 = ['s', 'w', 'd', 'h', 'up', 'bl', 'br', 'ni', 'm', 'c', 'base', 'door', 'top', 'pat', 'm2', 'c2'], KEYS = V1.concat(['cor', 'cap', 'fin', 'belt', 'dc', 'ds']);
+  function mk(a) { var o = { s: 1, w: 4, d: 3, h: 7, up: 0, bl: 0, br: 0, ni: 0, m: 0, c: 0, base: 0, door: 0, top: 0, pat: 0, m2: 0, c2: 0, cor: 0, cap: 0, fin: 0, belt: 0, dc: 0, ds: 2, o: {} }; for (var k in a) o[k] = a[k]; return o; }
   var STY = [
-    ['Gótikus', mk([1, 5, 3, 8, 1, 0, 0, 0, 4, 0, 0, 0, 2, 2, 5, 0])],
-    ['Habán', mk([1, 4, 3, 7, 1, 0, 0, 0, 6, 3, 1, 1, 3, 0, 0, 0])],
-    ['Népi', mk([1, 4, 3, 6, 0, 1, 0, 0, 2, 1, 0, 0, 0, 0, 0, 0])],
-    ['Polgári', mk([1, 4, 3, 8, 0, 0, 0, 1, 1, 3, 1, 1, 1, 0, 0, 0])],
-    ['Szecessziós', mk([1, 4, 3, 8, 1, 0, 0, 0, 7, 7, 0, 0, 3, 2, 5, 1])],
-    ['Modern', mk([2, 4, 2, 5, 0, 0, 1, 0, 0, 5, 2, 2, 0, 0, 0, 0])]
+    ['Gótikus', mk({ w: 5, h: 8, up: 1, m: 4, top: 2, pat: 2, m2: 14, cor: 2, cap: 4 })],
+    ['Habán', mk({ up: 1, m: 6, c: 3, c2: 3, m2: 11, base: 1, door: 1, ds: 1, top: 3, dc: 4 })],
+    ['Népi', mk({ h: 6, ds: 0, bl: 1, m: 2, c: 1, c2: 1, dc: 0 })],
+    ['Polgári', mk({ h: 8, ds: 0, ni: 1, m: 1, c: 3, c2: 3, base: 1, door: 1, top: 1, belt: 2, dc: 3 })],
+    ['Szecessziós', mk({ h: 8, up: 1, m: 7, c: 7, top: 3, pat: 2, m2: 5, c2: 1, dc: 1, belt: 0 })],
+    ['Barokk', mk({ h: 8, up: 1, m: 1, c: 3, c2: 3, base: 1, door: 0, top: 3, cor: 1, cap: 3, fin: 1, belt: 3, dc: 16 })],
+    ['Váras', mk({ w: 6, h: 9, up: 4, m: 14, c: 12, c2: 12, m2: 13, pat: 3, top: 2, cor: 4, cap: 4, dc: 9, base: 3 })],
+    ['Kuckós', mk({ w: 4, h: 7, up: 2, br: 2, m: 10, c: 3, m2: 0, c2: 8, pat: 1, base: 3, door: 3, top: 0, cap: 1, dc: 8 })],
+    ['Art deco', mk({ w: 4, h: 8, up: 4, m: 15, c: 17, m2: 16, c2: 23, pat: 4, base: 4, door: 2, ds: 3, top: 1, cor: 2, dc: 23 })],
+    ['Modern', mk({ s: 2, d: 2, h: 5, br: 1, c: 5, c2: 5, base: 2, door: 2, ds: 4, dc: 5 })]
   ];
-  var BASE = [['Lábazat', 14], ['Lábakon', 20], ['Fatárolós', 34]], DOOR = [['Íves ajtó'], ['Szögletes ajtó'], ['Üvegajtó']], TOP = [['Lapos tető', 6], ['Lépcsős párkány', 14], ['Pártázat', 24], ['Oromzat', 34]];
-  var X = [['up', 'Felső test'], ['bl', 'Padka balra'], ['br', 'Padka jobbra'], ['ni', 'Fülke']];
+  var BASE = [['Lábazat', 14], ['Lábakon', 20], ['Fatárolós', 34], ['Téglasor', 18], ['Mázas', 22]], DOOR = [['Íves ajtó'], ['Szögletes'], ['Üvegajtó'], ['Íves üveg'], ['Kétszárnyú']], TOP = [['Lapos', 6], ['Lépcsős', 14], ['Pártázat', 24], ['Oromzat', 34], ['Kupola', 36], ['Lépcsős orom', 34], ['Csipkés', 19]];
+  // hol állnak a tetődíszek
+  var CAPY = [6, 14, 7, 6, 6, 6, 6], FINY = [6, 14, 20, 34, 34, 34, 17];
+  var PARTS = [['up', 'Test', ['Egyben', 'Felső test', 'Torony balra', 'Torony jobbra', 'Kétlépcsős']], ['bench', 'Padka', ['Nincs', 'Balra', 'Jobbra', 'Kétoldalt', 'Hosszú balra', 'Hosszú jobbra']], ['top', 'Tető', TOP.map(nm)], ['door', 'Ajtó', DOOR.map(nm)], ['ds', 'Ajtóméret', ['26 × 26 cm', '35 × 35 cm', '36 × 47 cm', '35 × 55 cm', '50 × 50 cm']], ['base', 'Alap', BASE.map(nm)]];
+  var DECO = [['cor', 'Sarkok', ['Nincs', 'Csavart oszlop', 'Bordás oszlop', 'Fonat', 'Kváder']], ['cap', 'Sarokcsúcs', ['Nincs', 'Gomb', 'Toboz', 'Váza', 'Fiatorony', 'Madár']], ['fin', 'Tetődísz', ['Nincs', 'Korona', 'Címer', 'Kakas', 'Nap', 'Virágváza']], ['belt', 'Öv', ['Nincs', 'Kötél', 'Fogsor', 'Füzér']], ['ni', 'Középre', ['Nincs', 'Fülke', 'Sütőajtó', 'Nap', 'Címer', 'Életfa']]];
+  var BEN = [[0, 0], [1, 0], [0, 1], [1, 1], [2, 0], [0, 2]], PATN = ['Nincs', 'Sakktábla', 'Felső sor', 'Sorok', 'Oszlopok', 'Keret', 'Átlós', 'Középső sáv'];
+  // kapható kályhaajtók külső mérete cm-ben (kandallotechnika.hu, kalyhahaz.hu, kalyhabolt.hu); a hamuajtó 26×11
+  var DS = [[26, 26], [35, 35], [36, 46.5], [34.5, 55], [50, 50]];
+  function nm(a) { return a[0]; }
+  function benchOf(q) { for (var i = 0; i < 6; i++) if (BEN[i][0] === q.bl && BEN[i][1] === q.br) return i; return 3; }
+  function alt(p, r, c, nr, nc) { return p === 1 ? (r + c) % 2 : p === 2 ? r === nr - 1 : p === 3 ? r % 2 : p === 4 ? c % 2 : p === 5 ? r === 0 || c === 0 || r === nr - 1 || c === nc - 1 : p === 6 ? (r + c) % 3 === 0 : p === 7 ? Math.abs(c - (nc - 1) / 2) < 1 : 0; }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-  function lim(q) { var s = SZ[q.s]; return { w: [Math.ceil(64 / s), Math.floor(180 / s)], d: [Math.ceil(42 / s), Math.floor(100 / s)], h: [Math.max(3, Math.ceil(84 / s)), Math.floor((240 - BASE[q.base][1] - TOP[q.top][1] - (q.up ? 5 : 0)) / s)] }; }
+  function lim(q) { var s = SZ[q.s]; return { w: [Math.ceil(Math.max(64, DS[q.ds][0] + 24) / s), Math.floor(180 / s)], d: [Math.ceil(42 / s), Math.floor(100 / s)], h: [Math.max(Math.ceil(DS[q.ds][1] / s) + 2, Math.ceil(84 / s)), Math.floor((240 - BASE[q.base][1] - TOP[q.top][1] - (q.up === 4 ? 10 : q.up ? 5 : 0)) / s)] }; }
   function norm(q) { var l = lim(q); ['w', 'd', 'h'].forEach(function (k) { q[k] = clamp(q[k], l[k][0], l[k][1]); }); return q; }
   function copy(q) { return JSON.parse(JSON.stringify(q)); }
-  // a kályha testének részei
+  // a kályha testének részei: egymásra állított tömbök (t)
   function geo(q) {
-    var s = SZ[q.s], dr = clamp(Math.round(40 / s), 1, 3), g = { s: s, dr: dr };
-    g.up = q.up ? Math.min(Math.max(1, Math.round(q.h * .42)), q.h - dr) : 0; if (g.up < 1) g.up = 0;
-    g.lo = q.h - g.up; g.W = q.w * s; g.D = q.d * s; g.b = BASE[q.base][1];
-    var best = 1; for (var i = 1; i < q.w; i++) if (Math.abs(i * s - 44) + (i % 2 === q.w % 2 ? 0 : 6) < Math.abs(best * s - 44) + (best % 2 === q.w % 2 ? 0 : 6)) best = i;
-    g.dc = best; g.r0 = g.lo > dr ? 1 : 0;
-    g.uw = q.w > 3 ? q.w - 1 : q.w; g.ud = q.d > 2 ? q.d - 1 : q.d; g.ux = (g.W - g.uw * s) / 2; g.uz = (g.D - g.ud * s) / 2;
-    g.y1 = g.b + g.lo * s; g.y2 = g.up ? g.y1 + 5 + g.up * s : g.y1; g.H = g.y2 + TOP[q.top][1];
-    g.bc = Math.max(1, Math.round(46 / s)); g.br = Math.min(g.lo - 1, Math.max(1, Math.round((46 - g.b) / s))); g.bw = g.bc * s;
-    g.xl = q.bl ? -g.bw : 0; g.xr = g.W + (q.br ? g.bw : 0); g.cx = Math.max(g.W + g.D * KX + 16, g.xr + 8);
-    g.nr = g.up ? Math.max(1, Math.min(g.up, Math.round(30 / s))) : Math.max(1, Math.round(30 / s));
-    g.nok = g.up ? true : g.lo - g.r0 - dr >= g.nr + 1;
+    var s = SZ[q.s], dr = Math.ceil(DS[q.ds][1] / s - .15), g = { s: s, dr: dr, W: q.w * s, D: q.d * s, b: BASE[q.base][1] };
+    var up = q.up ? Math.min(Math.max(1, Math.round(q.h * (q.up === 4 ? .55 : .42))), q.h - dr - 1) : 0; if (up < 1) up = 0;
+    g.lo = q.h - up; g.t = [{ x: 0, z: 0, y: g.b, nc: q.w, nr: g.lo, nd: q.d, k: 'ab' }];
+    g.dw = DS[q.ds][0]; g.dh = DS[q.ds][1]; g.r0 = 1;
+    var side = q.up === 2 || q.up === 3, rows = q.up === 4 && up > 1 ? [Math.ceil(up / 2), Math.floor(up / 2)] : up ? [up] : [];
+    rows.forEach(function (n, i) {
+      var p = g.t[g.t.length - 1], nc = side ? Math.max(2, Math.ceil(q.w * .55)) : p.nc > (i ? 2 : 3) ? p.nc - 1 : p.nc, nd = p.nd > 2 ? p.nd - 1 : p.nd;
+      g.t.push({ x: q.up === 2 ? 0 : q.up === 3 ? g.W - nc * s : p.x + (p.nc - nc) * s / 2, z: p.z + (p.nd - nd) * s / 2, y: p.y + p.nr * s + 5, nc: nc, nr: n, nd: nd, k: i ? 'hi' : 'cd' });
+    });
+    var l = g.l = g.t[g.t.length - 1]; g.y2 = l.y + l.nr * s; g.H = g.y2 + TOP[q.top][1];
+    g.bc = Math.max(1, Math.round(46 / s)); g.br = Math.min(g.lo - 1, Math.max(1, Math.round((46 - g.b) / s))); g.bl = g.bc * q.bl; g.brc = g.bc * q.br;
+    g.xl = -g.bl * s; g.xr = g.W + g.brc * s; g.cx = Math.max(g.W + g.D * KX + 10, g.xr + 4);
+    g.T = Math.max(g.H + (l.z + l.nd * s) * KY, q.cap ? g.y2 + CAPY[q.top] + 20 + (l.z + l.nd * s) * KY : 0, q.fin ? g.y2 + FINY[q.top] + 27 + l.z * KY : 0);
+    // középső elem: fülke, sütő vagy dombormű
+    var f1 = g.t.length > 1, a = f1 ? l : g.t[0], rel = q.ni > 2, mc = rel ? Math.min(a.nc, Math.max(1, Math.round(44 / s))) : Math.min(a.nc, Math.max(1, Math.round(40 / s))), mr = rel ? mc : Math.max(1, Math.round(30 / s));
+    if (f1) mr = Math.min(mr, a.nr); if (rel) mc = Math.min(mc, mr);
+    var free = f1 ? a.nr : g.lo - g.r0 - dr; g.nok = free >= mr; g.nc = mc; g.nr = mr;
+    g.n = { x: a.x + (a.nc - mc) * s / 2, y: f1 ? a.y + Math.floor((a.nr - mr) / 2) * s : g.b + (g.r0 + dr + Math.floor((free - mr) / 2)) * s, z: a.z, w: mc * s, h: mr * s };
     return g;
   }
   function count(q, g) {
-    var n = (q.w + 2 * q.d) * g.lo + (g.uw + 2 * g.ud) * g.up - g.dc * g.dr;
-    n += (q.bl + q.br) * (g.bc * g.br); // a padka oldala a kályhatest takart oldalát váltja ki
-    if (q.ni && g.nok) n -= g.dc * g.nr;
+    var n = -g.dw * g.dh / g.s / g.s; g.t.forEach(function (t) { n += (t.nc + 2 * t.nd) * t.nr; });
+    n += (g.bl + g.brc) * g.br; // a padka oldala a kályhatest takart oldalát váltja ki
+    if (q.ni && g.nok) n -= g.nc * g.nr;
     return Math.round(n);
   }
 
@@ -82,18 +113,18 @@
   function slab(x, y, z, w, h, d, c) {
     return poly([[x, y + h, z], [x + w, y + h, z], [x + w, y + h, z + d], [x, y + h, z + d]], mix(c, '#ffffff', .22)) + poly([[x + w, y, z], [x + w, y + h, z], [x + w, y + h, z + d], [x + w, y, z + d]], mix(c, INK, .3)) + poly([[x, y, z], [x + w, y, z], [x + w, y + h, z], [x, y + h, z]], c);
   }
-  function tileAt(q, k, r, c, nr) {
+  function tileAt(q, k, r, c, nr, nc) {
     var m = q.m, col = q.c, o = q.o[k + r + '.' + c];
-    if (q.pat && (q.pat === 1 ? (r + c) % 2 : r === nr - 1)) { m = q.m2; col = q.c2; }
+    if (q.pat && alt(q.pat, r, c, nr, nc)) { m = q.m2; col = q.c2; }
     if (o) { if (o[0] !== null) m = o[0]; if (o[1] !== null) col = o[1]; }
     return [m, col];
   }
   function tiles(q, k, nr, nc, s, x, y, z, side, y00) {
     var o = '', t = s / 100;
     for (var r = 0; r < nr; r++) for (var c = 0; c < nc; c++) {
-      var a = tileAt(q, k, r, c, nr), v = pal[a[1]].v[(r * 7 + c * 5 + (side ? 2 : 0)) % 3], top = y + (r + 1) * s, X0, Y0, mt;
+      var a = tileAt(q, k, r, c, nr, nc), v = pal[a[1]].v[(r * 7 + c * 5 + (side ? 2 : 0)) % 3], top = y + (r + 1) * s, X0, Y0, mt;
       if (side) { X0 = x + (z + c * s) * KX; Y0 = -top - (z + c * s) * KY; mt = [t * KX, -t * KY, 0, t]; } else { X0 = x + c * s + z * KX; Y0 = -top - z * KY; mt = [t, 0, 0, t]; }
-      if (a[0] === 7 && (r + c) % 2) { X0 += 100 * mt[0]; Y0 += 100 * mt[1]; mt[0] *= -1; mt[1] *= -1; }
+      if (FLIP[a[0]] && (r + c) % 2) { X0 += 100 * mt[0]; Y0 += 100 * mt[1]; mt[0] *= -1; mt[1] *= -1; }
       o += '<use href="#ke-m' + a[0] + '" width="100" height="100" data-p="tile" data-k="' + k + r + '.' + c + '" transform="matrix(' + mt.map(function (n) { return Math.round(n * 1e4) / 1e4; }).join(' ') + ' ' + f(X0) + ' ' + f(Y0) + ')" style="' + (a[1] !== q.c ? vars(a[1]) + ';' : '') + '--gv:' + v + ';--dl:' + (r + (y00 || 0)) + '"/>';
     }
     return o;
@@ -108,19 +139,22 @@
   function flame(x, y, w, h) { return '<g class="ke-fl" transform="translate(' + f(x) + ' ' + f(y) + ') scale(' + f(w / 40) + ' ' + f(h / 44) + ')"><path fill="#E5642A" d="M0 0C-22-2-20-20-12-28C-11-20-7-19-6-23C-8-34 2-42 6-46C5-36 12-32 15-24C20-10 16-1 0 0Z"/><path fill="#F7C25C" d="M0 0C-11-1-10-12-4-17C-2-12 2-14 3-22C10-14 11-1 0 0Z"/></g>'; }
   function logs(x, y, w) { var r = w / 7; return [[-1.1, 0], [1.1, 0], [0, -1.7]].map(function (p) { return '<circle cx="' + f(x + p[0] * r) + '" cy="' + f(y - r + p[1] * r) + '" r="' + f(r) + '" fill="#C98A4E" ' + st + '/><circle cx="' + f(x + p[0] * r) + '" cy="' + f(y - r + p[1] * r) + '" r="' + f(r * .45) + '" fill="none" stroke="' + INK + '" stroke-width=".7"/>'; }).join(''); }
   function door(q, g, lit) {
-    var w = g.dc * g.s, h = g.dr * g.s, x = (g.W - w) / 2, y = -(g.b + g.r0 * g.s), t = y - h, o = '<g data-p="door">', ir = '#34302D', hi = '#57514C', e = 3.2, slit = lit ? '#F2A65A' : INK;
+    var w = g.dw, h = g.dh, x = (g.W - w) / 2, y = -(g.b + g.r0 * g.s), t = y - h, o = '<g data-p="door">', ir = '#34302D', hi = '#57514C', e = 3.2, slit = lit ? '#F2A65A' : INK;
     o += '<rect x="' + f(x + .6) + '" y="' + f(t + .6) + '" width="' + f(w - 1.2) + '" height="' + f(h - 1.2) + '" rx="1.4" fill="' + ir + '" ' + st + '/>';
-    var ix = x + e, iw = w - 2 * e, ah = h * .24, fy = t + e, fh = h - ah - 3 * e;
-    if (q.door === 2) {
-      fh = h - 2 * e;
-      o += '<rect x="' + f(ix) + '" y="' + f(fy) + '" width="' + f(iw) + '" height="' + f(fh) + '" rx="1" fill="' + (lit ? '#6B2A12' : '#5D6B69') + '" ' + st + '/>' + (lit ? '<ellipse cx="' + f(x + w / 2) + '" cy="' + f(fy + fh) + '" rx="' + f(iw / 2) + '" ry="' + f(fh * .8) + '" fill="url(#ke-glow)"/>' : '') + logs(x + w / 2, fy + fh - .5, iw * .72) + (lit ? flame(x + w / 2, fy + fh - iw * .16, iw * .6, fh * .62) : '') + '<path d="M' + f(ix + 3) + ' ' + f(fy + fh * .4) + 'L' + f(ix + iw * .35) + ' ' + f(fy + 3) + '" stroke="#fff" stroke-width="1.2" opacity=".45"/>';
-    } else {
+    var ix = x + e, iw = w - 2 * e, fy = t + e, fh = h - 2 * e;
+    var arch = function (r) { return 'M' + f(ix) + ' ' + f(fy + fh) + 'V' + f(fy + r) + (r ? 'A' + f(iw / 2) + ' ' + f(r) + ' 0 0 1 ' + f(ix + iw) + ' ' + f(fy + r) : 'H' + f(ix + iw)) + 'V' + f(fy + fh) + 'Z'; };
+    if (q.door === 2 || q.door === 3) {
+      o += '<path d="' + arch(q.door === 3 ? Math.min(iw / 2, fh * .55) : 0) + '" fill="' + (lit ? '#6B2A12' : '#5D6B69') + '" ' + st + '/>' + (lit ? '<ellipse cx="' + f(x + w / 2) + '" cy="' + f(fy + fh) + '" rx="' + f(iw / 2) + '" ry="' + f(fh * .8) + '" fill="url(#ke-glow)"/>' : '') + logs(x + w / 2, fy + fh - .5, Math.min(iw * .72, fh * 1.1)) + (lit ? flame(x + w / 2, fy + fh - Math.min(iw, fh) * .16, Math.min(iw, fh) * .6, fh * .62) : '') + '<path d="M' + f(ix + iw * .12) + ' ' + f(fy + fh * .56) + 'L' + f(ix + iw * .32) + ' ' + f(fy + fh * .28) + '" stroke="#fff" stroke-width="1.2" opacity=".45"/>';
+    } else if (q.door === 4) {
+      o += [0, 1].map(function (k) { var X0 = ix + k * iw / 2, cw = iw / 2; return '<rect x="' + f(X0) + '" y="' + f(fy) + '" width="' + f(cw) + '" height="' + f(fh) + '" fill="' + hi + '" ' + st + '/><rect x="' + f(X0 + 2.4) + '" y="' + f(fy + 2.4) + '" width="' + f(cw - 4.8) + '" height="' + f(fh * .5) + '" fill="' + ir + '" ' + st + '/>' + [.3, .5, .7].map(function (m) { return '<path d="M' + f(X0 + cw * m) + ' ' + f(fy + 5) + 'v' + f(fh * .5 - 5.4) + '" stroke="' + slit + '" stroke-width="1.2" stroke-linecap="round"/>'; }).join('') + '<path d="M' + f(X0 + 3) + ' ' + f(fy + fh * .78) + 'H' + f(X0 + cw - 3) + '" stroke="' + INK + '" stroke-width=".9"/>' + (k ? '' : '<circle cx="' + f(X0 + cw - 2.6) + '" cy="' + f(fy + fh * .64) + '" r="1.4" fill="#E5A53A" ' + st + '/>'); }).join('');
+        } else {
       var rr = q.door === 0 ? Math.min(iw / 2, fh * .55) : 0;
-      o += '<path d="M' + f(ix) + ' ' + f(fy + fh) + 'V' + f(fy + rr) + (rr ? 'A' + f(iw / 2) + ' ' + f(rr) + ' 0 0 1 ' + f(ix + iw) + ' ' + f(fy + rr) : 'H' + f(ix + iw)) + 'V' + f(fy + fh) + 'Z" fill="' + hi + '" ' + st + '/>';
+      o += '<path d="' + arch(rr) + '" fill="' + hi + '" ' + st + '/>';
       var cx = x + w / 2, cy = fy + fh * .54, a = Math.min(iw, fh) * .2;
       o += q.door === 0 ? '<path d="M' + f(cx) + ' ' + f(cy + a) + 'C' + f(cx - a * 1.5) + ' ' + f(cy + a * .8) + ' ' + f(cx - a) + ' ' + f(cy - a * .4) + ' ' + f(cx + a * .1) + ' ' + f(cy - a * 1.5) + 'C' + f(cx) + ' ' + f(cy - a * .5) + ' ' + f(cx + a * 1.7) + ' ' + f(cy) + ' ' + f(cx) + ' ' + f(cy + a) + 'Z" fill="' + slit + '"/>' : '<path d="M' + f(cx) + ' ' + f(cy - a * 1.5) + 'L' + f(cx + a * 1.7) + ' ' + f(cy) + 'L' + f(cx) + ' ' + f(cy + a * 1.5) + 'L' + f(cx - a * 1.7) + ' ' + f(cy) + 'Z" fill="none" stroke="' + slit + '" stroke-width="1.4"/><circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(a * .45) + '" fill="' + slit + '"/>';
-      var ay = t + h - e - ah;
-      o += '<rect x="' + f(ix) + '" y="' + f(ay) + '" width="' + f(iw) + '" height="' + f(ah) + '" fill="' + hi + '" ' + st + '/>' + [.35, .65].map(function (k) { return '<path d="M' + f(ix + iw * .22) + ' ' + f(ay + ah * k) + 'H' + f(ix + iw * .78) + '" stroke="' + slit + '" stroke-width="1.3" stroke-linecap="round"/>'; }).join('');
+    }
+    if (q.door !== 2 && q.door !== 3) { // külön hamuajtó a tűztérajtó alatt
+      var ay = -(g.b + g.s / 2 + 5.5), ax = g.W / 2 - 13; o += '<rect x="' + f(ax) + '" y="' + f(ay) + '" width="26" height="11" rx="1" fill="' + ir + '" ' + st + '/><rect x="' + f(ax + 2.2) + '" y="' + f(ay + 2.2) + '" width="21.6" height="6.6" fill="' + hi + '" ' + st + '/><path d="M' + f(ax + 6) + ' ' + f(ay + 4.4) + 'h11M' + f(ax + 6) + ' ' + f(ay + 6.8) + 'h11" stroke="' + INK + '" stroke-width="1.1" stroke-linecap="round"/><circle cx="' + f(ax + 20.4) + '" cy="' + f(ay + 5.5) + '" r="1.2" fill="#E5A53A" ' + st + '/>';
     }
     return o + '<circle cx="' + f(x + w - e - 2.6) + '" cy="' + f(fy + fh * .55) + '" r="1.7" fill="#E5A53A" ' + st + '/></g>';
   }
@@ -129,34 +163,99 @@
     if (q.base === 1) {
       var leg = function (lx, z) { var X0 = lx + z * KX, Y0 = -z * KY; return '<path transform="translate(' + f(X0) + ' ' + f(Y0) + ')" d="M-5 -15H5Q7 -9 3 -6Q5 -2 4 0H-4Q-5 -2 -3 -6Q-7 -9 -5 -15Z" fill="#6E5D50" ' + st + '/>'; };
       o += poly([[x, .4, 0], [x + w, .4, 0], [x + w, .4, g.D], [x, .4, g.D]], INK, 'opacity=".16"') + leg(x + w - 7, g.D - 6) + leg(x + 7, 4) + leg(x + w - 7, 4) + (w > 120 ? leg(x + w / 2, 4) : '') + slab(x - 2, 15, -2, w + 4, 5, g.D + 4, c);
+    } else if (q.base === 3) {
+      o += slab(x - 2, 0, -2, w + 4, g.b, g.D + 4, '#B4583A'); var fr = '', sd = '';
+      for (var r = 0; r < 3; r++) { if (r) { fr += 'M0 ' + -r * 6 + 'H' + (w + 4); sd += 'M0 ' + -r * 6 + 'H' + (g.D + 4); } for (var bx = r % 2 ? 7 : 14; bx < Math.max(w, g.D); bx += 14) { if (bx < w + 2) fr += 'M' + bx + ' ' + -r * 6 + 'v-6'; if (bx < g.D + 2) sd += 'M' + bx + ' ' + -r * 6 + 'v-6'; } }
+      o += '<path transform="translate(' + pt(x - 2, 0, -2) + ')" d="' + fr + '" fill="none" ' + st + '/><path transform="matrix(' + KX + ' ' + -KY + ' 0 1 ' + pt(x + w + 2, 0, -2) + ')" d="' + sd + '" fill="none" ' + st + '/>';
+    } else if (q.base === 4) {
+      o += slab(x - 2, 0, -2, w + 4, 5, g.D + 4, pal[q.dc].gd) + slab(x, 5, 0, w, 13, g.D, pal[q.dc].g) + slab(x - 2, 18, -2, w + 4, 4, g.D + 4, pal[q.dc].gl);
     } else {
       o += slab(x - 2, 0, -2, w + 4, g.b, g.D + 4, c);
       if (q.base === 2) { var a = Math.min(g.W * .62, 80), X1 = g.W / 2 - a / 2 - 2 * KX, by = 2 * KY - 3; o += '<path d="M' + f(X1) + ' ' + f(by) + 'V-17Q' + f(X1 + a / 2) + ' -37 ' + f(X1 + a) + ' -17V' + f(by) + 'Z" fill="#2B211B" ' + st + '/>' + logs(X1 + a * .3, by, 34) + logs(X1 + a * .7, by, 34); }
     }
     return o + '</g>';
   }
+  // sarokdíszek és tetődíszek, a talppontjuk a 0 0
+  function capArt(t, p) {
+    var a = p.g, l = p.gl, d = p.gd, b = '<path d="M-4.5 0H4.5V-2.5H-4.5Z" fill="' + d + '" ' + st + '/>';
+    if (t === 1) return b + '<path d="M-2 -2.5V-5H2V-2.5Z" fill="' + d + '" ' + st + '/><circle cy="-10" r="5.6" fill="' + a + '" ' + st + '/><path d="M-3 -12Q-2 -14 0 -14" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".6"/>';
+    if (t === 2) return b + '<path d="M0 -19Q7 -13 5 -5Q3 -2.5 0 -2.5Q-3 -2.5 -5 -5Q-7 -13 0 -19Z" fill="' + a + '" ' + st + '/><path d="M-5 -6L3 -14M-5.4 -10L0 -16M-2 -3L5 -10M5 -6L-3 -14M5.4 -10L0 -16M2 -3L-5 -10" fill="none" stroke="' + INK + '" stroke-width=".7"/>';
+    if (t === 3) return b + '<path d="M-1.5 -2.5L-2 -5Q-7 -8 -5.5 -13H5.5Q7 -8 2 -5L1.5 -2.5Z" fill="' + a + '" ' + st + '/><path d="M-6.5 -13H6.5V-15H-6.5Z" fill="' + l + '" ' + st + '/><path d="M-5.4 -11Q-9.5 -11 -8 -7Q-6.6 -5.6 -4 -6.6M5.4 -11Q9.5 -11 8 -7Q6.6 -5.6 4 -6.6" fill="none" ' + st + '/>';
+    if (t === 4) return '<path d="M-4 0V-10H4V0Z" fill="' + a + '" ' + st + '/><path d="M-1.8 0V-5Q-1.6 -7 0 -8Q1.6 -7 1.8 -5V0Z" fill="' + d + '" ' + st + '/><path d="M-5.4 -10H5.4L0 -21Z" fill="' + l + '" ' + st + '/><circle cy="-21" r="1.7" fill="' + a + '" ' + st + '/>';
+    return b + '<path d="M-9 -9Q-6 -10 -4 -8Q-4 -15 1 -14.6Q4 -14.4 4.4 -12L7 -11L4.4 -10.4Q5 -3 0 -2.5Q-5 -2.5 -6 -6Z" fill="' + a + '" ' + st + '/><path d="M-4 -7Q-1 -9 1.5 -7Q0 -4 -3 -4.6Z" fill="' + l + '" ' + st + '/><circle cx="1.8" cy="-12.2" r=".7" fill="' + INK + '"/>';
+  }
+  function shield(p) { return '<path d="M-10 -24H10V-13Q9 -4 0 0Q-9 -4 -10 -13Z" fill="' + p.g + '" ' + st + '/><path d="M0 -24V0Q-9 -4 -10 -13H10M0 -13H10" fill="none" ' + st + '/><path d="M0 -24H-10V-13H0ZM0 0Q9 -4 10 -13H0Z" fill="' + p.gl + '" ' + st + '/><circle cx="5" cy="-18.5" r="2.4" fill="' + p.gl + '" ' + st + '/><path d="M-5 -5.6L-2.6 -9.6L-7.4 -9.6Z" fill="' + p.gl + '" ' + st + '/>'; }
+  function sun(p, r) { return rep(12, function (i) { return '<path transform="rotate(' + i * 30 + ')" d="M' + f(-r * .16) + ' ' + f(-r * .6) + 'L0 ' + f(-r * (i % 2 ? .84 : 1)) + 'L' + f(r * .16) + ' ' + f(-r * .6) + 'Z" fill="' + (i % 2 ? p.gl : p.g) + '" ' + st + '/>'; }) + '<circle r="' + f(r * .58) + '" fill="' + p.g + '" ' + st + '/><path d="M' + f(-r * .26) + ' ' + f(-r * .1) + 'q' + f(r * .08) + ' ' + f(-r * .1) + ' ' + f(r * .16) + ' 0M' + f(r * .1) + ' ' + f(-r * .1) + 'q' + f(r * .08) + ' ' + f(-r * .1) + ' ' + f(r * .16) + ' 0M' + f(-r * .2) + ' ' + f(r * .16) + 'Q0 ' + f(r * .36) + ' ' + f(r * .2) + ' ' + f(r * .16) + '" fill="none" ' + st + '/>'; }
+  function finArt(t, p) {
+    var a = p.g, l = p.gl, d = p.gd;
+    if (t === 1) return '<path d="M-13 -4L-15 -19L-7.5 -12L0 -24L7.5 -12L15 -19L13 -4Z" fill="' + a + '" ' + st + '/><path d="M-13.5 0V-5H13.5V0Z" fill="' + l + '" ' + st + '/><circle cx="-15" cy="-20" r="2" fill="' + l + '" ' + st + '/><circle cy="-25" r="2.3" fill="' + l + '" ' + st + '/><circle cx="15" cy="-20" r="2" fill="' + l + '" ' + st + '/><circle cy="-10" r="2.4" fill="' + d + '" ' + st + '/>';
+    if (t === 2) return shield(p);
+    if (t === 3) return '<path d="M-3 0L-1 -6M4 0L2 -6M-6 0H7" fill="none" ' + st + '/><path d="M-3 -12Q-16 -8 -15 -24Q-10 -26 -8 -20Q-6 -15 0 -16Q4 -18 4 -24Q8 -27 11 -23L14 -21.6L11 -20.4Q11 -6 1 -5Q-5 -5 -3 -12Z" fill="' + a + '" ' + st + '/><path d="M4 -24Q3 -28 6 -27.4Q7.5 -29.6 9 -27Q11.6 -27 10.6 -23.6Q8 -26 4 -24Z" fill="#B0102A" ' + st + '/><path d="M11 -20Q13 -17 10.6 -16Z" fill="#B0102A" ' + st + '/><path d="M-1 -13Q4 -14 6 -10Q2 -7 -1 -9Z" fill="' + l + '" ' + st + '/><circle cx="8.4" cy="-22" r=".8" fill="' + INK + '"/>';
+    if (t === 4) return '<path d="M-5 0H5L3 -4H-3Z" fill="' + d + '" ' + st + '/><g transform="translate(0 -14)">' + sun(p, 12) + '</g>';
+    return '<path d="M0 -10Q-9 -14 -10 -21M0 -10Q9 -14 10 -21M0 -10V-24" fill="none" stroke="#4F7F6C" stroke-width="1.8" stroke-linecap="round"/><circle cx="-10" cy="-21" r="3.4" fill="#B0102A" ' + st + '/><circle cx="10" cy="-21" r="3.4" fill="#B0102A" ' + st + '/><circle cy="-24" r="3.8" fill="#E5A53A" ' + st + '/><path d="M-3 0L-3.4 -2Q-9 -5 -6 -11H6Q9 -5 3.4 -2L3 0Z" fill="' + a + '" ' + st + '/><path d="M-7 -11H7V-13H-7Z" fill="' + l + '" ' + st + '/>';
+  }
+  function at(x, y, z, s) { return '<g transform="translate(' + pt(x, y, z) + ')">' + s + '</g>'; }
+  function skew(x, y, z) { return 'matrix(' + KX + ' ' + -KY + ' 0 1 ' + pt(x, y, z) + ')'; }
+  function plate(x, y, z, W, d, c, back) { return '<path transform="translate(' + pt(x, y, z + 8) + ')" d="' + d + '" fill="' + back + '" ' + st + '/><path transform="translate(' + pt(x, y, z) + ')" d="' + d + '" fill="' + c + '" ' + st + '/>'; }
   function crown(q, g) {
-    var x = g.up ? g.ux : 0, z = g.up ? g.uz : 0, w = g.up ? g.uw * g.s : g.W, d = g.up ? g.ud * g.s : g.D, y = g.y2, c = pal[q.c].g, dk = pal[q.c].gd, o = '<g data-p="top">';
-    if (q.top === 0) o += slab(x - 3, y, z - 3, w + 6, 6, d + 6, c);
+    var t = g.l, x = t.x, z = t.z, w = t.nc * g.s, d = t.nd * g.s, y = g.y2, c = pal[q.c].g, dk = pal[q.c].gd, bk = mix(dk, INK, .2), dp = pal[q.dc], o = '<g data-p="top">', cy = y + CAPY[q.top], i;
     if (q.top === 1) o += slab(x - 1.5, y, z - 1.5, w + 3, 4, d + 3, dk) + slab(x - 5, y + 4, z - 5, w + 10, 6, d + 10, c) + slab(x - 1, y + 10, z - 1, w + 2, 4, d + 2, dk);
+    else o += slab(x - 3, y, z - 3, w + 6, CAPY[q.top], d + 6, c);
+    o += '</g>'; var cap = function (X, Z) { return '<g data-p="cap">' + at(X, cy, Z, capArt(q.cap, dp)) + '</g>'; };
+    if (q.cap) o += cap(x + 3, z + d - 3) + cap(x + w - 3, z + d - 3);
+    o += '<g data-p="top">';
     if (q.top === 2) {
-      o += slab(x - 3, y, z - 3, w + 6, 7, d + 6, c); var n = Math.max(3, Math.round(w / 13)), mw = w / n, nd = Math.max(2, Math.round(d / 13)), md = d / nd, i;
+      var n = Math.max(3, Math.round(w / 13)), mw = w / n, nd = Math.max(2, Math.round(d / 13)), md = d / nd;
       var me = function (W) { return 'M.6 0V-9Q' + f(W * .14) + ' -12 ' + f(W / 2) + ' -17Q' + f(W * .86) + ' -12 ' + f(W - .6) + ' -9V0Z'; };
-      for (i = nd - 1; i >= 0; i--) o += '<path transform="matrix(' + KX + ' ' + -KY + ' 0 1 ' + pt(x + w, y + 7, z + i * md) + ')" d="' + me(md) + '" fill="' + mix(dk, INK, .2) + '" ' + st + '/>';
+      for (i = nd - 1; i >= 0; i--) o += '<path transform="' + skew(x + w, y + 7, z + i * md) + '" d="' + me(md) + '" fill="' + bk + '" ' + st + '/>';
       for (i = 0; i < n; i++) o += '<g transform="translate(' + pt(x + i * mw, y + 7, z) + ')"><path d="' + me(mw) + '" fill="' + c + '" ' + st + '/><circle cx="' + f(mw / 2) + '" cy="-8.4" r="' + f(Math.min(2.4, mw * .2)) + '" fill="' + dk + '" stroke="' + INK + '" stroke-width=".7"/></g>';
     }
+    var W = w * .9, px = x + w * .05;
     if (q.top === 3) {
-      o += slab(x - 3, y, z - 3, w + 6, 6, d + 6, c);
-      var W = w * .9, pd = 'M0 0V-6C' + f(W * .06) + ' -13 ' + f(W * .16) + ' -4 ' + f(W * .24) + ' -11C' + f(W * .3) + ' -24 ' + f(W * .4) + ' -28 ' + f(W / 2) + ' -28C' + f(W * .6) + ' -28 ' + f(W * .7) + ' -24 ' + f(W * .76) + ' -11C' + f(W * .84) + ' -4 ' + f(W * .94) + ' -13 ' + f(W) + ' -6V0Z';
-      o += '<path transform="translate(' + pt(x + w * .05, y + 6, z + 8) + ')" d="' + pd + '" fill="' + mix(dk, INK, .2) + '" ' + st + '/><g transform="translate(' + pt(x + w * .05, y + 6, z) + ')"><path d="' + pd + '" fill="' + c + '" ' + st + '/><g transform="translate(' + f(W / 2) + ' -14)"><circle r="8" fill="' + dk + '" ' + st + '/>' + rep(6, function (i) { return '<path transform="rotate(' + i * 60 + ')" d="M0 0Q-3 -4 0 -7Q3 -4 0 0Z" fill="' + pal[q.c].gl + '" stroke="' + INK + '" stroke-width=".6"/>'; }) + '</g></g>';
+      o += plate(px, y + 6, z, W, 'M0 0V-6C' + f(W * .06) + ' -13 ' + f(W * .16) + ' -4 ' + f(W * .24) + ' -11C' + f(W * .3) + ' -24 ' + f(W * .4) + ' -28 ' + f(W / 2) + ' -28C' + f(W * .6) + ' -28 ' + f(W * .7) + ' -24 ' + f(W * .76) + ' -11C' + f(W * .84) + ' -4 ' + f(W * .94) + ' -13 ' + f(W) + ' -6V0Z', c, bk);
+      o += at(x + w / 2, y + 20, z, '<circle r="8" fill="' + dk + '" ' + st + '/>' + rep(6, function (i) { return '<path transform="rotate(' + i * 60 + ')" d="M0 0Q-3 -4 0 -7Q3 -4 0 0Z" fill="' + pal[q.c].gl + '" stroke="' + INK + '" stroke-width=".6"/>'; }));
     }
-    return o + '</g>';
+    if (q.top === 4) { var R = w * .42; o += at(x + w / 2, y + 6, z + d / 2, '<path d="M' + f(-R) + ' 0C' + f(-R) + ' -20 ' + f(-R * .5) + ' -28 0 -28C' + f(R * .5) + ' -28 ' + f(R) + ' -20 ' + f(R) + ' 0Q0 8 ' + f(-R) + ' 0Z" fill="' + c + '" ' + st + '/><path d="M' + f(R * .45) + ' 3Q' + f(R * .55) + ' -20 0 -28M' + f(-R * .45) + ' 3Q' + f(-R * .55) + ' -20 0 -28M0 4V-28" fill="none" ' + st + '/><path d="M' + f(R * .45) + ' 3Q' + f(R * .55) + ' -20 0 -28C' + f(R * .5) + ' -28 ' + f(R) + ' -20 ' + f(R) + ' 0Q' + f(R * .7) + ' 2.4 ' + f(R * .45) + ' 3Z" fill="' + INK + '" opacity=".2"/>'); }
+    if (q.top === 5) { var q5 = 'M0 0V-8H' + f(W * .16) + 'V-15H' + f(W * .3) + 'V-22H' + f(W * .4) + 'V-28H' + f(W * .6) + 'V-22H' + f(W * .7) + 'V-15H' + f(W * .84) + 'V-8H' + f(W) + 'V0Z'; o += plate(px, y + 6, z, W, q5, c, bk) + at(x + w / 2, y + 6, z, '<path d="M-6 0V-10Q-5 -15 0 -18Q5 -15 6 -10V0Z" fill="' + dk + '" ' + st + '/><path d="M0 0V-17" fill="none" ' + st + '/>'); }
+    if (q.top === 6) { var lc = function (W) { var n = Math.max(2, Math.round(W / 14)), a = W / n; return 'M0 0V-4' + rep(n, function (i) { return 'Q' + f(i * a + a * .5) + ' -21 ' + f((i + 1) * a) + ' -4'; }) + 'V0Z'; }, ho = function (W) { var n = Math.max(2, Math.round(W / 14)), a = W / n; return rep(n, function (i) { return 'M' + f(i * a + a * .5 - 1.8) + ' -6.4a1.8 1.8 0 1 1 3.6 0a1.8 1.8 0 1 1 -3.6 0Z'; }); }; o += '<path transform="' + skew(x + w, y + 6, z) + '" d="' + lc(d) + '" fill="' + bk + '" ' + st + '/><path transform="translate(' + pt(x, y + 6, z) + ')" d="' + lc(w) + '" fill="' + c + '" ' + st + '/><path transform="translate(' + pt(x, y + 6, z) + ')" d="' + ho(w) + '" fill="' + dk + '" stroke="' + INK + '" stroke-width=".7"/>'; }
+    o += '</g>';
+    if (q.fin) o += '<g data-p="fin">' + at(x + w / 2, y + FINY[q.top], q.top === 4 ? z + d / 2 : z, finArt(q.fin, dp)) + '</g>';
+    if (q.cap) o += cap(x + 3, z + 2) + cap(x + w - 3, z + 2);
+    return o;
+  }
+  // sarokoszlopok egy tömb három látható élén
+  function corners(q, g, t) {
+    if (!q.cor) return ''; var H = t.nr * g.s, p = pal[q.dc], w = 3.6, o = '', y;
+    if (q.cor === 4) { for (y = 0; y < H - 2; y += 11) { var h = Math.min(11, H - y), k = (y / 11) % 2 ? 4.6 : 6.6; o += '<rect x="' + -k + '" y="' + f(-y - h) + '" width="' + 2 * k + '" height="' + f(h) + '" fill="' + ((y / 11) % 2 ? p.gl : p.g) + '" ' + st + '/>'; } }
+    else {
+      o = '<rect x="' + -w + '" y="' + -H + '" width="' + 2 * w + '" height="' + H + '" fill="' + p.g + '" ' + st + '/>';
+      if (q.cor === 1) for (y = 5; y < H - 9; y += 7) o += '<path d="M' + -w + ' ' + -y + 'Q0 ' + (-y - 1) + ' ' + w + ' ' + (-y - 6) + 'V' + (-y - 3) + 'Q0 ' + (-y + 2) + ' ' + -w + ' ' + (-y + 3) + 'Z" fill="' + p.gl + '" stroke="' + INK + '" stroke-width=".6"/>';
+      if (q.cor === 2) o += '<path d="M-1.3 -4V' + (-H + 4) + 'M1.3 -4V' + (-H + 4) + '" stroke="' + INK + '" stroke-width=".8"/><path d="M-2.5 -4V' + (-H + 4) + '" stroke="' + p.gl + '" stroke-width="1.2"/>';
+      if (q.cor === 3) for (y = 7; y < H - 6; y += 6) o += '<path d="M0 ' + -y + 'Q-5 ' + (-y - 1) + ' -3.4 ' + (-y - 6) + 'Q1 ' + (-y - 6) + ' 0 ' + -y + 'ZM0 ' + -y + 'Q5 ' + (-y - 1) + ' 3.4 ' + (-y - 6) + 'Q-1 ' + (-y - 6) + ' 0 ' + -y + 'Z" fill="' + p.gl + '" stroke="' + INK + '" stroke-width=".6"/>';
+      o += '<path d="M-5 0H5V-4H-5ZM-5 ' + -H + 'H5V' + (-H + 4) + 'H-5Z" fill="' + p.gd + '" ' + st + '/>';
+    }
+    var W = t.nc * g.s, D = t.nd * g.s; return '<g data-p="cor">' + at(t.x + W, t.y, t.z + D, o) + at(t.x, t.y, t.z, o) + at(t.x + W, t.y, t.z, o) + '</g>';
+  }
+  function belt(q, g, t) {
+    if (!q.belt) return ''; var p = pal[q.dc], y = t.y + t.nr * g.s, W = t.nc * g.s, D = t.nd * g.s;
+    var art = function (L) {
+      var o = '', n, a;
+      if (q.belt === 1) { n = Math.round(L / 6); a = L / n; return '<rect width="' + L + '" height="5" fill="' + p.g + '" ' + st + '/>' + rep(n, function (i) { return '<path d="M' + f(i * a) + ' 5Q' + f(i * a + a * .5) + ' 4 ' + f((i + 1) * a) + ' 0" fill="none" ' + st + '/>'; }); }
+      if (q.belt === 2) { n = Math.round(L / 7); a = L / n; return '<rect width="' + L + '" height="2.4" fill="' + p.gl + '" ' + st + '/>' + rep(n, function (i) { return '<rect x="' + f(i * a + a * .2) + '" y="2.4" width="' + f(a * .6) + '" height="4.4" fill="' + p.g + '" ' + st + '/>'; }); }
+      n = Math.max(1, Math.round(L / 22)); a = L / n; return rep(n, function (i) { var x = i * a; return '<path d="M' + f(x + 1) + ' 1Q' + f(x + a / 2) + ' 19 ' + f(x + a - 1) + ' 1Q' + f(x + a / 2) + ' 9 ' + f(x + 1) + ' 1Z" fill="' + p.g + '" ' + st + '/><circle cx="' + f(x + a / 2) + '" cy="8" r="2.4" fill="' + p.gl + '" ' + st + '/>'; }) + rep(n + 1, function (i) { return '<circle cx="' + f(i * a) + '" cy="2" r="2.2" fill="' + p.gl + '" ' + st + '/>'; });
+    };
+    return '<g data-p="belt"><g transform="' + skew(t.x + W, y, t.z) + '">' + art(D) + '</g><g transform="translate(' + pt(t.x, y, t.z) + ')">' + art(W) + '</g></g>';
   }
   function niche(q, g) {
-    var s = g.s, w = g.dc * s, h = g.nr * s, z = g.up ? g.uz : 0, y = g.up ? g.y1 + 5 + Math.floor((g.up - g.nr) / 2) * s : g.b + (g.r0 + g.dr + 1) * s, x = g.W / 2 - w / 2;
-    if (!g.up && g.lo - g.r0 - g.dr - g.nr < 1) y -= s;
-    var r = Math.min(h * .5, w / 2), i = 2.5;
-    return '<g data-p="ni" transform="translate(' + pt(x, y, z) + ')"><rect x=".6" y="' + f(-h + .6) + '" width="' + f(w - 1.2) + '" height="' + f(h - 1.2) + '" fill="' + pal[q.c].gl + '" ' + st + '/><path d="M' + i + ' -' + i + 'V' + f(-h + r + i) + 'A' + f(w / 2 - i) + ' ' + f(r) + ' 0 0 1 ' + f(w - i) + ' ' + f(-h + r + i) + 'V-' + i + 'Z" fill="#2B211B" ' + st + '/><g transform="translate(' + f(w / 2) + ' -' + i + ')"><path d="M-7 0Q-9 -9 -5 -11H5Q9 -9 7 0Z" fill="#B0102A" ' + st + '/><path d="M-6 -11H6M0 -11V-13.5M8 -8Q13 -8 12 -3" fill="none" ' + st + ' /></g></g>';
+    var n = g.n, w = n.w, h = n.h, i = 2.5, r = Math.min(h * .5, w / 2), p = pal[q.dc], o = '<g data-p="ni" transform="translate(' + pt(n.x, n.y, n.z) + ')"><rect x=".6" y="' + f(-h + .6) + '" width="' + f(w - 1.2) + '" height="' + f(h - 1.2) + '" fill="' + (q.ni === 2 ? '#34302D' : pal[q.c].gl) + '" ' + st + '/>';
+    if (q.ni === 1) o += '<path d="M' + i + ' -' + i + 'V' + f(-h + r + i) + 'A' + f(w / 2 - i) + ' ' + f(r) + ' 0 0 1 ' + f(w - i) + ' ' + f(-h + r + i) + 'V-' + i + 'Z" fill="#2B211B" ' + st + '/><g transform="translate(' + f(w / 2) + ' -' + i + ')"><path d="M-7 0Q-9 -9 -5 -11H5Q9 -9 7 0Z" fill="#B0102A" ' + st + '/><path d="M-6 -11H6M0 -11V-13.5M8 -8Q13 -8 12 -3" fill="none" ' + st + ' /></g>';
+    else if (q.ni === 2) o += '<rect x="3" y="' + f(-h + 3) + '" width="' + f(w - 6) + '" height="' + f(h - 6) + '" fill="#57514C" ' + st + '/><g transform="translate(' + f(w / 2) + ' ' + f(-h / 2 + 3) + ')"><path d="M-10 3Q-11 -6 0 -6Q11 -6 10 3Z" fill="#C98A4E" ' + st + '/><path d="M-4 -4L-6 0M1 -5L-1 0M6 -4L4 0" fill="none" ' + st + '/></g><path d="M' + f(w * .3) + ' ' + f(-h + 6.4) + 'H' + f(w * .7) + '" stroke="#E5A53A" stroke-width="2" stroke-linecap="round"/>';
+    else {
+      var R = Math.min(w, h) / 2; o += '<rect x="3.5" y="' + f(-h + 3.5) + '" width="' + f(w - 7) + '" height="' + f(h - 7) + '" fill="' + pal[q.c].gd + '" ' + st + '/><g transform="translate(' + f(w / 2) + ' ' + f(-h / 2) + ')">';
+      o += q.ni === 3 ? sun(p, R - 5) : q.ni === 4 ? '<g transform="scale(' + f(R / 15) + ') translate(0 12)">' + shield(p) + '</g>' : '<g transform="scale(' + f(R / 54) + ') translate(-50 -50)" style="' + vars(q.dc) + '">' + MOT[17][1].replace(/var\(--p[13]\)/g, 'var(--gl)').replace(/var\(--p2\)/g, 'var(--g)') + '</g>';
+      o += '</g>';
+    }
+    return o + '</g>';
   }
   var CAT = '<g pointer-events="none" transform="translate(TX) scale(.52)"><path d="M10 0C2 -30 24 -52 48 -44C66 -52 82 -38 76 -18C74 -6 66 0 58 0Z" fill="#2F5D50"/><path d="M4 -2C-4 -36 22 -58 44 -48L45 -62L55 -53L67 -60L69 -44C76 -32 70 -18 56 -18C46 -18 40 -26 42 -34M4 -2C14 4 48 3 58 -4C64 -10 56 -16 46 -12C36 -9 24 -8 18 -14M50 -38C52 -36 55 -36 57 -38M61 -38C63 -36 65 -37 66 -39" fill="none" stroke="CK" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>';
   function draw(q, g, lit, mini) {
@@ -166,48 +265,64 @@
       if (lit) o += '<ellipse cx="' + f(g.W / 2) + '" cy="-' + f(g.b + g.s * 1.5) + '" rx="' + f(g.W * .95) + '" ry="' + f(g.H * .62) + '" fill="url(#ke-glow)" opacity=".6"/>';
     }
     // kémény a falnál
-    var cx = g.cx, bot = -g.D * KY; o += '<path d="M' + f(cx) + ' ' + f(bot) + 'V' + (mini ? f(-g.H - 6) : -700) + 'H' + f(cx + 26) + 'V' + f(bot) + 'Z" fill="' + (lit ? '#8E4A2E' : '#D9734A') + '" ' + st + '/>';
-    for (var y = 24; y < (mini ? g.H : 640); y += 26) o += '<path d="M' + f(cx + (y % 52 < 26 ? 3 : 11)) + ' ' + f(bot - y) + 'h12" stroke="' + INK + '" stroke-width=".9" opacity=".6"/>';
-    if (q.bl) o += '';
+    var cx = g.cx, bot = -g.D * KY; o += '<path d="M' + f(cx) + ' ' + f(bot) + 'V' + (mini ? f(-g.T - 6) : -700) + 'H' + f(cx + 26) + 'V' + f(bot) + 'Z" fill="' + (lit ? '#8E4A2E' : '#D9734A') + '" ' + st + '/>';
+    for (var y = 24; y < (mini ? g.T : 640); y += 26) o += '<path d="M' + f(cx + (y % 52 < 26 ? 3 : 11)) + ' ' + f(bot - y) + 'h12" stroke="' + INK + '" stroke-width=".9" opacity=".6"/>';
     o += base(q, g);
-    if (q.bl) o += '<g>' + box(q, 'e', '', -g.bw, g.b, 0, g.bc, g.br, q.d, s, 0) + slabTop(-g.bw, g) + '</g>';
-    o += box(q, 'a', 'b', 0, g.b, 0, q.w, g.lo, q.d, s, 0);
-    if (g.up) o += slab(-2.5, g.y1, -2.5, g.W + 5, 5, g.D + 5, pal[q.c].gd) + box(q, 'c', 'd', g.ux, g.y1 + 5, g.uz, g.uw, g.up, g.ud, s, g.lo);
+    if (q.bl) o += '<g>' + box(q, 'e', '', g.xl, g.b, 0, g.bl, g.br, q.d, s, 0) + slabTop(g.xl, -g.xl, g) + '</g>';
+    var rows = 0; g.t.forEach(function (t, i) {
+      if (i) { var u = g.t[i - 1]; o += slab(u.x - 2.5, t.y - 5, u.z - 2.5, u.nc * s + 5, 5, u.nd * s + 5, pal[q.c].gd); }
+      o += box(q, t.k[0], t.k[1], t.x, t.y, t.z, t.nc, t.nr, t.nd, s, rows) + belt(q, g, t) + corners(q, g, t); rows += t.nr;
+    });
     // füstcső a kéménybe
-    var sx = g.up ? g.ux + g.uw * s : g.W, py = g.y2 - s * .55, z = g.D / 2, a = pt(sx, py, z).split(' ');
+    var sx = g.l.x + g.l.nc * s, py = g.y2 - Math.max(12, s * .55), z = g.l.z + g.l.nd * s / 2, a = pt(sx, py, z).split(' ');
     o += '<path d="M' + a[0] + ' ' + f(+a[1] - 6) + 'H' + f(cx + 2) + 'v12H' + a[0] + 'Z" fill="#57514C" ' + st + '/><ellipse cx="' + a[0] + '" cy="' + a[1] + '" rx="4" ry="9" fill="#34302D" ' + st + '/><path d="M' + f(cx) + ' ' + f(+a[1] - 9) + 'v18" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>';
     o += crown(q, g) + door(q, g, lit); if (q.ni && g.nok) o += niche(q, g);
-    if (q.br) o += '<g>' + box(q, 'f', 'g', g.W, g.b, 0, g.bc, g.br, q.d, s, 0) + slabTop(g.W, g) + '</g>';
+    if (q.br) o += '<g>' + box(q, 'f', 'g', g.W, g.b, 0, g.brc, g.br, q.d, s, 0) + slabTop(g.W, g.brc * s, g) + '</g>';
     var by = g.b + g.br * s + 4;
-    if (!mini) o += CAT.replace('CK', ck).replace('TX', q.br ? pt(g.W + g.bw / 2 - 19, by, g.D * .3) : q.bl ? pt(-g.bw / 2 - 21, by, g.D * .3) : f(g.W + 9) + ' 3');
+    if (!mini) o += CAT.replace('CK', ck).replace('TX', q.br ? pt((g.W + g.xr) / 2 - 19, by, g.D * .3) : q.bl ? pt(g.xl / 2 - 21, by, g.D * .3) : q.up === 2 && g.l !== g.t[0] && g.W - g.l.nc * s > 36 ? pt((g.W + g.l.nc * s) / 2 - 17, g.l.y, g.D * .3) : f(g.W + 9) + ' 3');
     return o;
   }
-  function slabTop(x, g) { return '<g data-p="bench">' + slab(x - (x < 0 ? 2 : 0), g.b + g.br * g.s, -2, g.bw + 2, 4, g.D + 2, '#C9955A') + '</g>'; }
+  function slabTop(x, w, g) { return '<g data-p="bench">' + slab(x - (x < 0 ? 2 : 0), g.b + g.br * g.s, -2, w + 2, 4, g.D + 2, '#C9955A') + '</g>'; }
 
   /* ---------- színpad: nézet, méretvonalak ---------- */
-  var q, g, lit = false, vb = null, raf = 0, hist = [], tab = 'stilus', paint = false, brush = [5, 1], drag = null;
+  var q, g, lit = false, vb = null, raf = 0, hist = [], tab = 'stilus', mode = 0, paint = false, grp = { reszek: 'up', disz: 'cor' }, brush = [5, 1], drag = null, Z = 1, C = null, pts = {}, pinch = null, tapT = 0;
   function fit() {
-    var r = stage.getBoundingClientRect(), pw = r.width, ph = r.height, big = pw > 700, L = big ? 110 : 58, R = big ? 50 : 10, T = big ? 96 : 60, B = big ? 84 : 52;
-    var w = g.cx + 26 - g.xl, h = Math.max(150, g.H + (g.up ? g.uz + g.ud * g.s : g.D) * KY + 2), u = Math.max(w / (pw - L - R), h / (ph - T - B));
-    var x0 = (g.xl + g.cx + 26) / 2 - (pw + L - R) / 2 * u;
+    var r = stage.getBoundingClientRect(), pw = r.width, ph = r.height, big = pw > 700, L = big ? 84 : 42, R = big ? 24 : 0, T = big ? 28 : 34, B = big ? 64 : 42, e = g.cx + (big ? 26 : 13);
+    var w = e - g.xl, h = Math.max(130, g.T + 2), u = Math.max(w / (pw - L - R), h / (ph - T - B));
+    var x0 = (g.xl + e) / 2 - (pw + L - R) / 2 * u;
     return { v: [x0, -(ph - B) * u, pw * u, ph * u], u: u };
+  }
+  // nagyítás: Z-szeres, C a nézet közepe centiméterben, mindig a teljes képen belül
+  function view(v) {
+    var w = v[2] / Z, h = v[3] / Z; if (Z <= 1.01 || !C) return v;
+    C = [clamp(C[0], v[0] + w / 2, v[0] + v[2] - w / 2), clamp(C[1], v[1] + h / 2, v[1] + v[3] - h / 2)];
+    return [C[0] - w / 2, C[1] - h / 2, w, h];
+  }
+  function setVB(v) { vb = v; S.setAttribute('viewBox', v.map(f).join(' ')); }
+  function zoomUI() { K.classList.toggle('zoomed', Z > 1.01); $('[data-a="zo"]').disabled = Z <= 1.01; $('[data-a="zi"]').disabled = Z >= 5.99; }
+  function zoomAt(z, px, py, soft) { // a (px, py) képpont alatti hely a helyén marad
+    var r = stage.getBoundingClientRect(), v = fit().v; if (!vb) vb = v; var x = vb[0] + px / r.width * vb[2], y = vb[1] + py / r.height * vb[3];
+    Z = clamp(z, 1, 6); if (Z < 1.02) Z = 1; var w = v[2] / Z, h = v[3] / Z; C = [x - px / r.width * w + w / 2, y - py / r.height * h + h / 2];
+    zoomUI(); if (soft) glide(view(v)); else { cancelAnimationFrame(raf); setVB(view(v)); }
+  }
+  function glide(b) {
+    cancelAnimationFrame(raf); var a = vb, t0 = performance.now(); if (!a || calm) return setVB(b);
+    raf = requestAnimationFrame(function go(n) { var k = clamp((n - t0) / 320, 0, 1), e = 1 - Math.pow(1 - k, 3); setVB(a.map(function (v, i) { return v + (b[i] - v) * e; })); if (k < 1) raf = requestAnimationFrame(go); });
   }
   // a fogantyúk és a rétegek megmaradnak, hogy húzás közben ne tűnjön el az ujj alatti elem
   S.innerHTML = '<g class="ke-body"></g><g class="ke-dm"></g>' + [['w', 0, 'Húzd: szélesség'], ['h', 90, 'Húzd: magasság']].map(function (a) { return '<g class="ke-kn" data-d="' + a[0] + '"><title>' + a[2] + '</title><circle r="24" fill="transparent"/><circle r="13" class="ke-kc"/><path transform="rotate(' + a[1] + ')" d="M-3 -4L-7 0L-3 4M3 -4L7 0L3 4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>'; }).join('');
   function knob(d, x, y, u) { $('.ke-kn[data-d="' + d + '"]').setAttribute('transform', 'translate(' + f(x) + ' ' + f(y) + ') scale(' + Math.round(u * 1e4) / 1e4 + ')'); }
   function dims(u) {
     var x = g.xl - 26 * u, y = 26 * u, fs = 13 * u, W = g.W; knob('w', W, y, u); knob('h', x, -g.H, u);
-    return '<g class="ke-dim" stroke-width="' + f(1.2 * u) + '"><path d="M0 ' + f(y) + 'H' + f(W) + 'M0 ' + f(y - 5 * u) + 'v' + f(10 * u) + 'M' + f(x) + ' 0V' + f(-g.H) + 'M' + f(x - 5 * u) + ' 0h' + f(10 * u) + '"/><text x="' + f(W / 2) + '" y="' + f(y + 17 * u) + '" font-size="' + f(fs) + '" text-anchor="middle">' + W + ' cm</text><text transform="translate(' + f(x - 8 * u) + ' ' + f(-g.H / 2) + ') rotate(-90)" font-size="' + f(fs) + '" text-anchor="middle">' + Math.round(g.H) + ' cm</text></g>';
+    return '<g class="ke-dim" stroke-width="' + f(1.2 * u) + '"><path d="M0 ' + f(y) + 'H' + f(W) + 'M0 ' + f(y - 5 * u) + 'v' + f(10 * u) + 'M' + f(x) + ' 0V' + f(-g.H) + 'M' + f(x - 5 * u) + ' 0h' + f(10 * u) + '"/><text x="' + f(W / 2) + '" y="' + f(y + 4.5 * u) + '" class="ke-wl" stroke-width="' + f(8 * u) + '" font-size="' + f(fs) + '" text-anchor="middle">' + W + ' cm</text><text transform="translate(' + f(x - 8 * u) + ' ' + f(-g.H / 2) + ') rotate(-90)" font-size="' + f(fs) + '" text-anchor="middle">' + Math.round(g.H) + ' cm</text></g>';
   }
   function render(anim) {
     g = geo(q); var t = fit();
     S.setAttribute('style', vars(q.c)); S.classList.toggle('grow', !!anim && !calm);
     $('.ke-body').innerHTML = draw(q, g, lit); $('.ke-dm').innerHTML = dims(t.u);
     S.setAttribute('aria-label', 'A te kályhád: ' + sum());
-    cancelAnimationFrame(raf); var a = vb, b = t.v, t0 = performance.now();
-    if (!a || calm) { vb = b; S.setAttribute('viewBox', b.map(f).join(' ')); }
-    else raf = requestAnimationFrame(function go(n) { var k = clamp((n - t0) / 320, 0, 1), e = 1 - Math.pow(1 - k, 3); vb = a.map(function (v, i) { return v + (b[i] - v) * e; }); S.setAttribute('viewBox', vb.map(f).join(' ')); if (k < 1) raf = requestAnimationFrame(go); });
-    K.classList.toggle('lit', lit); K.classList.toggle('paint', paint && (tab === 'csempe' || tab === 'szin'));
+    glide(view(t.v)); zoomUI();
+    K.classList.toggle('paint', paint && (tab === 'csempe' || tab === 'szin'));
     $('.ke-sum').textContent = g.W + ' × ' + g.D + ' × ' + Math.round(g.H) + ' cm' + (q.bl || q.br ? ' + padka' : '') + ' · kb. ' + count(q, g) + ' csempe';
     $('[data-a="undo"]').disabled = !hist.length;
   }
@@ -215,34 +330,44 @@
 
   /* ---------- mentés a címbe és a böngészőbe ---------- */
   function enc() { return KEYS.map(function (k) { return q[k].toString(36); }).join('') + Object.keys(q.o).map(function (k) { var o = q.o[k], p = k.slice(1).split('.'); return k[0] + (+p[0]).toString(36) + (+p[1]).toString(36) + (o[0] === null ? '_' : o[0].toString(36)) + (o[1] === null ? '_' : o[1].toString(36)); }).join(''); }
-  var MAX = { s: 2, up: 1, bl: 1, br: 1, ni: 1, m: 7, c: 11, base: 2, door: 2, top: 3, pat: 2, m2: 7, c2: 11 };
-  function dec(t) {
-    if (!t || !/^[0-9a-z_]{16,}$/.test(t)) return null;
-    var o = mk(KEYS.map(function (k, i) { return parseInt(t[i], 36); }));
-    for (var k in MAX) if (!(o[k] >= 0 && o[k] <= MAX[k])) return null;
-    if (!(o.w >= 0 && o.d >= 0 && o.h >= 0)) return null;
-    for (var i = 16; i + 5 <= t.length; i += 5) { if (!/[a-g]/.test(t[i])) return null; var m = t[i + 3] === '_' ? null : parseInt(t[i + 3], 36), c = t[i + 4] === '_' ? null : parseInt(t[i + 4], 36); if ((m === null || m <= 7) && (c === null || c <= 11)) o.o[t[i] + parseInt(t[i + 1], 36) + '.' + parseInt(t[i + 2], 36)] = [m, c]; }
+  var MAX = { s: 2, up: 4, bl: 2, br: 2, ni: 5, m: 17, c: 23, base: 4, door: 4, top: 6, pat: 7, m2: 17, c2: 23, cor: 4, cap: 5, fin: 5, belt: 3, dc: 23, ds: 4 };
+  function dec(t, old) {
+    var ks = old ? V1 : KEYS, L = ks.length; if (!t || !/^[0-9a-z_]+$/.test(t) || t.length < L) return null;
+    var o = mk({}); for (var i = 0; i < L; i++) { o[ks[i]] = parseInt(t[i], 36); if (!(o[ks[i]] >= 0)) return null; } if (old) { o.dc = Math.min(23, o.c); o.ds = 1; }
+    for (var k in MAX) if (o[k] > MAX[k]) return null;
+    for (i = L; i + 5 <= t.length; i += 5) { if (!/[a-i]/.test(t[i])) return null; var m = t[i + 3] === '_' ? null : parseInt(t[i + 3], 36), c = t[i + 4] === '_' ? null : parseInt(t[i + 4], 36); if ((m === null || m <= 17) && (c === null || c <= 23)) o.o[t[i] + parseInt(t[i + 1], 36) + '.' + parseInt(t[i + 2], 36)] = [m, c]; }
     return norm(o);
   }
-  function keep() { var t = enc(); try { localStorage.setItem('parazslo-kalyha', t); } catch (e) { } try { history.replaceState(null, '', '#k=' + t); } catch (e) { } }
+  function fromHash() { var h = location.hash.match(/^#k(2?)=(.+)$/); return h && dec(h[2], !h[1]); }
+  function keep() { var t = enc(); try { localStorage.setItem('parazslo-kalyha2', t); } catch (e) { } try { history.replaceState(null, '', '#k2=' + t); } catch (e) { } }
   function push() { hist.push(JSON.stringify(q)); if (hist.length > 60) hist.shift(); }
   function change(fn, anim) { push(); fn(); norm(q); render(anim); panel(); keep(); }
 
   /* ---------- kezelőpanel ---------- */
   var P = $('.ke-panel');
   function mini(p, z) {
-    p = norm(copy(p)); var h = geo(p), w = h.cx + 26 - h.xl, v = [h.xl - 8, -h.H - 12, w + 14, h.H + 20], m = h.W * .5;
-    if (z === 'top') v = [-8, -h.H - h.D * KY - 3, h.W + h.D * KX + 14, h.W + h.D * KX + 14];
-    if (z === 'base') v = [-10, 6 - h.W - h.D * KX - 6, h.W + h.D * KX + 18, h.W + h.D * KX + 18];
-    if (z === 'door') { var dw = h.dc * h.s, dh = h.dr * h.s, e = Math.max(dw, dh) + 14; v = [m - e / 2, -(h.b + h.r0 * h.s + dh / 2) - e / 2, e, e]; }
+    p = norm(copy(p)); var h = geo(p), w = h.cx + 26 - h.xl, v = [h.xl - 8, -h.T - 6, w + 14, h.T + 14], m = h.W * .5, a = h.W + h.D * KX + 14;
+    var cy = h.y2 + CAPY[p.top];
+    if (z === 'cap') v = [h.W - 28, -cy - 28, 50, 50]; if (z === 'fin') v = [m - 28, -h.y2 - FINY[p.top] - 32, 56, 56]; if (z === 'belt') v = [h.W - 52, -h.y2 - 16, 60, 60];
+    if (z === 'top') v = [-8, -Math.max(h.T, h.y2 + 40) - 3, a, a];
+    if (z === 'ds') v = [m - 38, -h.b - h.s - 66, 76, 76];
+    if (z === 'base') v = [-10, 6 - a + 8, a + 4, a + 4];
+    if (z === 'cor') v = [h.W - 34, -h.b - 58, 60, 60];
+    if (z === 'ni') { var ne = Math.max(h.n.w, h.n.h) + 14; v = [h.n.x + h.n.w / 2 - ne / 2, -h.n.y - h.n.h / 2 - ne / 2, ne, ne]; }
+    if (z === 'door') { var dw = h.dw, dh = h.dh, e = Math.max(dw, dh) + 14; v = [m - e / 2, -(h.b + h.r0 * h.s + dh / 2) - e / 2, e, e]; }
     return '<svg viewBox="' + v.map(f).join(' ') + '" style="' + vars(p.c) + '" aria-hidden="true">' + draw(p, h, false, true).replace(/ data-[pk]="[^"]*"/g, '') + '</svg>';
   }
   function chip(attr, on, img, t, dis) { return '<button type="button" class="ke-ch" ' + attr + ' aria-pressed="' + !!on + '"' + (dis ? ' disabled' : '') + '><span class="ke-im">' + img + '</span><span class="ke-t">' + t + '</span></button>'; }
   function seg(attr, items, val) { return '<div class="ke-seg" role="group">' + items.map(function (t, i) { return '<button type="button" ' + attr + '="' + i + '" aria-pressed="' + (i === val) + '">' + t + '</button>'; }).join('') + '</div>'; }
   var styHTML = '';
-  function part(k, v) { var p = copy(q); p.bl = p.br = p.up = p.ni = 0; p.h = 0; p.w = p.s === 0 ? 5 : p.s === 1 ? 4 : 3; p.d = 0; p.o = {}; p[k] = v; return mini(p, k); }
+  function part(k, v) {
+    var p = copy(q); p.bl = p.br = p.up = 0; if (k !== 'ni') p.ni = 0; p.o = {}; p.h = 0; p.d = 0; p.w = p.s === 0 ? 5 : p.s === 1 ? 4 : 3;
+    if (k === 'top') p.cap = p.fin = 0; if (k === 'cap') p.fin = 0;
+    if (k === 'up') { p.w += 1; p.h = Math.round(154 / SZ[p.s]); } if (k === 'ni') p.h = Math.round(176 / SZ[p.s]);
+    if (k === 'bench') { p.bl = BEN[v][0]; p.br = BEN[v][1]; } else p[k] = v; return mini(p, k);
+  }
   function panel() {
-    var fresh = P.dataset.tab !== tab, h = '', l = lim(q), sx = P.dataset.tab === tab && P.firstChild ? P.querySelector('.ke-rail') && P.querySelector('.ke-rail').scrollLeft : 0, foc = document.activeElement && P.contains(document.activeElement) ? document.activeElement.getAttribute('data-f') : null;
+    var key = tab + mode + (grp[tab] || ''), fresh = P.dataset.key !== key, h = '', l = lim(q), sx = !fresh && P.firstChild ? P.querySelector('.ke-rail') && P.querySelector('.ke-rail').scrollLeft : 0, foc = document.activeElement && P.contains(document.activeElement) ? document.activeElement.getAttribute('data-f') : null;
     if (tab === 'stilus') { styHTML = styHTML || STY.map(function (s) { return mini(s[1]); }); h = '<div class="ke-rail">' + STY.map(function (s, i) { return chip('data-sty="' + i + '" data-f="s' + i + '"', false, styHTML[i], s[0]); }).join('') + '</div>'; }
     if (tab === 'meret') {
       h = '<div class="ke-size">' + [['w', 'Szélesség', g.W], ['d', 'Mélység', g.D], ['h', 'Magasság', Math.round(g.H)]].map(function (a) {
@@ -250,37 +375,42 @@
       }).join('') + '<div class="ke-st"><span>Csempe</span>' + seg('data-s', ['16 cm', '22 cm', '30 cm'], q.s) + '</div></div>';
     }
     if (tab === 'csempe' || tab === 'szin') {
-      h = seg('data-paint', ['Egész kályha', 'Csempénként'], paint ? 1 : 0) + '<div class="ke-rail">';
-      if (tab === 'csempe') h += MOT.map(function (m, i) { return chip('data-m="' + i + '" data-f="m' + i + '"', paint ? brush[0] === i : q.m === i, '<svg viewBox="-2 -2 104 104" style="' + vars(q.c) + '" aria-hidden="true"><use href="#ke-m' + i + '" width="100" height="100"/></svg>', m[0]); }).join('');
-      else h += COL.map(function (c, i) { return chip('data-c="' + i + '" data-f="c' + i + '"', paint ? brush[1] === i : q.c === i, '<svg viewBox="-2 -2 104 104" style="' + vars(i) + '" aria-hidden="true"><use href="#ke-m' + (paint ? 0 : q.m) + '" width="100" height="100"/></svg>', c[0]); }).join('');
+      var cs = tab === 'csempe', ms = cs ? [0, 1, 3] : [0, 1, 2, 3]; h = seg('data-mode', ms.map(function (i) { return ['Alap', 'Kísérő', 'Díszek', 'Egyenként'][i]; }), ms.indexOf(mode)) + '<div class="ke-rail">';
+      if (cs && mode === 1) h += PATN.map(function (n, i) { return chip('data-pat="' + i + '" data-f="p' + i + '"', q.pat === i, '<svg viewBox="0 0 60 60" aria-hidden="true">' + rep(5, function (r) { return rep(5, function (c) { return '<rect x="' + c * 12 + '" y="' + (48 - r * 12) + '" width="11" height="11" fill="' + (alt(i, r, c, 5, 5) ? '#B0102A' : '#D8CFC0') + '"/>'; }); }) + '</svg>', n); }).join('') + '<i class="ke-sep"></i>';
+      if (tab === 'csempe') h += MOT.map(function (m, i) { return chip('data-m="' + i + '" data-f="m' + i + '"', paint ? brush[0] === i : mode === 1 ? q.pat && q.m2 === i : q.m === i, '<svg viewBox="-2 -2 104 104" style="' + vars(mode === 1 ? q.c2 : q.c) + '" aria-hidden="true"><use href="#ke-m' + i + '" width="100" height="100"/></svg>', m[0]); }).join('');
+      else h += COL.map(function (c, i) { return '<button type="button" class="ke-ch ke-sw" title="' + c[0] + '" aria-label="' + c[0] + '" data-c="' + i + '" data-f="c' + i + '" aria-pressed="' + (paint ? brush[1] === i : mode === 1 ? !!q.pat && q.c2 === i : mode === 2 ? q.dc === i : q.c === i) + '"><span class="ke-im"><svg viewBox="-2 -2 104 104" style="' + vars(i) + '" aria-hidden="true"><use href="#ke-m0" width="100" height="100"/></svg></span></button>'; }).join('');
       h += '</div>';
     }
-    if (tab === 'reszek') {
-      var gr = function (t, k, list) { return '<div class="ke-gr" data-g="' + k + '"><p>' + t + '</p><div>' + list.map(function (b, i) { return chip('data-r="' + k + '" data-v="' + i + '" data-f="' + k + i + '"', q[k] === i, part(k, i), b[0]); }).join('') + '</div></div>'; };
-      h = '<div class="ke-rail">' + '<div class="ke-gr" data-g="x"><p>Hozzáadás</p><div>' + X.map(function (x) { var off = x[0] === 'ni' && !g.nok && !q.ni; return chip('data-x="' + x[0] + '" data-f="' + x[0] + '"', q[x[0]], q[x[0]] ? '<b class="ke-pm">✓</b>' : '<b class="ke-pm">+</b>', x[1], off); }).join('') + '</div></div>' + gr('Tető', 'top', TOP) + gr('Ajtó', 'door', DOOR) + gr('Alap', 'base', BASE) + '</div>';
+    if (tab === 'reszek' || tab === 'disz') {
+      var list = tab === 'reszek' ? PARTS : DECO, G = list.filter(function (x) { return x[0] === grp[tab]; })[0], cur = G[0] === 'bench' ? benchOf(q) : q[G[0]];
+      h = '<div class="ke-sub">' + list.map(function (x) { return '<button type="button" data-g="' + x[0] + '" data-f="g' + x[0] + '" aria-pressed="' + (x === G) + '">' + x[1] + '</button>'; }).join('') + '</div><div class="ke-rail">' + G[2].map(function (n, i) { return chip('data-r="' + G[0] + '" data-v="' + i + '" data-f="' + G[0] + i + '"', cur === i, part(G[0], i), n); }).join('') + '</div>';
     }
-    P.innerHTML = h; P.dataset.tab = tab; var ra = $('.ke-rail', P); if (ra) { ra.scrollLeft = sx || 0; var on = fresh && tab !== 'reszek' && $('[aria-pressed="true"]', ra); if (on) ra.scrollLeft = on.offsetLeft - ra.clientWidth / 2 + on.offsetWidth / 2; }
+    P.innerHTML = h; P.dataset.tab = tab; P.dataset.key = key; var ra = $('.ke-rail', P); if (ra) { ra.scrollLeft = sx || 0; var on = fresh && !(tab === 'csempe' && mode === 1) && $('[aria-pressed="true"]', ra); if (on) ra.scrollLeft = on.offsetLeft - ra.clientWidth / 2 + on.offsetWidth / 2; }
     if (foc) { var e = P.querySelector('[data-f="' + foc + '"]'); if (e) e.focus({ preventScroll: true }); }
     $$('.ke-tabs button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === tab); });
     hint();
   }
-  function hint() { $('.ke-hint').textContent = paint && tab === 'csempe' ? 'Válassz mintát, aztán húzd az ujjad a csempéken.' : paint && tab === 'szin' ? 'Válassz színt, aztán húzd az ujjad a csempéken.' : ''; }
-  function open(t, grp) {
-    tab = t; if (t !== 'csempe' && t !== 'szin') paint = false; panel(); K.classList.toggle('paint', paint);
-    if (grp) { var e = $('[data-g="' + grp + '"]', P), r = $('.ke-rail', P); if (e && r) { r.scrollTo({ left: e.offsetLeft - 16, behavior: calm ? 'auto' : 'smooth' }); e.classList.add('ping'); } }
-  }
+  function hint() { $('.ke-hint').textContent = !paint ? '' : tab === 'csempe' ? 'Válassz mintát, aztán húzd az ujjad a csempéken.' : tab === 'szin' ? 'Válassz színt, aztán húzd az ujjad a csempéken.' : ''; }
+  function setMode(m) { mode = m; paint = m === 3 && (tab === 'csempe' || tab === 'szin'); K.classList.toggle('paint', paint); }
+  function open(t, g1) { tab = t; if (g1) grp[t] = g1; setMode(t === 'csempe' && mode === 2 || t !== 'csempe' && t !== 'szin' ? 0 : mode); panel(); }
   var toastT = 0; function toast(t) { var e = $('.ke-toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { e.classList.remove('on'); }, 2600); }
 
   P.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return; var d = b.dataset;
-    if (d.sty) return change(function () { q = copy(STY[+d.sty][1]); }, true);
+    if (d.sty) return change(function () { q = copy(STY[+d.sty][1]); Z = 1; C = null; }, true);
     if (d.n) return change(function () { q[d.n] += +d.v; });
     if (d.s) { if (+d.s === q.s) return; return change(function () { var a = SZ[q.s], n = SZ[+d.s]; ['w', 'd', 'h'].forEach(function (k) { q[k] = Math.round(q[k] * a / n); }); q.s = +d.s; q.o = {}; }, true); }
-    if (d.paint) { paint = d.paint === '1'; panel(); K.classList.toggle('paint', paint); return; }
-    if (d.m) { if (paint) { brush[0] = +d.m; return panel(); } return change(function () { q.m = +d.m; q.pat = 0; wipe(0); }); }
-    if (d.c) { if (paint) { brush[1] = +d.c; return panel(); } return change(function () { q.c = +d.c; if (q.pat) q.c2 = q.c; wipe(1); }); }
-    if (d.r) return change(function () { q[d.r] = +d.v; });
-    if (d.x) return change(function () { q[d.x] = q[d.x] ? 0 : 1; if (d.x === 'up' && q.up && q.h < 6) q.h = 6; });
+    if (d.mode) { setMode((tab === 'csempe' ? [0, 1, 3] : [0, 1, 2, 3])[+d.mode]); return panel(); }
+    if (d.g) { grp[tab] = d.g; return panel(); }
+    if (d.pat) return change(function () { q.pat = +d.pat; if (q.pat && q.m2 === q.m && q.c2 === q.c) q.m2 = q.m === 0 ? 3 : 0; });
+    if (d.m) { if (paint) { brush[0] = +d.m; return panel(); } return change(function () { if (mode === 1) { q.m2 = +d.m; if (!q.pat) q.pat = 1; } else q.m = +d.m; wipe(0); }); }
+    if (d.c) { if (paint) { brush[1] = +d.c; return panel(); } return change(function () { var n = +d.c; if (mode === 2) { q.dc = n; if (!(q.cor || q.cap || q.fin || q.belt || q.ni > 2 || q.base === 4)) toast('Díszt a Díszek fülön tehetsz rá.'); return; } if (mode === 1) { q.c2 = n; if (!q.pat) q.pat = 1; } else { if (q.c2 === q.c) q.c2 = n; if (q.dc === q.c) q.dc = n; q.c = n; } wipe(1); }); }
+    if (d.r) return change(function () {
+      var v = +d.v; if (d.r === 'bench') { q.bl = BEN[v][0]; q.br = BEN[v][1]; } else q[d.r] = v;
+      if (d.r === 'up' && v) q.h = Math.max(q.h, v === 4 ? Math.round(170 / SZ[q.s]) : Math.round(130 / SZ[q.s]));
+      if (d.r === 'ni' && v) { norm(q); while (!geo(q).nok && q.h < lim(q).h[1]) q.h++; if (!geo(q).nok) { q.ni = 0; toast('Ide most nem fér. Válassz magasabb kályhát.'); } }
+      if (d.r === 'cap' && v && q.dc === q.c) q.dc = q.c === 1 ? 0 : 1;
+    });
   });
   function wipe(i) { Object.keys(q.o).forEach(function (k) { q.o[k][i] = null; if (q.o[k][0] === null && q.o[k][1] === null) delete q.o[k]; }); }
   $('.ke-tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) open(b.dataset.tab); });
@@ -293,36 +423,54 @@
     o[i] = brush[i]; q.o[k] = o; drag.did = true;
     var c = o[1] === null ? q.c : o[1]; el.setAttribute('href', '#ke-m' + (o[0] === null ? el.getAttribute('href').slice(5) : o[0])); if (i) el.setAttribute('style', vars(c) + ';--gv:' + pal[c].g);
   }
+  // két ujj: nagyítás; egy ujj nagyított képen: mozgatás. A böngésző saját görgetését csak ilyenkor tiltjuk.
+  S.addEventListener('touchmove', function (e) { if (e.cancelable && (e.touches.length > 1 || Z > 1.01 || paint || (drag && (drag.t === 'w' || drag.t === 'h')))) e.preventDefault(); }, { passive: false });
+  function two() { var k = Object.keys(pts), r = stage.getBoundingClientRect(), a = pts[k[0]], b = pts[k[1]]; return { d: Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])), x: (a[0] + b[0]) / 2 - r.left, y: (a[1] + b[1]) / 2 - r.top }; }
   S.addEventListener('pointerdown', function (e) {
-    var kn = e.target.closest('.ke-kn');
+    pts[e.pointerId] = [e.clientX, e.clientY]; var n = Object.keys(pts).length;
+    if (n === 2) { if (drag && drag.did) { hist.push(drag.b); keep(); } drag = null; K.classList.remove('drag'); var t = two(); pinch = { d: t.d, z: Z, x: t.x, y: t.y }; try { S.setPointerCapture(e.pointerId); } catch (x) { } return; }
+    if (n > 2) return; var kn = e.target.closest('.ke-kn');
     if (kn) { e.preventDefault(); S.setPointerCapture(e.pointerId); drag = { t: kn.dataset.d, x: e.clientX, y: e.clientY, v: q[kn.dataset.d], u: vb[2] / stage.clientWidth, b: JSON.stringify(q) }; K.classList.add('drag'); return; }
-    drag = { t: 'tap', x: e.clientX, y: e.clientY, el: e.target, b: JSON.stringify(q) };
-    if (K.classList.contains('paint') && e.target.closest('[data-k]')) { e.preventDefault(); drag.t = 'dab'; try { S.setPointerCapture(e.pointerId); } catch (x) { } dab(e.target); }
+    drag = { t: 'tap', x: e.clientX, y: e.clientY, el: e.target, b: JSON.stringify(q), c: C && C.slice() };
+    if (paint && e.target.closest('[data-k]')) { e.preventDefault(); drag.t = 'dab'; try { S.setPointerCapture(e.pointerId); } catch (x) { } drag.wait = e.pointerType === 'touch' ? e.target : null; if (!drag.wait) dab(e.target); }
   });
+  stage.addEventListener('wheel', function (e) { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); var r = stage.getBoundingClientRect(); zoomAt(Z * Math.exp(-e.deltaY * .01), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
   S.addEventListener('pointermove', function (e) {
+    if (pts[e.pointerId]) pts[e.pointerId] = [e.clientX, e.clientY];
+    if (pinch) { if (Object.keys(pts).length < 2) return; var t = two(), r = stage.getBoundingClientRect(); vb = [vb[0] - (t.x - pinch.x) / r.width * vb[2], vb[1] - (t.y - pinch.y) / r.height * vb[3], vb[2], vb[3]]; pinch.x = t.x; pinch.y = t.y; return zoomAt(pinch.z * t.d / pinch.d, t.x, t.y); }
     if (!drag) return;
-    if (drag.t === 'dab') return dab(document.elementFromPoint(e.clientX, e.clientY));
+    if (drag.t === 'dab') { if (drag.wait) { if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return; var w0 = drag.wait; drag.wait = null; dab(w0); } return dab(document.elementFromPoint(e.clientX, e.clientY)); }
+    if (drag.t === 'tap' && Z > 1.01 && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 8) { drag.t = 'pan'; drag.c = [vb[0] + vb[2] / 2, vb[1] + vb[3] / 2]; drag.x = e.clientX; drag.y = e.clientY; cancelAnimationFrame(raf); try { S.setPointerCapture(e.pointerId); } catch (x) { } }
+    if (drag.t === 'pan') { var u = vb[2] / stage.clientWidth; C = [drag.c[0] - (e.clientX - drag.x) * u, drag.c[1] - (e.clientY - drag.y) * u]; return setVB(view(fit().v)); }
     if (drag.t === 'tap') return;
     var px = drag.t === 'w' ? e.clientX - drag.x : drag.y - e.clientY, l = lim(q)[drag.t], n = clamp(drag.v + Math.round(px * drag.u / SZ[q.s]), l[0], l[1]);
     if (n !== q[drag.t]) { q[drag.t] = n; drag.did = true; render(); if (tab === 'meret') panel(); }
   });
   function up(e) {
+    delete pts[e.pointerId]; if (pinch) { if (!Object.keys(pts).length) pinch = null; return; }
+    if (drag && drag.t === 'dab' && drag.wait && e.type === 'pointerup') dab(drag.wait);
     if (!drag) return; var d = drag; drag = null; K.classList.remove('drag');
     if (d.did) { hist.push(d.b); keep(); render(); return; }
     if (e.type !== 'pointerup' || d.t !== 'tap' || Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y) > 10) return;
+    var r = stage.getBoundingClientRect(), now = performance.now(); // dupla koppintás: közelebb, majd vissza
+    if (now - tapT < 320) { tapT = 0; return zoomAt(Z > 1.01 ? 1 : 2.6, e.clientX - r.left, e.clientY - r.top, true); } tapT = now;
     var p = d.el.closest('[data-p]'); if (!p) return; p = p.getAttribute('data-p');
-    if (p === 'tile') { if (tab !== 'csempe' && tab !== 'szin') open('csempe'); } else open('reszek', p === 'bench' || p === 'ni' ? 'x' : p);
+    if (p === 'tile') { if (tab !== 'csempe' && tab !== 'szin') open('csempe'); } else open(/^(cor|cap|fin|belt|ni)$/.test(p) ? 'disz' : 'reszek', p);
   }
   S.addEventListener('pointerup', up); S.addEventListener('pointercancel', up);
 
   /* ---------- gombok ---------- */
-  function link() { return location.href.split('#')[0] + '#k=' + enc(); }
+  function link() { return location.href.split('#')[0] + '#k2=' + enc(); }
   function copyText(t) { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t); return Promise.reject(); }
   K.addEventListener('click', function (e) {
     var b = e.target.closest('[data-a]'); if (!b) return; var a = b.dataset.a;
     if (a === 'undo' && hist.length) { q = JSON.parse(hist.pop()); render(); panel(); keep(); }
-    if (a === 'dice') change(function () { var R = function (n) { return Math.floor(Math.random() * n); }, n = copy(STY[R(STY.length)][1]); n.c = R(COL.length); n.m = R(MOT.length); n.top = R(4); n.base = R(3); n.door = R(3); n.s = R(3) ? 1 : R(2) * 2; var k = 22 / SZ[n.s]; n.w = Math.round((3 + R(4)) * k); n.d = Math.round((2 + R(2)) * k); n.h = Math.round((5 + R(4)) * k); n.up = n.h > 5 ? R(2) : 0; n.bl = R(3) ? 0 : 1; n.br = n.bl || R(3) ? 0 : 1; n.ni = R(3) ? 0 : 1; n.pat = R(3); n.m2 = R(MOT.length); n.c2 = R(2) ? n.c : R(COL.length); q = n; }, true);
-    if (a === 'fire') { lit = !lit; b.setAttribute('aria-pressed', lit); $('span', b).textContent = lit ? 'Oltsd el' : 'Gyújts be'; render(); }
+    if (a === 'zi' || a === 'zo') zoomAt(a === 'zi' ? Z * 1.7 : Z / 1.7, stage.clientWidth / 2, stage.clientHeight * (Z > 1.01 ? .5 : .55), true);
+    if (a === 'dice') change(function () {
+      var R = function (n) { return Math.floor(Math.random() * n); }, some = function (n, p) { return Math.random() < p ? 1 + R(n) : 0; }, n = mk({}), k; n.s = R(3) ? 1 : R(2) * 2; k = 22 / SZ[n.s];
+      n.w = Math.round((3 + R(4)) * k); n.d = Math.round((2 + R(2)) * k); n.h = Math.round((6 + R(4)) * k); n.up = some(4, .6); n.c = R(24); n.m = R(18); n.m2 = R(18); n.c2 = R(2) ? n.c : R(24); n.dc = R(2) ? n.c2 : R(24); n.pat = some(7, .5);
+      n.top = R(7); n.base = R(5); n.door = R(5); n.ds = R(5); var b = BEN[some(5, .35)]; n.bl = b[0]; n.br = b[1]; n.cor = some(4, .45); n.cap = some(5, .4); n.fin = some(5, .3); n.belt = some(3, .35); n.ni = some(5, .35); q = n; Z = 1; C = null;
+    }, true);
     if (a === 'link') {
       var u = link(); if (navigator.share) navigator.share({ title: 'A kályhám', text: 'Ezt a kályhát raktam össze:', url: u }).catch(function () { });
       else copyText(u).then(function () { toast('A linket kimásoltam. Illeszd be bárhová.'); }, function () { toast('A link a böngésző címsorában van.'); });
@@ -352,9 +500,9 @@
   }
 
   /* ---------- indulás ---------- */
-  var saved = null; try { saved = localStorage.getItem('parazslo-kalyha'); } catch (e) { }
-  q = dec((location.hash.match(/^#k=(.+)$/) || [])[1]) || dec(saved) || copy(STY[0][1]); norm(q);
+  var saved = null; try { var a2 = localStorage.getItem('parazslo-kalyha2'); saved = a2 ? dec(a2) : dec(localStorage.getItem('parazslo-kalyha'), true); } catch (e) { }
+  q = fromHash() || saved || copy(STY[0][1]); norm(q);
   render(true); panel();
-  addEventListener('hashchange', function () { var n = dec((location.hash.match(/^#k=(.+)$/) || [])[1]); if (n) { q = n; render(true); panel(); } });
+  addEventListener('hashchange', function () { var n = fromHash(); if (n) { q = n; render(true); panel(); } });
   if ('ResizeObserver' in window) new ResizeObserver(function () { vb = null; render(); }).observe(stage); else addEventListener('resize', function () { vb = null; render(); });
 })();
