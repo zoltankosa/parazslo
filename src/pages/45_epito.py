@@ -63,7 +63,7 @@ def build(g):
 </dialog>
 <section class="wrap ke-info">
   <div><h2>Ez játék, nem kályhaterv</h2><p>A valódi kályha tűzterét, füstjáratát és méretét képzett kályhás számolja ki. Neki viszont jól megmutatod vele, mire gondolsz.</p></div>
-  <div><h2>Mit jelent a gyártó neve?</h2><p>Azt, hogy kinek a csempéjéből rakható ki hasonló kályha. A csempék méretét és fajtáját a gyártók oldaláról vettük, a rajz a miénk. Az „Egyedi” mintához nem találtunk gyártót.</p></div>
+  <div><h2>Mit jelent a gyártó neve?</h2><p>Azt, hogy kinek a csempéjéből rakható ki hasonló kályha. A csempék méretét és fajtáját a gyártók oldaláról vettük, a rajz a miénk. A díszek közül csak azok maradtak, amilyet valamelyik gyártó készít. Az „Egyedi” csempemintához nem találtunk gyártót.</p></div>
   <div><h2>Hogyan illenek össze a méretek?</h2><p>Ha gyártót váltasz, a kályha nagyjából akkora marad, a csempesorokat újraszámoljuk. Ha egy gyártónál nem találtunk frízt, párkányt vagy lábazatot, a szélességben legközelebbi gyártóét illesztjük hozzá. Az anyagárnál látod, kell-e vágni rajta.</p></div>
   <div><h2>Honnan jönnek az ajtók?</h2><p>Az öt méret magyar boltokban kapható öntvény kályhaajtók külső mérete. A falban hagyott nyílás ennél kisebb, és típusonként más.</p></div>
   <div><h2>Mennyire pontos az anyagár?</h2><p>Nagyságrendet mutat, nem árajánlat. Csempeárat három magyar gyártónál találtunk, a többi ajánlatra ad árat. A belső anyagok egy része 2022-es listáról való. A pontos anyaglistát a kályhás írja meg.</p></div>
