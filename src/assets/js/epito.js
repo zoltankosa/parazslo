@@ -43,36 +43,70 @@
     ['Kapus', '<path fill="var(--gd)" d="M12 12H88V88H12Z"/><path fill="var(--g)" ' + li + ' d="M18 18H82V82H18Z"/><path fill="var(--gd)" ' + li + ' d="M28 82V46Q28 26 50 26Q72 26 72 46V82Z"/><path fill="var(--gl)" d="M36 82V48Q36 35 50 35Q64 35 64 48V82Z"/><path ' + ln + ' d="M12 12H88V88H12Z"/>'],
     ['Gyűrt', function (h) { return '<path fill="var(--gl)" d="M4 4L38 ' + h * .16 + 'L22 ' + h * .44 + 'L4 ' + h * .3 + 'ZM60 4L96 ' + h * .22 + 'L68 ' + h * .4 + 'ZM36 ' + h * .62 + 'L74 ' + h * .56 + 'L58 ' + h * .88 + 'Z"/><path fill="var(--gd)" opacity=".75" d="M38 ' + h * .16 + 'L68 ' + h * .4 + 'L36 ' + h * .62 + 'L22 ' + h * .44 + 'ZM74 ' + h * .56 + 'L96 ' + h * .72 + 'L96 ' + (h - 4) + 'L58 ' + h * .88 + 'ZM4 ' + h * .66 + 'L36 ' + h * .62 + 'L20 ' + (h - 4) + 'H4Z"/><path ' + ln + ' stroke-width="1.6" opacity=".6" d="M4 4L38 ' + h * .16 + 'L68 ' + h * .4 + 'L36 ' + h * .62 + 'L22 ' + h * .44 + 'L38 ' + h * .16 + 'M74 ' + h * .56 + 'L58 ' + h * .88 + 'L36 ' + h * .62 + 'L74 ' + h * .56 + 'L96 ' + h * .72 + 'M68 ' + h * .4 + 'L96 ' + h * .22 + '"/>'; }],
     ['Napraforgós', '<path fill="none" stroke="var(--gl)" stroke-width="5" stroke-linecap="round" d="M50 92V60"/><path fill="var(--gl)" ' + li + ' d="M50 90Q30 92 24 76Q42 72 50 90ZM50 84Q70 86 76 70Q58 66 50 84Z"/>' + rep(12, function (i) { return '<path transform="rotate(' + i * 30 + ' 50 38)" fill="' + (i % 2 ? 'var(--gd)' : 'var(--gl)') + '" ' + li + ' d="M50 38Q42 20 50 9Q58 20 50 38Z"/>'; }) + '<circle cx="50" cy="38" r="12" fill="var(--g)" ' + li + '/><path ' + ln + ' stroke-width="1.5" d="M43 32L57 44M57 32L43 44M50 28V48M40 38H60"/>'],
-    ['Ginkós', [[50, 90, 0, 1], [30, 66, -28, .7], [72, 64, 26, .7]].map(function (a) { return '<g transform="translate(' + a[0] + ' ' + a[1] + ') rotate(' + a[2] + ') scale(' + a[3] + ')"><path fill="none" stroke="var(--gl)" stroke-width="4" stroke-linecap="round" d="M0 0Q-2 -18 0 -30"/><path fill="var(--gl)" ' + li + ' d="M0 -30Q-36 -36 -34 -62Q-18 -78 -2 -68L0 -56L2 -68Q18 -78 34 -62Q36 -36 0 -30Z"/><path ' + ln + ' stroke-width="1.5" d="M0 -32L-22 -62M0 -32L-10 -66M0 -32L22 -62M0 -32L10 -66"/></g>'; }).join('')]
-  ], FLIP = { 7: 1, 11: 1, 15: 1 };
+    ['Ginkós', [[50, 90, 0, 1], [30, 66, -28, .7], [72, 64, 26, .7]].map(function (a) { return '<g transform="translate(' + a[0] + ' ' + a[1] + ') rotate(' + a[2] + ') scale(' + a[3] + ')"><path fill="none" stroke="var(--gl)" stroke-width="4" stroke-linecap="round" d="M0 0Q-2 -18 0 -30"/><path fill="var(--gl)" ' + li + ' d="M0 -30Q-36 -36 -34 -62Q-18 -78 -2 -68L0 -56L2 -68Q18 -78 34 -62Q36 -36 0 -30Z"/><path ' + ln + ' stroke-width="1.5" d="M0 -32L-22 -62M0 -32L-10 -66M0 -32L22 -62M0 -32L10 -66"/></g>'; }).join('')],
+    ['Szarvasos', '<path fill="var(--gd)" d="M12 90V46Q14 12 50 12Q86 12 88 46V90Z"/><path ' + ln + ' d="M12 90V46Q14 12 50 12Q86 12 88 46V90Z"/><path fill="var(--gl)" ' + li + ' d="M28 52Q26 62 30 68L28 84H33L38 68H58L62 84H67L65 64Q68 54 66 48L74 44Q78 42 74 37L66 33L60 38Q58 48 48 50Q36 48 28 52Z"/><path fill="none" stroke="var(--gl)" stroke-width="3.4" stroke-linecap="round" d="M64 34Q56 28 57 18M58 26L50 23M68 34Q74 28 73 18M73 27L80 23"/><path fill="var(--g)" d="M22 84Q50 78 80 84V89H22Z"/><circle cx="69" cy="39" r="1.6" fill="var(--gi)"/>'],
+    ['Tulipános', '<path fill="var(--gd)" d="M14 14H86V86H14Z"/><path fill="none" stroke="var(--gl)" stroke-width="5" stroke-linecap="round" d="M50 88V46"/><path fill="var(--gl)" ' + li + ' d="M50 84Q28 82 24 54Q44 58 50 84ZM50 84Q72 82 76 54Q56 58 50 84Z"/><path fill="var(--g)" ' + li + ' d="M50 52Q28 48 32 18Q42 24 50 13Q58 24 68 18Q72 48 50 52Z"/><path fill="var(--gl)" ' + li + ' d="M50 50Q40 36 50 20Q60 36 50 50Z"/><path ' + ln + ' d="M14 14H86V86H14Z"/>'],
+    ['Pipacsos', '<path fill="none" stroke="var(--p3)" stroke-width="4" stroke-linecap="round" d="M50 92Q46 72 50 52M50 80Q66 74 72 58M48 78Q34 74 28 62"/><path fill="var(--p3)" d="M49 88Q30 90 20 78Q38 72 49 88ZM52 88Q70 92 82 80Q64 74 52 88Z"/><path fill="#B8352C" ' + li + ' d="M50 56Q22 56 22 32Q26 14 42 20Q50 8 60 20Q76 14 78 32Q78 56 50 56Z"/><path ' + ln + ' d="M34 24Q38 40 48 46M66 24Q62 40 52 46"/><circle cx="50" cy="42" r="7" fill="#2B211B"/><path fill="#B8352C" ' + li + ' d="M72 60Q64 52 72 46Q80 52 72 60ZM28 64Q20 58 27 52Q35 56 28 64Z"/>'],
+    ['Barokk', '<path fill="var(--gd)" d="M10 10H90V90H10Z"/><path fill="var(--g)" ' + li + ' d="M50 16Q60 24 76 22Q74 34 84 50Q74 66 76 78Q60 76 50 84Q40 76 24 78Q26 66 16 50Q26 34 24 22Q40 24 50 16Z"/><path fill="var(--gl)" ' + li + ' d="M50 28Q58 34 66 33Q65 42 72 50Q65 58 66 67Q58 66 50 72Q42 66 34 67Q35 58 28 50Q35 42 34 33Q42 34 50 28Z"/><path ' + ln + ' d="M10 10H90V90H10ZM12 26Q20 24 24 12M88 26Q80 24 76 12M12 74Q20 76 24 88M88 74Q80 76 76 88"/><path fill="var(--gd)" d="M50 42Q56 46 58 50Q56 54 50 58Q44 54 42 50Q44 46 50 42Z"/>']
+  ], FLIP = { 22: 1, 7: 1, 11: 1, 15: 1 };
   // magas formátumban három minta van: sima, bordás, gyűrt
   var TALL = { 0: 1, 16: 1, 19: 1 }, RIB = function (h) { return rep(5, function (i) { var x = 10 + i * 16; return '<path fill="var(--gd)" d="M' + (x + 9) + ' 8h7v' + (h - 16) + 'h-7Z"/><path fill="var(--gl)" d="M' + (x + 2) + ' 8h4v' + (h - 16) + 'h-4Z"/><path ' + ln + ' d="M' + (x + 16) + ' 8v' + (h - 16) + '"/>'; }) + '<path ' + ln + ' d="M10 8v' + (h - 16) + '"/>'; };
   function sym(id, i, h) { var a = MOT[i][1], b = typeof a === 'function' ? a(h) : i === 16 ? RIB(h) : a; return '<symbol id="' + id + '" viewBox="0 0 100 ' + h + '" overflow="visible"><rect x="1" y="1" width="98" height="' + (h - 2) + '" rx="4" fill="var(--gv,var(--g))"/>' + b + '<path d="M8 20V12Q8 7 13 7H40" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".45"/><rect x="1" y="1" width="98" height="' + (h - 2) + '" rx="4" fill="none" stroke="#161412" stroke-width="3"/></symbol>'; }
-  defs.innerHTML = '<defs>' + MOT.map(function (m, i) { return sym('ke-m' + i, i, 100); }).join('') + [150, 175, 200].map(function (h) { return Object.keys(TALL).map(function (i) { return sym('ke-m' + i + 'h' + h, +i, h); }).join(''); }).join('') + '<radialGradient id="ke-glow"><stop offset="0" stop-color="#F2A65A" stop-opacity=".75"/><stop offset="1" stop-color="#F2A65A" stop-opacity="0"/></radialGradient></defs>';
+  defs.innerHTML = '<defs>' + MOT.map(function (m, i) { return sym('ke-m' + i, i, 100); }).join('') + [150, 175, 200, 300, 400].map(function (h) { return Object.keys(TALL).map(function (i) { return sym('ke-m' + i + 'h' + h, +i, h); }).join(''); }).join('') + '<radialGradient id="ke-glow"><stop offset="0" stop-color="#F2A65A" stop-opacity=".75"/><stop offset="1" stop-color="#F2A65A" stop-opacity="0"/></radialGradient></defs>';
 
   /* ---------- állapot ---------- */
-  // Valódi csempeméretek (Szentesi Cserépkályha árjegyzék, 2026. február): 22,7 cm széles, 22,7 / 34 / 45,4 cm magas; feles csempe 11,35 cm
-  var U = 22.7, HF = 11.35, SV = [22.7, 34.05, 45.4], SH = [100, 150, 200], KER = 5;
+  /* gyártók: f = csempeformátumok cm-ben [széles, magas, csak ezek a minták], m = mintacsaládok, amelyeket a saját oldalukon mutatnak, x = méretet nem közöl
+     Források: a gyártók honlapja, 2026. december. */
+  var MK = [
+    { n: 'Szentesi Cserépkályha', s: 'Szentesi', t: 'Szentes', u: 'https://www.szentesicserepkalyha.hu/', f: [[22.7, 22.7, [0, 1, 2, 18, 20, 21, 19]], [22.7, 34.05, [0, 19]], [22.7, 45.4, [0, 19]]], m: [18, 0, 1, 2, 20, 21, 19], p: 1 },
+    { n: 'Nádasd Kerámia', s: 'Nádasd', t: 'Borsodnádasd', u: 'https://www.nadasdkeramia.hu/', f: [[22.5, 25.5]], m: [18, 0, 23, 22, 24, 6, 17], p: 1 },
+    { n: 'Kályhaház', s: 'Kályhaház', t: 'Bánd', u: 'https://www.kalyhahaz.hu/kalyhacsempe/', f: [[22, 22, [18, 0, 1]], [22, 25, [18, 0]]], m: [18, 0, 1], p: 1 },
+    { n: 'Költőcsempe', s: 'Költő', t: 'Szada', u: 'https://www.koltocsempe.hu/', f: [[22.5, 22.5, [14, 18, 0, 1, 2, 3, 12]], [22.5, 27.5, [0, 18]], [22.5, 30, [0]], [22.5, 45.3, [0]]], m: [14, 18, 3, 2, 12, 1, 0] },
+    { n: 'MatKerámia', s: 'MatKerámia', t: 'Magyarszombatfa', u: 'https://www.matkeramia.hu/kalyhacsempe/', f: [[22, 22], [22, 25], [22, 44, [0]], [22, 66, [0]]], m: [24, 6, 18, 2, 1, 0] },
+    { n: 'KeramikArt', s: 'KeramikArt', t: 'Pécs', u: 'https://keramikart.hu/viszonteladoknak/kalyhacsempek/', f: [[22, 22]], m: [2, 18, 25], x: 1 },
+    { n: 'Vilmos Kályha', s: 'Vilmos', t: 'Marcali', u: 'https://www.vilmoskalyha.hu/kalyhacsempe/', f: [[22, 22]], m: [6, 5, 18, 0], x: 1 },
+    { n: 'Lehr', s: 'Lehr', t: 'Esztergom', u: 'http://www.lehr.hu/kalyhacsempe/', f: [[22, 22, [18, 22, 6, 1, 0]], [22, 28, [25]]], m: [22, 18, 6, 1, 0, 25] },
+    { n: 'Amrita', s: 'Amrita', t: 'Kézdivásárhely', u: 'https://www.amrita.ro/', f: [[23, 23]], m: [13, 5, 6, 1, 0] },
+    { n: 'Teracota Mediaș', s: 'Mediaș', t: 'Medgyes', u: 'https://teracota.ro/', f: [[22, 24]], m: [17, 4, 5, 11, 0], p: 2 },
+    { n: 'Sommerhuber', s: 'Sommerhuber', t: 'Steyr', u: 'https://www.sommerhuber.com/', f: [[22.2, 22.2, [18, 1, 0]], [22.2, 25.3, [18, 1, 0]], [22.2, 89, [16, 0]]], m: [16, 18, 1, 0] },
+    { n: 'Angermayer', s: 'Angermayer', t: 'Eberschwang', u: 'https://www.angermayer.at/', f: [[22, 22]], m: [8, 16, 0], x: 1 }
+  ];
+  var U = 22.7, HF = 11.35, KER = 5, KV = 34.05; // csempe szélessége, fele, a kerek kályha íves csempéjének magassága
+  function sz(q) { var F = MK[q.mk].f[q.s] || MK[q.mk].f[0]; U = F[0]; HF = U / 2; return F; }
+  function sh(q) { if (q.up === KER) return 175; var F = sz(q), r = F[1] / F[0]; return r < 1.4 ? 100 : r < 1.8 ? 150 : r < 2.5 ? 200 : r < 3.5 ? 300 : 400; }
+  function makers(m) { return MK.map(function (k, i) { return i; }).filter(function (i) { return MK[i].m.indexOf(m) >= 0; }); }
+  function allow(q) { var F = MK[q.mk].f[q.s] || MK[q.mk].f[0]; return q.up === KER ? MK[q.mk].m.filter(function (m) { return TALL[m]; }) : F[2] || MK[q.mk].m; }
+  function ok(q, m) { return allow(q).indexOf(m) >= 0 || (sh(q) === 100 && !makers(m).length); }
+  function resize(q, fn) { var h = q.h * sv(q); fn(); q.h = Math.max(1, Math.round(h / sv(q))); }
+  // csak olyan minta maradjon a kályhán, amit a gyártó ebben a méretben készít
+  function clean(q) {
+    var a = allow(q); if (!ok(q, q.m)) q.m = a[0]; if (!ok(q, q.m2)) q.m2 = a.indexOf(0) >= 0 && q.m ? 0 : a[1] === undefined ? a[0] : a[1];
+    Object.keys(q.o).forEach(function (k) { var o = q.o[k]; if (o[0] !== null && !ok(q, o[0])) o[0] = null; if (o[0] === null && o[1] === null) delete q.o[k]; });
+  }
+  function setMk(q, i) { resize(q, function () { if (q.up === KER && i !== 0 && i !== 11) { q.up = 0; q.w = 8; } q.mk = i; q.s = 0; }); clean(q); }
+  function fitS(q) { if (ok(q, q.m) || q.up === KER) return; var F = MK[q.mk].f, free = !makers(q.m).length; for (var i = 0; i < F.length; i++) if (free || (F[i][2] || MK[q.mk].m).indexOf(q.m) >= 0) { if (i !== q.s) resize(q, function () { q.s = i; }); return; } }
   // s csempeformátum, w/d fél csempében, h sorban; up testforma, bl/br padka (2: hosszú), ni középső elem; m minta, c szín; pat elrendezés, m2/c2 kísérő; cor sarok, cap sarokdísz, fin tetődísz, belt öv, dc a díszek színe
-  var V1 = ['s', 'w', 'd', 'h', 'up', 'bl', 'br', 'ni', 'm', 'c', 'base', 'door', 'top', 'pat', 'm2', 'c2'], KEYS = V1.concat(['cor', 'cap', 'fin', 'belt', 'dc', 'ds']), OLD = [16, 22, 30];
-  function mk(a) { var o = { s: 0, w: 8, d: 6, h: 7, up: 0, bl: 0, br: 0, ni: 0, m: 0, c: 0, base: 0, door: 0, top: 0, pat: 0, m2: 0, c2: 0, cor: 0, cap: 0, fin: 0, belt: 0, dc: 0, ds: 2, o: {} }; for (var k in a) o[k] = a[k]; return o; }
+  var V1 = ['s', 'w', 'd', 'h', 'up', 'bl', 'br', 'ni', 'm', 'c', 'base', 'door', 'top', 'pat', 'm2', 'c2'], KEY3 = V1.concat(['cor', 'cap', 'fin', 'belt', 'dc', 'ds']), KEYS = KEY3.concat(['mk']), OLD = [16, 22, 30];
+  function mk(a) { var o = { mk: 0, s: 0, w: 8, d: 6, h: 7, up: 0, bl: 0, br: 0, ni: 0, m: 0, c: 0, base: 0, door: 0, top: 0, pat: 0, m2: 0, c2: 0, cor: 0, cap: 0, fin: 0, belt: 0, dc: 0, ds: 2, o: {} }; for (var k in a) o[k] = a[k]; return o; }
   var STY = [
-    ['Gótikus', mk({ w: 10, h: 8, up: 1, m: 4, top: 2, pat: 2, m2: 14, cor: 2, cap: 4 })],
-    ['Habán', mk({ up: 1, m: 6, c: 3, c2: 3, m2: 11, base: 1, door: 1, ds: 1, top: 3, dc: 4 })],
+    ['Gótikus', mk({ mk: 3, w: 10, h: 8, up: 1, m: 3, top: 2, pat: 2, m2: 14, cor: 2, cap: 4 })],
+    ['Habán', mk({ mk: 6, up: 1, m: 6, c: 3, c2: 3, m2: 5, base: 1, door: 1, ds: 1, top: 3, dc: 4 })],
     ['Kerek', mk({ up: 5, w: 8, h: 5, c: 3, c2: 3, dc: 9, base: 4, door: 2, ds: 1, top: 7, belt: 6 })],
-    ['Színes sáv', mk({ w: 9, d: 6, h: 8, c: 3, m: 0, m2: 0, c2: 8, pat: 7, base: 4, door: 2, ds: 1, top: 0, dc: 3, cor: 5 })],
+    ['Vadász', mk({ mk: 7, w: 8, d: 6, h: 8, m: 18, c: 12, m2: 22, c2: 12, pat: 6, cor: 5, base: 4, door: 5, top: 7, dc: 12 })],
+    ['Erdélyi', mk({ mk: 9, h: 7, up: 1, m: 17, c: 3, m2: 5, c2: 3, pat: 2, base: 0, door: 1, ds: 1, top: 1, dc: 8 })],
     ['Sarokpados', mk({ w: 9, h: 9, up: 3, bl: 2, m: 18, m2: 20, pat: 1, c: 0, c2: 0, base: 4, door: 5, top: 7, dc: 0 })],
-    ['Falusi', mk({ w: 8, h: 7, up: 1, bl: 2, br: 2, m: 2, c: 1, m2: 18, c2: 1, pat: 2, base: 0, door: 5, ds: 1, top: 7, belt: 7, dc: 1 })],
-    ['Lépcsős', mk({ w: 10, d: 6, h: 9, up: 4, m: 18, c: 9, m2: 21, c2: 9, pat: 2, base: 4, door: 5, top: 1, dc: 9 })],
-    ['Íves sarkú', mk({ w: 8, d: 6, h: 8, m: 18, c: 12, m2: 21, c2: 12, pat: 6, cor: 5, base: 4, door: 5, top: 7, belt: 4, dc: 12 })],
-    ['Magas csempés', mk({ s: 2, w: 8, d: 5, h: 4, c: 3, m2: 0, c2: 5, pat: 7, base: 2, door: 2, ds: 1, top: 0, dc: 5 })],
-    ['Bordás', mk({ s: 1, w: 8, d: 5, h: 4, m: 16, m2: 16, c: 13, c2: 13, cor: 5, base: 4, door: 2, ds: 1, top: 0, dc: 13 })],
-    ['Népi', mk({ h: 6, ds: 0, bl: 1, m: 2, c: 1, c2: 1, dc: 0 })],
-    ['Polgári', mk({ h: 8, ds: 0, ni: 1, m: 1, c: 3, c2: 3, base: 1, door: 1, top: 1, belt: 2, dc: 3 })],
-    ['Szecessziós', mk({ h: 8, up: 1, m: 7, c: 7, top: 3, pat: 2, m2: 5, c2: 1, dc: 1 })],
-    ['Barokk', mk({ h: 8, up: 1, m: 1, c: 3, c2: 3, base: 1, top: 3, cor: 1, cap: 3, fin: 1, belt: 3, dc: 16 })],
-    ['Kuckós', mk({ h: 7, up: 2, br: 2, m: 10, c: 3, m2: 0, c2: 8, pat: 1, base: 3, door: 3, top: 0, cap: 1, dc: 8 })],
-    ['Art deco', mk({ h: 8, up: 4, m: 15, c: 17, m2: 16, c2: 23, pat: 4, base: 4, door: 2, ds: 3, top: 1, cor: 2, dc: 23 })]
+    ['Magas csempés', mk({ mk: 4, s: 3, w: 8, d: 5, h: 3, c: 3, m2: 0, c2: 5, pat: 7, base: 2, door: 2, ds: 1, top: 0, dc: 5 })],
+    ['Barokk', mk({ mk: 11, h: 8, up: 1, m: 8, m2: 8, c: 3, c2: 3, base: 1, top: 3, cor: 1, cap: 3, fin: 1, belt: 3, dc: 16 })],
+    ['Lépcsős', mk({ mk: 1, w: 10, d: 6, h: 8, up: 4, m: 18, c: 9, m2: 23, c2: 9, pat: 2, base: 5, door: 5, top: 1, dc: 9 })],
+    ['Szász', mk({ mk: 8, h: 8, up: 1, m: 5, c: 3, m2: 13, c2: 16, pat: 5, base: 4, door: 0, ds: 1, top: 7, dc: 16 })],
+    ['Falusi', mk({ mk: 3, w: 8, h: 7, up: 1, bl: 2, br: 2, m: 2, c: 1, m2: 18, c2: 1, pat: 2, base: 0, door: 5, ds: 1, top: 7, belt: 7, dc: 1 })],
+    ['Bordás', mk({ mk: 10, s: 2, w: 8, d: 5, h: 2, m: 16, m2: 16, c: 13, c2: 13, cor: 5, base: 4, door: 2, ds: 1, top: 0, dc: 13 })],
+    ['Szecessziós', mk({ mk: 4, h: 8, up: 1, m: 24, c: 9, top: 3, pat: 2, m2: 6, c2: 9, base: 4, dc: 0 })],
+    ['Színes sáv', mk({ w: 9, d: 6, h: 8, c: 3, m: 0, m2: 0, c2: 8, pat: 7, base: 4, door: 2, ds: 1, top: 0, dc: 3, cor: 5 })],
+    ['Polgári', mk({ mk: 2, h: 8, ds: 0, ni: 1, m: 1, m2: 1, c: 3, c2: 3, base: 1, door: 1, top: 1, dc: 3 })],
+    ['Népi', mk({ mk: 5, h: 6, ds: 0, bl: 1, m: 2, m2: 2, c: 1, c2: 1, dc: 0 })],
+    ['Kuckós', mk({ mk: 2, h: 7, up: 2, br: 2, m: 18, c: 3, m2: 0, c2: 8, pat: 1, base: 3, door: 3, top: 0, cap: 1, dc: 8 })],
+    ['Art deco', mk({ mk: 10, s: 1, h: 7, up: 4, m: 0, c: 17, m2: 0, c2: 23, pat: 4, base: 4, door: 2, ds: 3, top: 1, cor: 2, dc: 23 })]
   ];
   var BASE = [['Lábazat', 14], ['Lábakon', 20], ['Fatárolós', 34], ['Téglasor', 18], ['Mázas láb', 18.2], ['Áttört láb', 18.2]], DOOR = [['Íves ajtó'], ['Szögletes'], ['Üvegajtó'], ['Íves üveg'], ['Kétszárnyú'], ['Rácsos üveg']], TOP = [['Minimál', 7.5], ['Lépcsős', 14], ['Pártázat', 24], ['Oromzat', 34], ['Kupola', 36], ['Lépcsős orom', 34], ['Csipkés', 19], ['Hurkapárkány', 7.3]];
   // hol állnak a tetődíszek
@@ -86,13 +120,13 @@
   function benchOf(q) { for (var i = 0; i < 7; i++) if (BEN[i][0] === q.bl && BEN[i][1] === q.br) return i; return 3; }
   function alt(p, r, c, nr, nc) { return p === 1 ? (r + c) % 2 : p === 2 ? r === nr - 1 : p === 3 ? r % 2 : p === 4 ? c % 2 : p === 5 ? r === 0 || c === 0 || r === nr - 1 || c === nc - 1 : p === 6 ? (r + c) % 3 === 0 : p === 7 ? Math.abs(c - (nc - 1) / 2) < 1 : 0; }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-  function sv(q) { return q.up === KER ? SV[1] : SV[q.s]; }
+  function sv(q) { var F = sz(q); return q.up === KER ? KV : F[1]; }
   function low(q) { return Math.ceil((U + DS[q.ds][1] + 5) / sv(q)); } // ennyi sor kell az ajtónak
   function lim(q) {
     var v = sv(q), k = q.up === KER, x = BASE[q.base][1] + TOP[q.top][1] + (q.up === 4 ? 2 : q.up && !k ? 1 : 0) * 5 + (q.belt > 3 ? HF * (q.up === 4 ? 3 : q.up && !k ? 2 : 1) : 0);
     return { w: k ? [7, 8] : [Math.ceil(Math.max(64, DS[q.ds][0] + 24) / HF), 16], d: k ? [q.d, q.d] : [4, 9], h: [Math.max(low(q), Math.ceil(84 / v)), Math.max(low(q), Math.floor((240 - x) / v))] };
   }
-  function norm(q) { if (q.up === KER) { q.bl = q.br = 0; if (q.ds === 4) q.ds = 3; } var l = lim(q); ['w', 'd', 'h'].forEach(function (k) { q[k] = clamp(q[k], l[k][0], l[k][1]); }); return q; }
+  function norm(q) { if (!MK[q.mk].f[q.s]) q.s = 0; if (q.up !== KER && sv(q) > 50) { q.bl = q.br = 0; } if (q.up === KER) { q.bl = q.br = 0; if (q.ds === 4) q.ds = 3; } var l = lim(q); ['w', 'd', 'h'].forEach(function (k) { q[k] = clamp(q[k], l[k][0], l[k][1]); }); return q; }
   function copy(q) { return JSON.parse(JSON.stringify(q)); }
   // a kályha testének részei: egymásra állított tömbök (t)
   function geo(q) {
@@ -142,7 +176,7 @@
   function use(q, a, h, key, mt, X0, Y0, tone, dl) { return '<use href="#ke-m' + tileM(a[0], h) + '" width="100" height="' + h + '" data-p="tile" data-k="' + key + '" transform="matrix(' + mt.map(function (n) { return Math.round(n * 1e4) / 1e4; }).join(' ') + ' ' + f(X0) + ' ' + f(Y0) + ')" style="' + (a[1] !== q.c ? vars(a[1]) + ';' : '') + '--gv:' + pal[a[1]].v[tone % 3] + ';--dl:' + dl + '"/>'; }
   // n fél csempe széles fal; a páratlan végén feles csempe áll
   function tiles(q, k, nr, n, x, y, z, side, y00) {
-    var o = '', v = sv(q), h = SH[q.s], nc = Math.ceil(n / 2);
+    var o = '', v = sv(q), h = sh(q), nc = Math.ceil(n / 2);
     for (var r = 0; r < nr; r++) for (var c = 0; c < nc; c++) {
       var a = tileAt(q, k, r, c, nr, nc), wd = c === nc - 1 && n % 2 ? HF : U, tx = wd / 100, ty = v / h, top = y + (r + 1) * v, p = c * U, X0, Y0, mt;
       if (side) { X0 = x + (z + p) * KX; Y0 = -top - (z + p) * KY; mt = [tx * KX, -tx * KY, 0, ty]; } else { X0 = x + p + z * KX; Y0 = -top - z * KY; mt = [tx, 0, 0, ty]; }
@@ -324,7 +358,7 @@
   }
   var CAT = '<g pointer-events="none" transform="translate(TX) scale(.52)"><path d="M10 0C2 -30 24 -52 48 -44C66 -52 82 -38 76 -18C74 -6 66 0 58 0Z" fill="#2F5D50"/><path d="M4 -2C-4 -36 22 -58 44 -48L45 -62L55 -53L67 -60L69 -44C76 -32 70 -18 56 -18C46 -18 40 -26 42 -34M4 -2C14 4 48 3 58 -4C64 -10 56 -16 46 -12C36 -9 24 -8 18 -14M50 -38C52 -36 55 -36 57 -38M61 -38C63 -36 65 -37 66 -39" fill="none" stroke="CK" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>';
   function draw(q, g, lit, mini) {
-    var o = '', ck = lit ? '#F3E8D6' : INK;
+    sz(q); var o = '', ck = lit ? '#F3E8D6' : INK;
     if (!mini) {
       o += '<rect x="-900" y="' + f(-g.D * KY - 3) + '" width="1900" height="600" class="ke-floor"/><path d="M-900 ' + f(-g.D * KY - 3) + 'H1000" class="ke-line"/>';
       if (lit) o += '<ellipse cx="' + f(g.W / 2) + '" cy="-' + f(g.b + U * 1.5) + '" rx="' + f(g.W * .95) + '" ry="' + f(g.H * .62) + '" fill="url(#ke-glow)" opacity=".6"/>';
@@ -389,23 +423,24 @@
     glide(view(t.v)); zoomUI(); K.classList.toggle('zl', (g.W - t.v[0]) / t.u > stage.clientWidth - 118);
     K.classList.toggle('paint', paint && (tab === 'csempe' || tab === 'szin'));
     $('.ke-dimt').textContent = (g.k ? 'ø ' + g.W : Math.round(g.W) + ' × ' + Math.round(g.D)) + ' × ' + Math.round(g.H) + ' cm' + (q.bl || q.br ? ' + padka' : ''); $('.ke-cnt').textContent = ' · kb. ' + count(q, g) + ' csempe';
+    $('.ke-mk').textContent = 'Csempe: ' + MK[q.mk].n;
     $('[data-a="undo"]').disabled = !hist.length;
   }
   function sum() { return MOT[q.m][0].toLowerCase() + ' csempe, ' + COL[q.c][0].toLowerCase() + ', ' + Math.round(g.W) + ' cm széles, ' + Math.round(g.D) + ' cm mély, ' + Math.round(g.H) + ' cm magas'; }
 
   /* ---------- mentés a címbe és a böngészőbe ---------- */
   function enc() { return KEYS.map(function (k) { return q[k].toString(36); }).join('') + Object.keys(q.o).map(function (k) { var o = q.o[k], p = k.slice(1).split('.'); return k[0] + (+p[0]).toString(36) + (+p[1]).toString(36) + (o[0] === null ? '_' : o[0].toString(36)) + (o[1] === null ? '_' : o[1].toString(36)); }).join(''); }
-  var MAX = { s: 2, up: 5, bl: 2, br: 2, ni: 5, m: 21, c: 23, base: 5, door: 5, top: 7, pat: 7, m2: 21, c2: 23, cor: 5, cap: 5, fin: 5, belt: 7, dc: 23, ds: 4 };
+  var MAX = { s: 3, up: 5, mk: 11, bl: 2, br: 2, ni: 5, m: 25, c: 23, base: 5, door: 5, top: 7, pat: 7, m2: 25, c2: 23, cor: 5, cap: 5, fin: 5, belt: 7, dc: 23, ds: 4 };
   function dec(t, ver) {
-    var old = ver === 1, ks = old ? V1 : KEYS, L = ks.length; if (!t || !/^[0-9a-z_]+$/.test(t) || t.length < L) return null;
+    var old = ver === 1, ks = old ? V1 : ver < 4 ? KEY3 : KEYS, L = ks.length; if (!t || !/^[0-9a-z_]+$/.test(t) || t.length < L) return null;
     var o = mk({}); for (var i = 0; i < L; i++) { o[ks[i]] = parseInt(t[i], 36); if (!(o[ks[i]] >= 0)) return null; } if (old) { o.dc = Math.min(23, o.c); o.ds = 1; }
     for (var k in MAX) if (o[k] > MAX[k]) return null;
-    for (i = L; i + 5 <= t.length; i += 5) { if (!/[a-i]/.test(t[i])) return null; var m = t[i + 3] === '_' ? null : parseInt(t[i + 3], 36), c = t[i + 4] === '_' ? null : parseInt(t[i + 4], 36); if ((m === null || m <= 21) && (c === null || c <= 23)) o.o[t[i] + parseInt(t[i + 1], 36) + '.' + parseInt(t[i + 2], 36)] = [m, c]; }
-    if (ver < 3) { var z = OLD[o.s]; if (o.s !== 1) o.o = {}; o.w = Math.round(o.w * z / HF); o.d = Math.round(o.d * z / HF); o.h = Math.round(o.h * z / U); o.s = 0; } // korábbi linkek
+    for (i = L; i + 5 <= t.length; i += 5) { if (!/[a-i]/.test(t[i])) return null; var m = t[i + 3] === '_' ? null : parseInt(t[i + 3], 36), c = t[i + 4] === '_' ? null : parseInt(t[i + 4], 36); if ((m === null || m <= 25) && (c === null || c <= 23)) o.o[t[i] + parseInt(t[i + 1], 36) + '.' + parseInt(t[i + 2], 36)] = [m, c]; }
+    if (ver < 3) { var z = OLD[o.s]; if (o.s !== 1) o.o = {}; o.w = Math.round(o.w * z / 11.35); o.d = Math.round(o.d * z / 11.35); o.h = Math.round(o.h * z / 22.7); o.s = 0; } // korábbi linkek
     return norm(o);
   }
-  function fromHash() { var h = location.hash.match(/^#k([23]?)=(.+)$/); return h && dec(h[2], +(h[1] || 1)); }
-  function keep() { var t = enc(); try { localStorage.setItem('parazslo-kalyha3', t); } catch (e) { } try { history.replaceState(null, '', '#k3=' + t); } catch (e) { } }
+  function fromHash() { var h = location.hash.match(/^#k([234]?)=(.+)$/); return h && dec(h[2], +(h[1] || 1)); }
+  function keep() { var t = enc(); try { localStorage.setItem('parazslo-kalyha4', t); } catch (e) { } try { history.replaceState(null, '', '#k4=' + t); } catch (e) { } }
   function push() { hist.push(JSON.stringify(q)); if (hist.length > 60) hist.shift(); }
   function change(fn, anim) { push(); fn(); norm(q); render(anim); panel(); keep(); }
 
@@ -423,27 +458,34 @@
     if (z === 'door') { var dw = h.dw, dh = h.dh, e = Math.max(dw, dh) + 14; v = [m - e / 2, -(h.dy + dh / 2) - e / 2, e, e]; }
     return '<svg viewBox="' + v.map(f).join(' ') + '" style="' + vars(p.c) + '" aria-hidden="true">' + draw(p, h, false, true).replace(/ data-[pk]="[^"]*"/g, '') + '</svg>';
   }
-  function chip(attr, on, img, t, dis) { return '<button type="button" class="ke-ch" ' + attr + ' aria-pressed="' + !!on + '"' + (dis ? ' disabled' : '') + '><span class="ke-im">' + img + '</span><span class="ke-t">' + t + '</span></button>'; }
+  function chip(attr, on, img, t, dis, mk) { return '<button type="button" class="ke-ch" ' + attr + ' aria-pressed="' + !!on + '"' + (dis ? ' disabled' : '') + '><span class="ke-im">' + img + '</span><span class="ke-t">' + t + '</span>' + (mk ? '<span class="ke-m">' + mk + '</span>' : '') + '</button>'; }
+  // ki gyártja: telefonon az első név, nagy képernyőn mind
+  function who(m) { var a = makers(m); if (!a.length) return 'Egyedi'; if (a.indexOf(q.mk) > 0) { a.splice(a.indexOf(q.mk), 1); a.unshift(q.mk); } var n = a.map(function (i) { return MK[i].s; }); return '<span class="lg">' + n.join(', ') + '</span><span class="sm">' + (n.length > 1 && (n[0] + n.length).length > 10 ? n.length + ' gyártó' : n[0] + (n.length > 1 ? ' +' + (n.length - 1) : '')) + '</span>'; }
   function seg(attr, items, val) { return '<div class="ke-seg" role="group">' + items.map(function (t, i) { return '<button type="button" ' + attr + '="' + i + '" aria-pressed="' + (i === val) + '">' + t + '</button>'; }).join('') + '</div>'; }
   var styHTML = '';
   function part(k, v) {
     var p = copy(q); p.bl = p.br = p.up = 0; if (k !== 'ni') p.ni = 0; p.o = {}; p.h = 0; p.d = 5; p.w = 8;
     if (k === 'top') p.cap = p.fin = 0; if (k === 'cap') p.fin = 0;
-    if (k === 'up') { p.w = 9; p.h = Math.round(165 / (v === KER ? SV[1] : sv(p))); p.belt = 0; } if (k === 'ni') p.h = Math.round(190 / sv(p));
+    if (k === 'up') { p.w = 9; p.h = Math.round(165 / (v === KER ? KV : sv(p))); p.belt = 0; } if (k === 'ni') p.h = Math.round(190 / sv(p));
     if (k === 'bench') { p.bl = BEN[v][0]; p.br = BEN[v][1]; } else p[k] = v; return mini(p, k);
   }
   function panel() {
     var key = tab + mode + (grp[tab] || ''), fresh = P.dataset.key !== key, h = '', l = lim(q), sx = !fresh && P.firstChild ? P.querySelector('.ke-rail') && P.querySelector('.ke-rail').scrollLeft : 0, foc = document.activeElement && P.contains(document.activeElement) ? document.activeElement.getAttribute('data-f') : null;
-    if (tab === 'stilus') { styHTML = styHTML || STY.map(function (s) { return mini(s[1]); }); h = '<div class="ke-rail">' + STY.map(function (s, i) { return chip('data-sty="' + i + '" data-f="s' + i + '"', false, styHTML[i], s[0]); }).join('') + '</div>'; }
+    if (tab === 'stilus') { styHTML = styHTML || STY.map(function (s) { return mini(s[1]); }); h = '<div class="ke-rail">' + STY.map(function (s, i) { return chip('data-sty="' + i + '" data-f="s' + i + '"', false, styHTML[i], s[0], 0, MK[s[1].mk].s); }).join('') + '</div>'; }
     if (tab === 'meret') {
       h = '<div class="ke-size">' + (g.k ? [['w', 'Átmérő', g.W]] : [['w', 'Szélesség', Math.round(g.W)], ['d', 'Mélység', Math.round(g.D)]]).concat([['h', 'Magasság', Math.round(g.H)]]).map(function (a) {
         return '<div class="ke-st"><span>' + a[1] + '</span><button type="button" data-n="' + a[0] + '" data-v="-1" data-f="' + a[0] + '-" aria-label="' + a[1] + ' csökkentése"' + (q[a[0]] <= l[a[0]][0] ? ' disabled' : '') + '>−</button><output>' + a[2] + ' cm</output><button type="button" data-n="' + a[0] + '" data-v="1" data-f="' + a[0] + '+" aria-label="' + a[1] + ' növelése"' + (q[a[0]] >= l[a[0]][1] ? ' disabled' : '') + '>+</button></div>';
-      }).join('') + (g.k ? '<p class="ke-nt">A kerek kályhához 34 cm magas, íves csempe jár, körben 12 darab.</p>' : '<div class="ke-st ke-fm"><span>Csempe magas</span>' + seg('data-s', ['22,7 cm', '34 cm', '45 cm'], q.s) + '</div>') + '</div>';
+      }).join('') + (g.k ? '<p class="ke-nt">A kerek kályhához 34 cm magas, íves csempe jár, körben 12 darab.</p>' : (MK[q.mk].f.length > 1 ? '<div class="ke-st ke-fm"><span>Csempe, cm</span>' + seg('data-s', MK[q.mk].f.map(function (a) { return a.slice(0, 2).map(function (n) { return MK[q.mk].f.length > 2 ? 0 : String(n).replace('.', ','); }).join(' × '); }).map(function (t, i) { return t[0] === '0' ? String(Math.round(MK[q.mk].f[i][1] * 10) / 10).replace('.', ',') : t; }), q.s) + '</div>' : '<p class="ke-nt">' + MK[q.mk].n + ': ' + (MK[q.mk].x ? 'csempeméretet nem közöl, 22 cm-rel rajzoljuk.' : MK[q.mk].f[0].slice(0, 2).join(' × ').replace(/\./g, ',') + ' cm-es csempe.') + '</p>')) + '</div>';
     }
     if (tab === 'csempe' || tab === 'szin') {
-      var cs = tab === 'csempe', ms = cs ? [0, 1, 3] : [0, 1, 2, 3]; h = seg('data-mode', ms.map(function (i) { return ['Alap', 'Kísérő', 'Díszek', 'Egyenként'][i]; }), ms.indexOf(mode)) + '<div class="ke-rail">';
+      var cs = tab === 'csempe', ms = cs ? [4, 0, 1, 3] : [0, 1, 2, 3]; h = seg('data-mode', ms.map(function (i) { return [cs ? 'Minta' : 'Alap', 'Kísérő', 'Díszek', 'Egyenként', 'Gyártó'][i]; }), ms.indexOf(mode)) + '<div class="ke-rail' + (mode === 4 ? ' mk' : '') + '">';
       if (cs && mode === 1) h += PATN.map(function (n, i) { return chip('data-pat="' + i + '" data-f="p' + i + '"', q.pat === i, '<svg viewBox="0 0 60 60" aria-hidden="true">' + rep(5, function (r) { return rep(5, function (c) { return '<rect x="' + c * 12 + '" y="' + (48 - r * 12) + '" width="11" height="11" fill="' + (alt(i, r, c, 5, 5) ? '#B0102A' : '#D8CFC0') + '"/>'; }); }) + '</svg>', n); }).join('') + '<i class="ke-sep"></i>';
-      if (tab === 'csempe') h += MOT.map(function (m, i) { if ((q.s || g.k) && !TALL[i]) return ''; return chip('data-m="' + i + '" data-f="m' + i + '"', paint ? brush[0] === i : mode === 1 ? q.pat && q.m2 === i : q.m === i, '<svg viewBox="-2 -2 104 104" style="' + vars(mode === 1 ? q.c2 : q.c) + '" aria-hidden="true"><use href="#ke-m' + i + '" width="100" height="100"/></svg>', m[0]); }).join('');
+      if (cs && mode === 4) h += MK.map(function (k, i) { var F = k.f[k.f.length - 1], H = F[1] / F[0] * 100, r = H < 140 ? 100 : H < 250 ? 200 : H < 350 ? 300 : 400, m = r === 100 ? k.m[0] : F[2][0]; return chip('data-k="' + i + '" data-f="k' + i + '"', q.mk === i, '<svg viewBox="-3 -3 106 ' + Math.round(H + 6) + '" style="' + vars(q.c) + '" aria-hidden="true"><use href="#ke-m' + tileM(m, r) + '" width="100" height="' + r + '" transform="scale(1 ' + f3(H / r) + ')"/></svg>', k.s, 0, k.p === 1 ? 'Árlista' : k.p ? 'Lejes ár' : 'Ajánlatra'); }).join('');
+      else if (cs) {
+        var mine = allow(q), all = MOT.map(function (m, i) { return i; }), set = mode === 0 ? (g.k ? mine : mine.concat(all.filter(function (i) { return mine.indexOf(i) < 0 && MK[q.mk].m.indexOf(i) >= 0; }))) : mine, rest = g.k ? [] : all.filter(function (i) { return set.indexOf(i) < 0 && (mode === 0 || (sh(q) === 100 && !makers(i).length)); }).sort(function (a, b) { return (makers(a).length ? 0 : 1) - (makers(b).length ? 0 : 1) || a - b; });
+        var one = function (i) { return chip('data-m="' + i + '" data-f="m' + i + '"', paint ? brush[0] === i : mode === 1 ? q.pat && q.m2 === i : q.m === i, '<svg viewBox="-2 -2 104 104" style="' + vars(mode === 1 ? q.c2 : q.c) + '" aria-hidden="true"><use href="#ke-m' + i + '" width="100" height="100"/></svg>', MOT[i][0], 0, who(i)); };
+        h += set.map(one).join('') + (rest.length ? '<i class="ke-sep"></i>' + rest.map(one).join('') : '');
+      }
       else h += COL.map(function (c, i) { return '<button type="button" class="ke-ch ke-sw" title="' + c[0] + '" aria-label="' + c[0] + '" data-c="' + i + '" data-f="c' + i + '" aria-pressed="' + (paint ? brush[1] === i : mode === 1 ? !!q.pat && q.c2 === i : mode === 2 ? q.dc === i : q.c === i) + '"><span class="ke-im"><svg viewBox="-2 -2 104 104" style="' + vars(i) + '" aria-hidden="true"><use href="#ke-m0" width="100" height="100"/></svg></span></button>'; }).join('');
       h += '</div>';
     }
@@ -458,28 +500,36 @@
   }
   function hint() { $('.ke-hint').textContent = !paint ? '' : tab === 'csempe' ? 'Válassz mintát, aztán húzd az ujjad a csempéken.' : tab === 'szin' ? 'Válassz színt, aztán húzd az ujjad a csempéken.' : ''; }
   function setMode(m) { mode = m; paint = m === 3 && (tab === 'csempe' || tab === 'szin'); K.classList.toggle('paint', paint); }
-  function open(t, g1) { tab = t; if (g1) grp[t] = g1; setMode(t === 'csempe' && mode === 2 || t !== 'csempe' && t !== 'szin' ? 0 : mode); panel(); }
+  function open(t, g1) { tab = t; if (g1) grp[t] = g1; setMode(t !== 'csempe' && mode === 4 || t === 'csempe' && mode === 2 || t !== 'csempe' && t !== 'szin' ? 0 : mode); panel(); }
   var toastT = 0; function toast(t) { var e = $('.ke-toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { e.classList.remove('on'); }, 2600); }
 
   P.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return; var d = b.dataset;
     if (d.sty) return change(function () { q = copy(STY[+d.sty][1]); Z = 1; C = null; }, true);
     if (d.n) return change(function () { q[d.n] += +d.v; });
-    if (d.s) { if (+d.s === q.s) return; return change(function () { q.h = Math.round(q.h * SV[q.s] / SV[+d.s]); q.s = +d.s; q.o = {}; }, true); }
-    if (d.mode) { setMode((tab === 'csempe' ? [0, 1, 3] : [0, 1, 2, 3])[+d.mode]); return panel(); }
+    if (d.s) { if (+d.s === q.s) return; return change(function () { resize(q, function () { q.s = +d.s; }); clean(q); if (sv(q) > 50 && (g.bl || g.brc)) toast('Ilyen magas csempéből padkát nem rajzolunk.'); }, true); }
+    if (d.mode) { setMode((tab === 'csempe' ? [4, 0, 1, 3] : [0, 1, 2, 3])[+d.mode]); return panel(); }
     if (d.g) { grp[tab] = d.g; return panel(); }
-    if (d.pat) return change(function () { q.pat = +d.pat; if (q.pat && q.m2 === q.m && q.c2 === q.c) q.m2 = q.m === 0 ? 3 : 0; });
-    if (d.m) { if (paint) { brush[0] = +d.m; return panel(); } return change(function () { if (mode === 1) { q.m2 = +d.m; if (!q.pat) q.pat = 1; } else q.m = +d.m; wipe(0); }); }
+    if (d.k) { if (+d.k === q.mk) return; return change(function () { var r = g.k; setMk(q, +d.k); toast(MK[q.mk].n + ', ' + MK[q.mk].t + (r && !q.up ? '. Kerek kályhához nem találtunk náluk csempét.' : '')); }, true); }
+    if (d.pat) return change(function () { q.pat = +d.pat; if (q.pat && q.m2 === q.m && q.c2 === q.c) { var a = allow(q).filter(function (m) { return m !== q.m; }); if (a.length) q.m2 = a.indexOf(0) >= 0 ? 0 : a[0]; else q.c2 = q.c === 3 ? 0 : 3; } });
+    if (d.m) { if (paint) { brush[0] = +d.m; return panel(); } return change(function () { if (mode === 1) { q.m2 = +d.m; if (!q.pat) q.pat = 1; } else { q.m = +d.m; var a = makers(q.m); if (a.length && a.indexOf(q.mk) < 0) { var k = q.m; setMk(q, a[0]); q.m = k; toast('Gyártja: ' + MK[q.mk].n + '. Átváltottunk rájuk.'); } fitS(q); clean(q); } wipe(0); }); }
     if (d.c) { if (paint) { brush[1] = +d.c; return panel(); } return change(function () { var n = +d.c; if (mode === 2) { q.dc = n; if (!(q.cor || q.cap || q.fin || q.belt || q.ni > 2 || q.base === 4)) toast('Díszt a Díszek fülön tehetsz rá.'); return; } if (mode === 1) { q.c2 = n; if (!q.pat) q.pat = 1; } else { if (q.c2 === q.c) q.c2 = n; if (q.dc === q.c) q.dc = n; q.c = n; } wipe(1); }); }
     if (d.r) return change(function () {
       var v = +d.v; if (d.r === 'bench') { q.bl = BEN[v][0]; q.br = BEN[v][1]; } else q[d.r] = v;
-      if (d.r === 'up') { if (g.k && v !== KER) { q.w = Math.max(q.w, 9); q.h = Math.round(q.h * SV[1] / SV[q.s]); } if (v === KER && !g.k) { q.h = Math.round(q.h * SV[q.s] / SV[1]); q.o = {}; } if (v && v !== KER) q.h = Math.max(q.h, Math.round((v === 4 ? 180 : 140) / SV[q.s])); }
+      if (d.r === 'up') {
+        var was = g.k; q.up = was ? KER : 0; var H = q.h * sv(q); q.up = v;
+        if (v === KER && !was) { q.o = {}; if (q.mk !== 0 && q.mk !== 11) { q.mk = 0; q.s = 0; toast('Íves csempét a Szentesi árlistáján találtunk, átváltottunk rájuk.'); } }
+        if (was && v !== KER) q.w = Math.max(q.w, 9);
+        q.h = Math.round(H / sv(q)); if (v && v !== KER) q.h = Math.max(q.h, Math.round((v === 4 ? 180 : 140) / sv(q))); clean(q);
+      }
+
       if (g.k && (d.r === 'cap' || d.r === 'cor' || d.r === 'bench') && v) toast('Kerek kályhára ez nem tehető.');
       if (d.r === 'ni' && v) { norm(q); while (!geo(q).nok && q.h < lim(q).h[1]) q.h++; if (!geo(q).nok) { q.ni = 0; toast('Ide most nem fér. Válassz magasabb kályhát.'); } }
       if (d.r === 'cap' && v && q.dc === q.c) q.dc = q.c === 1 ? 0 : 1;
     });
   });
   function wipe(i) { Object.keys(q.o).forEach(function (k) { q.o[k][i] = null; if (q.o[k][0] === null && q.o[k][1] === null) delete q.o[k]; }); }
+  $('.ke-mk').addEventListener('click', function () { tab = 'csempe'; setMode(4); panel(); });
   $('.ke-tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) open(b.dataset.tab); });
   $('.ke-tabs').addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; var a = $$('.ke-tabs button'), i = (a.indexOf(document.activeElement) + d + a.length) % a.length; a[i].focus(); open(a[i].dataset.tab); });
 
@@ -488,7 +538,7 @@
     var k = el && el.getAttribute && el.getAttribute('data-k'); if (!k || k === drag.last) return; drag.last = k;
     var i = tab === 'csempe' ? 0 : 1, o = q.o[k] || [null, null]; if (o[i] === brush[i]) return;
     o[i] = brush[i]; q.o[k] = o; drag.did = true;
-    var c = o[1] === null ? q.c : o[1]; if (o[0] !== null) el.setAttribute('href', '#ke-m' + tileM(o[0], g.k ? 175 : SH[q.s])); if (i) el.setAttribute('style', vars(c) + ';--gv:' + pal[c].g);
+    var c = o[1] === null ? q.c : o[1]; if (o[0] !== null) el.setAttribute('href', '#ke-m' + tileM(o[0], sh(q))); if (i) el.setAttribute('style', vars(c) + ';--gv:' + pal[c].g);
   }
   // két ujj: nagyítás; egy ujj nagyított képen: mozgatás. A böngésző saját görgetését csak ilyenkor tiltjuk.
   S.addEventListener('touchmove', function (e) { if (e.cancelable && (e.touches.length > 1 || Z > 1.01 || paint || (drag && (drag.t === 'w' || drag.t === 'h')))) e.preventDefault(); }, { passive: false });
@@ -531,45 +581,62 @@
      Belső anyag: ugyanott, segédanyag-lista, 2022. ősz. Mennyiség: egy 4 × 2,5 × 7 csempés kályha anyaglistája (tuzvarazslo.ewk.hu) arányosítva. */
   var CU = 5500, RED = { 6: 1, 8: 1, 18: 1, 21: 1 }, PLAIN = { 0: 1, 1: 1, 2: 1, 18: 1 }, PAINT = { 6: 1, 11: 1, 17: 1 };
   function cost(q, g) {
-    var L = {}, own = [], v3 = q.s, round = g.k, P22 = v3 === 0 && !round;
-    function add(k, name, n, u, col) { var e = L[k] = L[k] || { t: name, n: 0, s: 0, x: 0 }; e.n += n; e.s += n * u * CU * (RED[col] ? 1.1 : 1); if (RED[col]) e.x = 1; }
-    function cls(a) { var m = a[0]; if (!P22) return m === 16 || m === 19 ? 1 : 0; return PLAIN[m] ? 0 : PAINT[m] ? 2 : 1; }
-    var NM = ['Sima, keretes vagy kapus csempe', 'Mintás csempe', 'Kézzel festett csempe'], UN = round ? (g.W < 80 ? [1.7, 2.5] : [1.8, 2.6]) : v3 === 1 ? [1.5, 2.3] : v3 === 2 ? [2, 2.8] : [1, 1.8, 2.7], HU = [.8, 1.2, 1.6][v3], CO = [1.5, 2.5, 3.5][v3];
-    if (v3) NM = ['Sima csempe, ' + (v3 === 1 ? 34 : 45) + ' cm magas', 'Mintás csempe, ' + (v3 === 1 ? 34 : 45) + ' cm magas']; if (round) NM = ['Sima íves csempe, 34 cm magas', 'Mintás íves csempe, 34 cm magas'];
-    function whole(a, n) { var c = cls(a); add('c' + c, NM[c], n, UN[c], a[1]); }
+    sz(q); var L = {}, own = [], round = g.k, M = MK[q.mk], tall = sh(q) !== 100, ref = 0, refOK = round || g.v < 50, lei = 0;
+    // Szentesi árlista egységekben, a gyártó méretéhez legközelebbi csempével; ez a támpont a többieknél is
+    var v3 = round ? 0 : g.v < 31 ? 0 : g.v < 40 ? 1 : 2;
+    function unit(k, m) {
+      if (k === 'm') { if (round) return g.W < 80 ? (m === 19 || m === 16 ? 2.5 : 1.7) : (m === 19 || m === 16 ? 2.6 : 1.8); if (v3) return [0, 1.5, 2][v3] + (m === 16 || m === 19 ? .8 : 0); return PLAIN[m] ? 1 : PAINT[m] ? 2.7 : 1.8; }
+      return { fel: [.8, 1.2, 1.6][v3], sa: [1.5, 2.5, 3.5][v3], fr: 1.5, fs: 1.8, pk: round ? 2 : q.top === 0 ? 2 : 2.5, ps: q.top === 0 ? 2.5 : 3, fd: round ? 2 : .8, lb: round ? 2.5 : q.base === 5 ? 2 : 1.5, ls: 2, tc: 1.2, td: .5 }[k];
+    }
+    function cash(k, m) {
+      if (q.mk === 0) return unit(k, m) * CU;
+      if (q.mk === 1) return k === 'm' ? (m === 0 || m === 18 ? 4465 : 8848) : k === 'tc' ? 6663 : k === 'td' ? 2268 : null;
+      if (q.mk === 2) { if (k === 'm') return m === 0 || m === 1 || m === 18 ? [3366, 3556][q.s] : null; return { fel: [3366, 3556][q.s], sa: [6731, 7112][q.s], fr: 3556, fs: 6223, pk: q.top === 0 ? 7112 : 8890, ps: 10668, lb: 5334, ls: 7112, tc: 5334, td: 2845 }[k] || null; }
+      return null;
+    }
+    function shade(c) { return q.mk === 0 ? (RED[c] ? 1.1 : 1) : q.mk === 2 ? 1 + ({ 3: 0, 9: 0, 10: 0, 1: 10, 2: 12, 5: 12, 6: 5, 0: 15, 7: 15, 11: 15, 12: 15, 13: 15, 14: 15 }[c] === undefined ? 20 : { 3: 0, 9: 0, 10: 0, 1: 10, 2: 12, 5: 12, 6: 5, 0: 15, 7: 15, 11: 15, 12: 15, 13: 15, 14: 15 }[c]) / 100 : 1; }
+    function add(k, name, n, col, m) { var key = k === 'm' ? 'm' + m : k, e = L[key] = L[key] || { t: name, n: 0, s: 0, x: 0, r: 0 }, p = cash(k, m), f0 = shade(col); e.n += n; if (p === null) e.q = 1; else e.s += n * p * f0; e.r += n * unit(k, m) * CU; if (f0 > 1) e.x = 1; }
+    var back = M.m.indexOf(0) >= 0 ? 0 : q.m, dim = round ? ', 34 cm' : tall ? ', ' + String(Math.round(g.v * 10) / 10).replace('.', ',') + ' cm' : '';
+    function whole(a, n) { var m = tall || round ? (TALL[a[0]] ? a[0] : 0) : a[0]; add('m', MOT[m][0] + (round ? ' íves' : '') + ' csempe' + dim, n, a[1], m); }
     // egy fal n fél csempe széles; a két szélét a sarokcsempe adja
     function wall(key, nr, n, i0, i1, mul) {
-      var nc = Math.ceil(n / 2); for (var r = 0; r < nr; r++) { var i = i0; for (; i + 1 < i1; i += 2) whole(key ? tileAt(q, key, r, Math.min(nc - 1, i >> 1), nr, nc) : [0, q.c], mul); if (i < i1) add('fel', 'Feles csempe', mul, HU, q.c); }
+      var nc = Math.ceil(n / 2); for (var r = 0; r < nr; r++) { var i = i0; for (; i + 1 < i1; i += 2) whole(key ? tileAt(q, key, r, Math.min(nc - 1, i >> 1), nr, nc) : [back, q.c], mul); if (i < i1) add('fel', 'Feles csempe', mul, q.c); }
     }
     var ring = function (t) { return 2 * (t.nw + t.nd); }, side = function (n) { return Math.ceil((n - 2) / 2); }, around = function (a, b) { return 2 * side(a) + 2 * side(b); };
-    var area = 0, vol = 0, pk = q.top === 0 ? [2, 2.5] : [2.5, 3], lid = 0;
+    var area = 0, vol = 0, lid = 0;
     g.t.forEach(function (t, i) {
       var next = g.t[i + 1];
       if (round) {
-        for (var r = 0; r < t.nr; r++) for (var c = 0; c < 12; c++) whole(c < 6 ? tileAt(q, 'a', r, c, t.nr, 6) : [0, q.c], 1);
-        if (t.fr) add('fr', 'Íves frízelem', 12, 1.5, q.dc); add('pk', 'Íves párkányelem', 12, 2, q.c); add('fd', 'Íves fedőcsempe', 12, 2, q.c);
+        for (var r = 0; r < t.nr; r++) for (var c = 0; c < 12; c++) whole(c < 6 ? tileAt(q, 'a', r, c, t.nr, 6) : [back, q.c], 1);
+        if (t.fr) add('fr', 'Íves frízelem', 12, q.dc); add('pk', 'Íves párkányelem', 12, q.c); add('fd', 'Íves fedőcsempe', 12, q.c);
         area += Math.PI * g.W * t.Ht / 1e4; vol += Math.PI * g.R * g.R * t.Ht / 1e6; return;
       }
       wall(t.k[0], t.nr, t.nw, 1, t.nw - 1, 1); wall(t.k[1], t.nr, t.nd, 1, t.nd - 1, 2); wall('', t.nr, t.nw, 1, t.nw - 1, 1); // elöl, kétoldalt, hátul
-      add('sa', q.cor === 5 ? 'Íves sarokcsempe' : 'Sarokcsempe', 4 * t.nr, CO, q.c);
-      if (t.fr) { add('fr', 'Frízcsempe', around(t.nw, t.nd), 1.5, q.dc); add('fs', 'Fríz sarokelem', 4, 1.8, q.dc); }
-      add('pk', 'Párkányelem', around(t.nw, t.nd), pk[0], q.c); add('ps', 'Párkány sarokelem', 4, pk[1], q.c);
+      add('sa', q.cor === 5 ? 'Íves sarokcsempe' : 'Sarokcsempe', 4 * t.nr, q.c);
+      if (t.fr) { add('fr', 'Frízcsempe', around(t.nw, t.nd), q.dc); add('fs', 'Fríz sarokelem', 4, q.dc); }
+      add('pk', 'Párkányelem', around(t.nw, t.nd), q.c); add('ps', 'Párkány sarokelem', 4, q.c);
       lid += (t.W * t.D - (next ? next.W * next.D : 0)) / U / U; area += ring(t) * HF * t.Ht / 1e4; vol += t.W * t.D * t.Ht / 1e6;
     });
-    if (!round) add('fd', 'Fedőcsempe', Math.ceil(lid), .8, q.c);
+    if (!round) add('fd', 'Fedőcsempe', Math.ceil(lid), q.c);
     [['e', g.bl], ['f', g.brc]].forEach(function (b) {
       if (!b[1]) return; wall(b[0], g.br, b[1], 0, b[1] - 1, 1); wall('', g.br, b[1], 0, b[1] - 1, 1); wall(b[0] === 'f' ? 'g' : '', g.br, q.d, 1, q.d - 1, 1); wall('', g.br, q.d, 1, q.d - 1, -1);
-      add('sa', 'Sarokcsempe', 2 * g.br, CO, q.c); area += 2 * b[1] * HF * g.bh / 1e4; vol += b[1] * HF * g.D * g.bh / 1e6;
+      add('sa', 'Sarokcsempe', 2 * g.br, q.c); area += 2 * b[1] * HF * g.bh / 1e4; vol += b[1] * HF * g.D * g.bh / 1e6;
     });
     // az ajtó és a középső elem helyére nem kell egész csempe
     var tw = round ? 19.4 : U, gap = Math.floor(g.dw / tw) * Math.floor(g.dh / g.v) + (q.ni && g.nok && !round ? Math.floor(g.n.w / U) * Math.floor(g.n.h / g.v) : 0); if (gap) whole([q.m, q.c], -gap);
     if (q.base > 3) {
       var per = round ? Math.ceil(Math.PI * g.W / 34.35) : 0, fw = q.w + g.bl + g.brc;
-      if (round) add('lb', 'Íves lábazati elem', per, 2.5, q.dc); else { add('lb', q.base === 5 ? 'Áttört lábazati csempe' : 'Lábazati csempe', around(fw, q.d), q.base === 5 ? 2 : 1.5, q.dc); add('ls', 'Lábazati sarokelem', 4, 2, q.dc); }
+      if (round) add('lb', 'Íves lábazati elem', per, q.dc); else { add('lb', q.base === 5 ? 'Áttört lábazati csempe' : 'Lábazati csempe', around(fw, q.d), q.dc); add('ls', 'Lábazati sarokelem', 4, q.dc); }
     }
-    add('tc', 'Tisztítócsempe', 2, 1.2, q.c); add('td', 'Tisztítódugó', 2, .5, q.c); if (!round) whole([0, q.c], -2);
-    ['c0', 'c1', 'c2', 'fel'].forEach(function (k) { var e = L[k]; if (!e) return; if (e.n <= 0) { delete L[k]; return; } var n = Math.ceil(e.n * 1.05); e.s *= n / e.n; e.n = n; }); // 5% tartalék
-    var order = ['c0', 'c1', 'c2', 'fel', 'sa', 'fr', 'fs', 'pk', 'ps', 'fd', 'lb', 'ls', 'tc', 'td'], tiles1 = order.filter(function (k) { return L[k]; }).map(function (k) { var e = L[k]; return [e.t, e.n + ' db', e.s]; });
+    add('tc', 'Tisztítócsempe', 2, q.c); add('td', 'Tisztítódugó', 2, q.c); if (!round) whole([back, q.c], -2);
+    var ms = Object.keys(L).filter(function (k) { return /^m\d/.test(k); }).sort(function (a, b) { return L[b].n - L[a].n; });
+    // levonás után mínuszba futó tétel a legnagyobbat csökkenti
+    ms.forEach(function (k) { if (L[k].n < 0 && ms[0] !== k) { var b = L[ms[0]], f1 = (b.n + L[k].n) / b.n; b.n += L[k].n; b.s *= f1; b.r *= f1; L[k].n = 0; } });
+    ms.concat('fel').forEach(function (k) { var e = L[k]; if (!e) return; if (e.n <= 0) { delete L[k]; return; } var n = Math.ceil(e.n * 1.05); e.s *= n / e.n; e.r *= n / e.n; e.n = n; }); // 5% tartalék
+    var order = ms.concat(['fel', 'sa', 'fr', 'fs', 'pk', 'ps', 'fd', 'lb', 'ls', 'tc', 'td']).filter(function (k) { return L[k]; }), miss = 0, tiles1 = order.map(function (k) {
+      var e = L[k], t = null; ref += e.r; if (e.q) { miss++; if (q.mk === 9 && /^m/.test(k)) t = String(e.n * 82).replace(/\B(?=(\d{3})+$)/g, '\u00a0') + '\u00a0lei-től'; }
+      return [e.t, e.n + ' db', e.q ? null : e.s, t];
+    });
     // belső anyagok: a mintakályha fala 4,69 m², térfogata 0,82 m³
     var a = area / 4.69, b = vol / .82, up = Math.ceil, bricks = up(64 * b), foot = round ? Math.PI * g.W : 2 * (g.xr - g.xl + g.D);
     if (q.base === 0 || q.base === 2 || q.base === 3) bricks += up(foot * 12 * g.b / 1e6 * 400);
@@ -583,17 +650,22 @@
     if (q.top > 1 && q.top < 7) own.push(TOP[q.top][0].toLowerCase()); if (!round && q.cor && q.cor < 5) own.push('sarokoszlopok'); if (q.cap && !round) own.push('4 sarokcsúcs'); if (q.fin) own.push('tetődísz'); if (q.belt && q.belt < 4 && !round) own.push('díszöv');
     if (q.ni && g.nok) own.push(['', 'fülke', 'sütőajtó', 'dombormű', 'dombormű', 'dombormű'][q.ni]); if (q.bl || q.br) own.push('a padka fedlapja'); if (q.base === 1) own.push('lábak és vaskeret');
     var G = [['Kályhacsempe', tiles1], ['Belső anyagok', inner], ['Ajtó és szerelvények', iron]].map(function (x) { return { t: x[0], r: x[1], s: x[1].reduce(function (m, y) { return m + y[2]; }, 0) }; });
-    return { g: G, own: own, red: order.some(function (k) { return L[k] && L[k].x; }), s: G.reduce(function (m, x) { return m + x.s; }, 0) };
+    return { g: G, own: own, miss: miss, all: miss === order.length, ref: refOK && miss > 2 ? ref : 0, red: order.some(function (k) { return L[k].x && !L[k].q; }), s: G.reduce(function (m, x) { return m + x.s; }, 0) };
   }
   function ft(n, to) { to = to || 100; return String(Math.round(n / to) * to).replace(/\B(?=(\d{3})+$)/g, '\u00a0') + '\u00a0Ft'; }
   var D = document.querySelector('.ke-calc'), last = null;
+  function cell(y) { return y[2] === null ? y[3] || 'ajánlatra' : ft(y[2]); }
+  var SRC = { 0: 'Csempe: <a href="https://www.szentesicserepkalyha.hu/termekek/KALYHACSEMPE/ARLISTA" rel="noopener">Szentesi árlista</a>, 2026. február.', 1: 'Csempe: <a href="https://orbankalyha.hu/termekkategoria/kalyhacsempek-kandallocsempek/nadasd-keramia-kalyhacsempek/" rel="noopener">Orbán Cserépkályhabolt</a> bolti árai, 2026. december.', 2: 'Csempe: <a href="https://www.kalyhahaz.hu/kalyhacsempe/" rel="noopener">Kályhaház árlista</a>, 2025. január, ma több lehet.', 9: 'Csempe: a <a href="https://teracota.ro/categorie-produs/alte-articole/placi-de-teracota/" rel="noopener">gyártó webáruházában</a> 82–88 lej darabja, forintra nem váltottuk át.' };
   function price() {
-    var r = last = cost(q, g); $('.ke-cb', D).innerHTML = '<p class="ke-tot"><span>Anyagár összesen, bruttó</span><strong>kb. ' + ft(r.s, 10000) + '</strong></p><p class="ke-csum">' + $('.ke-dimt').textContent + ' · ' + MOT[q.m][0].toLowerCase() + ', ' + COL[q.c][0].toLowerCase() + '</p>' +
-      r.g.map(function (x) { return '<table><caption><span>' + x.t + '</span><b>' + ft(x.s, 1000) + '</b></caption><tbody>' + x.r.map(function (y) { return '<tr><th scope="row">' + y[0] + '</th><td>' + y[1] + '</td><td>' + ft(y[2]) + '</td></tr>'; }).join('') + '</tbody></table>'; }).join('') +
+    var r = last = cost(q, g), M = MK[q.mk]; $('.ke-cb', D).innerHTML = '<p class="ke-tot"><span>' + (r.all ? 'Anyagár csempe nélkül, bruttó' : r.miss ? 'Anyagár az ajánlatra váró tételek nélkül, bruttó' : 'Anyagár összesen, bruttó') + '</span><strong>kb. ' + ft(r.s, 10000) + '</strong></p><p class="ke-csum">Csempe: <a href="' + M.u + '" rel="noopener">' + M.n + '</a>, ' + M.t + '<br>' + $('.ke-dimt').textContent + ' · ' + MOT[q.m][0].toLowerCase() + ', ' + COL[q.c][0].toLowerCase() + '</p>' +
+      (r.ref ? '<p class="ke-own">' + (M.p === 2 ? '<b>A gyártó lejben árulja a csempét,</b> a sarkot és a párkányt ajánlatra. ' : r.all ? '<b>' + M.n + ' ajánlatra ad árat.</b> ' : '<b>Néhány elemnek nincs nyilvános ára.</b> ') + 'Támpont: ennyi csempe a Szentesi árlistáján kb. ' + ft(r.ref, 10000) + ' lenne.</p>' : r.all ? '<p class="ke-own"><b>' + M.n + ' ajánlatra ad árat.</b> Ezzel a darabszámmal már tudsz kérni.</p>' : '') +
+      r.g.map(function (x) { return '<table><caption><span>' + x.t + '</span><b>' + (x.s ? ft(x.s, 1000) : 'ajánlatra') + '</b></caption><tbody>' + x.r.map(function (y) { return '<tr><th scope="row">' + y[0] + '</th><td>' + y[1] + '</td><td>' + cell(y) + '</td></tr>'; }).join('') + '</tbody></table>'; }).join('') +
       (r.own.length ? '<p class="ke-own"><b>Nincs az összegben, erre kérj ajánlatot:</b> ' + r.own.join(', ') + '.</p>' : '');
+    $('.ke-src', D).innerHTML = SRC[q.mk] || M.n + ' honlapján nem találtunk árat.';
+    $('.ke-red', D).textContent = q.mk === 2 ? 'A gyártó színfelárát beleszámoltuk. Ahol a szín nincs a listáján, a legmagasabb, 20%-os felárral számoltunk.' : 'A vörös, terrakotta és mályva mázak 10% felárával számoltunk.';
     $('.ke-red', D).hidden = !r.red; if (D.showModal) D.showModal(); else D.setAttribute('open', ''); D.scrollTop = 0; $('.ke-cs', D).scrollTop = 0;
   }
-  function plain() { return 'Kályhám anyagára: kb. ' + ft(last.s, 10000) + '\n' + $('.ke-dimt').textContent + '\n' + last.g.map(function (x) { return '\n' + x.t + ': ' + ft(x.s, 1000) + '\n' + x.r.map(function (y) { return '- ' + y[0] + ': ' + y[1] + ', ' + ft(y[2]); }).join('\n'); }).join('\n') + (last.own.length ? '\n\nNincs benne: ' + last.own.join(', ') : '') + '\n\nBecslés, nem ajánlat. Munkadíj, szállítás és kémény nélkül.\n' + link(); }
+  function plain() { return 'Kályhám anyagára: kb. ' + ft(last.s, 10000) + (last.all ? ' csempe nélkül' : last.miss ? ' az ajánlatra váró tételek nélkül' : '') + '\nCsempe: ' + MK[q.mk].n + ', ' + MK[q.mk].t + '\n' + $('.ke-dimt').textContent + '\n' + last.g.map(function (x) { return '\n' + x.t + ': ' + (x.s ? ft(x.s, 1000) : 'ajánlatra') + '\n' + x.r.map(function (y) { return '- ' + y[0] + ': ' + y[1] + ', ' + cell(y); }).join('\n'); }).join('\n') + (last.own.length ? '\n\nNincs benne: ' + last.own.join(', ') : '') + '\n\nBecslés, nem ajánlat. Munkadíj, szállítás és kémény nélkül.\n' + link(); }
   function shut() { if (D.close) D.close(); else D.removeAttribute('open'); }
   $('.ke-price').addEventListener('click', price);
   D.addEventListener('click', function (e) {
@@ -602,15 +674,15 @@
   });
 
   /* ---------- gombok ---------- */
-  function link() { return location.href.split('#')[0] + '#k3=' + enc(); }
+  function link() { return location.href.split('#')[0] + '#k4=' + enc(); }
   function copyText(t) { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t); return Promise.reject(); }
   K.addEventListener('click', function (e) {
     var b = e.target.closest('[data-a]'); if (!b) return; var a = b.dataset.a;
     if (a === 'undo' && hist.length) { q = JSON.parse(hist.pop()); render(); panel(); keep(); }
     if (a === 'zi' || a === 'zo') zoomAt(a === 'zi' ? Z * 1.7 : Z / 1.7, stage.clientWidth / 2, stage.clientHeight * (Z > 1.01 ? .5 : .55), true);
     if (a === 'dice') change(function () {
-      var R = function (n) { return Math.floor(Math.random() * n); }, some = function (n, p) { return Math.random() < p ? 1 + R(n) : 0; }, n = mk({}), k; n.s = R(3) ? 0 : 1 + R(2); k = U / SV[n.s];
-      n.w = 6 + R(8); n.d = 4 + R(4); n.h = Math.round((6 + R(4)) * k); n.up = some(5, .6); if (n.up === KER) n.h = 4 + R(2); n.c = R(24); n.m = n.s || n.up === KER ? [0, 16, 19][R(3)] : R(22); n.m2 = n.s || n.up === KER ? [0, 16, 19][R(3)] : R(22); n.c2 = R(2) ? n.c : R(24); n.dc = R(2) ? n.c2 : R(24); n.pat = some(7, .5);
+      var R = function (n) { return Math.floor(Math.random() * n); }, some = function (n, p) { return Math.random() < p ? 1 + R(n) : 0; }, n = mk({}), k; n.mk = R(12); n.s = R(MK[n.mk].f.length); k = 22.7 / sv(n); var pk = function () { var a = allow(n); return a[R(a.length)]; };
+      n.w = 6 + R(8); n.d = 4 + R(4); n.h = Math.round((6 + R(4)) * k); n.up = some(5, .6); if (n.up === KER) { if (n.mk !== 0 && n.mk !== 11) n.up = 1; else n.h = 4 + R(2); } n.c = R(24); n.m = pk(); n.m2 = pk(); n.c2 = R(2) ? n.c : R(24); n.dc = R(2) ? n.c2 : R(24); n.pat = some(7, .5);
       n.top = R(8); n.base = R(6); n.door = R(6); n.ds = R(5); var b = BEN[some(5, .35)]; n.bl = b[0]; n.br = b[1]; n.cor = some(5, .45); n.cap = some(5, .4); n.fin = some(5, .3); n.belt = some(7, .4); n.ni = some(5, .35); q = n; Z = 1; C = null;
     }, true);
     if (a === 'link') {
@@ -630,7 +702,7 @@
     im.onload = function () {
       var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d'); x.fillStyle = lit ? '#17120F' : '#FAF8F5'; x.fillRect(0, 0, W, H); x.drawImage(im, 0, 0, W, H);
       x.fillStyle = lit ? '#F3E8D6' : INK; x.textBaseline = 'top'; x.font = '300 ' + Math.round(W * .045) + 'px "Noto Serif Display", Georgia, serif'; x.fillText('Parázsló', W * .04, W * .035);
-      x.font = '400 ' + Math.round(W * .02) + 'px "Inter Tight", Arial, sans-serif'; x.fillText('parazslo.hu · ' + $('.ke-dimt').textContent + $('.ke-cnt').textContent, W * .04, W * .1);
+      x.font = '400 ' + Math.round(W * .02) + 'px "Inter Tight", Arial, sans-serif'; x.fillText('parazslo.hu · ' + $('.ke-dimt').textContent + ' · Csempe: ' + MK[q.mk].n, W * .04, W * .1);
       cv.toBlob(function (bl) {
         var file = window.File ? new File([bl], 'kalyham.png', { type: 'image/png' }) : null;
         if (matchMedia('(pointer:coarse)').matches && file && navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file] }).catch(function () { });
@@ -642,7 +714,7 @@
   }
 
   /* ---------- indulás ---------- */
-  var saved = null; try { ['3', '2', ''].some(function (n) { saved = dec(localStorage.getItem('parazslo-kalyha' + n), +(n || 1)); return saved; }); } catch (e) { }
+  var saved = null; try { ['4', '3', '2', ''].some(function (n) { saved = dec(localStorage.getItem('parazslo-kalyha' + n), +(n || 1)); return saved; }); } catch (e) { }
   q = fromHash() || saved || copy(STY[0][1]); norm(q);
   render(true); panel();
   addEventListener('hashchange', function () { var n = fromHash(); if (n) { q = n; render(true); panel(); } });

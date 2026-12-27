@@ -1,9 +1,27 @@
 def ic(d): return f'<svg viewBox="0 0 20 20" aria-hidden="true">{d}</svg>'
 
 
+# név, hely, oldal, csempeméret, mit készít, ár
+MAKERS = (
+    ('Szentesi Cserépkályha', 'Szentes', 'https://www.szentesicserepkalyha.hu/', '22,7 × 22,7, 34 vagy 45,4 cm', 'Kapus, sima, szemes, dekorált és gyűrt csempe, íves csempe kerek kályhához.', 'Árlista, 2026'),
+    ('Nádasd Kerámia', 'Borsodnádasd', 'https://www.nadasdkeramia.hu/', '22,5 × 25,5 cm', 'Kapus és sima csempe tulipánnal, szarvassal, pipaccsal, életfával.', 'Bolti ár, 2026'),
+    ('Kályhaház', 'Bánd', 'https://www.kalyhahaz.hu/kalyhacsempe/', '22 × 22 és 22 × 25 cm', 'Kapus, keretes és sima csempe, fríz, talapzat, legyező.', 'Árlista, 2025'),
+    ('Költőcsempe', 'Szada', 'https://www.koltocsempe.hu/', '22,5 × 22,5 cm-től 45,3 cm magasig', 'Tányéros, gyémántos, golyós, kapus csempe. A Nádasddal egy cég, a két család összeépíthető.', 'Ajánlatra'),
+    ('MatKerámia', 'Magyarszombatfa', 'https://www.matkeramia.hu/kalyhacsempe/', '22 × 22, 25, 44 vagy 66 cm', 'Szecessziós pipacs és búzavirág, mélykapus, mélytányéros, sima.', 'Ajánlatra'),
+    ('KeramikArt', 'Pécs', 'https://keramikart.hu/viszonteladoknak/kalyhacsempek/', 'Méretet nem közöl', 'Barokk, reneszánsz, kapus és szemes csempe, egyedi mázak.', 'Ajánlatra'),
+    ('Vilmos Kályha', 'Marcali', 'https://www.vilmoskalyha.hu/kalyhacsempe/', 'Méretet nem közöl', 'Kézzel nyomott, kézzel festett csempe, saját tervek.', 'Ajánlatra'),
+    ('Lehr', 'Esztergom', 'http://www.lehr.hu/kalyhacsempe/', '22 × 22 és 22 × 28 cm', 'Kazettás, kapus, szarvasos, tiroli és barokk csempe.', 'Ajánlatra'),
+    ('Amrita', 'Kézdivásárhely', 'https://www.amrita.ro/', '23 × 23 cm', 'Régi erdélyi csempék újraalkotása, kézzel festve.', 'Ajánlatra'),
+    ('Teracota Mediaș', 'Medgyes', 'https://teracota.ro/', '22 × 24 cm', '1906 óta kézzel festett erdélyi csempe.', '82–88 lej / db'),
+    ('Sommerhuber', 'Steyr, Ausztria', 'https://www.sommerhuber.com/', '22 × 22 cm-től 89 cm magasig', 'Nagy, finoman bordázott csempe és hagyományos kapus minta.', 'Ajánlatra'),
+    ('Angermayer', 'Eberschwang, Ausztria', 'https://www.angermayer.at/', 'Egyedi méret', 'Kézzel mintázott barokk, pikkelyes és kerek kályhák.', 'Ajánlatra'),
+)
+
+
 def build(g):
     A = g['ARROW']
     tabs = ''.join(f'<button type="button" role="tab" data-tab="{k}" aria-selected="{"true" if i == 0 else "false"}" aria-controls="ke-panel">{t}</button>' for i, (k, t) in enumerate((('stilus', 'Stílus'), ('meret', 'Méret'), ('csempe', 'Csempe'), ('szin', 'Szín'), ('reszek', 'Részek'), ('disz', 'Díszek'))))
+    makers = ''.join(f'<li><h3><a href="{u}" rel="noopener">{n}</a></h3><p class="ke-mt">{t} · {p}</p><p>{w}</p><p class="ke-ms">{z}</p></li>' for n, t, u, z, w, p in MAKERS)
     body = f'''
 <svg id="ke-defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
 <section class="ke" aria-labelledby="ke-t">
@@ -16,6 +34,7 @@ def build(g):
   <div class="ke-side">
     <h1 class="ke-title" id="ke-t">Rakj össze <em>egy kályhát</em></h1>
     <p class="ke-sum" aria-live="polite"><span class="ke-dimt"></span><span class="ke-cnt"></span></p>
+    <button type="button" class="ke-mk" title="Gyártó választása"></button>
     <button type="button" class="ke-price">Anyagár kiszámítása</button>
     <div class="ke-tabs" role="tablist" aria-label="Mit változtatsz?">{tabs}</div>
     <div class="ke-panel" id="ke-panel" role="tabpanel" data-tab=""></div>
@@ -36,7 +55,7 @@ def build(g):
         <p><b>Becslés, nem árajánlat.</b> Nincs benne a munkadíj, a szállítás, a kémény és az alap.</p>
         <p class="ke-red">A vörös, terrakotta és mályva mázak 10% felárával számoltunk.</p>
         <p>A csempe mind a négy oldalra elég, hátul simával. A sima, mintás és feles csempéhez 5% tartalékot adtunk, ez a mi feltevésünk. A belső anyagokat egy 4 × 2,5 × 7 csempés kályha listájából arányosítottuk, a füstjárat miatt a valódi mennyiség eltérhet.</p>
-        <p>Árak: <a href="https://www.szentesicserepkalyha.hu/termekek/KALYHACSEMPE/ARLISTA" rel="noopener">csempe</a> (Szentesi Cserépkályha, 2026. február), <a href="https://www.szentesicserepkalyha.hu/termekek/SEGEDANYAGOK/ARLISTA-345" rel="noopener">samott, agyag, habarcs</a> (ugyanott, 2022. ősz, ma több lehet), ajtó, cső, tégla, cserép és homok: magyar boltok listaárai, 2026. december. Mennyiség: <a href="https://tuzvarazslo.ewk.hu/cserepkalyha-felepitese" rel="noopener">tuzvarazslo.ewk.hu</a>. Nem állunk kapcsolatban egyik céggel sem.</p>
+        <p><span class="ke-src"></span> Samott, agyag, habarcs: <a href="https://www.szentesicserepkalyha.hu/termekek/SEGEDANYAGOK/ARLISTA-345" rel="noopener">Szentesi segédanyag-lista</a>, 2022. ősz, ma több lehet. Ajtó, cső, tégla, cserép és homok: magyar boltok listaárai, 2026. december. Mennyiség: <a href="https://tuzvarazslo.ewk.hu/cserepkalyha-felepitese" rel="noopener">tuzvarazslo.ewk.hu</a>. Egyik céggel sem állunk kapcsolatban.</p>
       </div>
     </div>
     <div class="ke-cf"><button type="button" data-copy>Lista másolása</button><button type="button" data-x>Bezárás</button></div>
@@ -44,11 +63,12 @@ def build(g):
 </dialog>
 <section class="wrap ke-info">
   <div><h2>Ez játék, nem kályhaterv</h2><p>A valódi kályha tűzterét, füstjáratát és méretét képzett kályhás számolja ki. Neki viszont jól megmutatod vele, mire gondolsz.</p></div>
-  <div><h2>Honnan jönnek a méretek?</h2><p>A csempék, frízek, lábazatok és párkányok méretét a <a class="link" href="https://www.szentesicserepkalyha.hu/termekek/KALYHACSEMPE/ARLISTA" rel="noopener">Szentesi Cserépkályha árjegyzékéből</a> vettük. A minták saját rajzok, a gyártónál mást találsz. A kirajzolt darabszám az elejét és a két oldalát mutatja.</p></div>
+  <div><h2>Mit jelent a gyártó neve?</h2><p>Azt, hogy kinek a csempéjéből rakható ki hasonló kályha. A csempék méretét és fajtáját a gyártók oldaláról vettük, a rajz a miénk. Az „Egyedi” mintához nem találtunk gyártót.</p></div>
   <div><h2>Honnan jönnek az ajtók?</h2><p>Az öt méret magyar boltokban kapható öntvény kályhaajtók külső mérete. A falban hagyott nyílás ennél kisebb, és típusonként más.</p></div>
-  <div><h2>Mennyire pontos az anyagár?</h2><p>Nagyságrendet mutat, nem árajánlat. A csempeárak 2026 februárjától érvényesek, a belső anyagok egy része 2022-es listáról való. A pontos anyaglistát a kályhás írja meg.</p></div>
+  <div><h2>Mennyire pontos az anyagár?</h2><p>Nagyságrendet mutat, nem árajánlat. Csempeárat három magyar gyártónál találtunk, a többi ajánlatra ad árat. A belső anyagok egy része 2022-es listáról való. A pontos anyaglistát a kályhás írja meg.</p></div>
   <p class="ke-lk"><a class="link" href="{{P}}tudastar/hogyan-mukodik/">Mi van a csempék mögött? {A}</a><a class="link" href="{{P}}csempetar/">Csempék hatszáz évből {A}</a></p>
 </section>
+<section class="wrap ke-makers" id="gyartok"><h2>Kályhacsempe-gyártók</h2><p class="ke-mi">Tizenkét műhely, akinek a csempéit ki tudod próbálni a kályhán. A legtöbb honlap ritkán frissül, indulás előtt telefonálj.</p><ul>{makers}</ul></section>
 '''
     g['page']('kalyhaepito', 'Kályhaépítő – Parázsló', 'Rakd össze a saját cserépkályhád: válassz stílust, csempét, színt, méretet és díszeket, aztán küldd el a képét.',
               body, css=('epito.css',), js=('epito.js',), current='kalyhaepito/')

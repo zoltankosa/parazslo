@@ -93,3 +93,21 @@
 }
 @media (max-width:345px){ .ke-sum{ font-size:12px !important; left:8px !important; } .ke-price{ right:8px; padding:0 9px; font-size:12.5px; } .ke-cf button{ font-size:14px; } }
 @media (max-width:900px){ .ke.zl .ke-zoom{ right:auto; left:12px; } }
+
+/* gyártók */
+.ke-mk{ align-self:flex-start; margin:4px 0 0; padding:4px 0; border:0; background:none; color:var(--ink); font-size:15px; text-align:left; text-decoration:underline; text-decoration-color:#B0102A; text-underline-offset:4px; cursor:pointer; }
+.ke-m{ display:block; margin-top:1px; font-size:12px; line-height:1.3; color:var(--grey2); } .ke-m .sm{ display:none; }
+.ke-makers{ padding-bottom:96px; } .ke-makers h2{ font-size:clamp(28px,3vw,40px); } .ke-mi{ margin-top:12px; max-width:60ch; font-size:17px; line-height:1.55; color:var(--body2); }
+.ke-makers ul{ list-style:none; margin:40px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 48px; } .ke-makers li{ padding:20px 0 24px; border-top:1px solid var(--ink); }
+.ke-makers h3{ margin:0; font-family:var(--sans); font-size:19px; font-weight:500; } .ke-makers h3 a{ color:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; } .ke-makers li p{ margin:8px 0 0; font-size:16px; line-height:1.45; } .ke-makers .ke-mt,.ke-makers .ke-ms{ font-size:14.5px; color:var(--grey2); }
+.ke-csum a{ color:inherit; text-underline-offset:3px; }
+@media (max-width:900px){
+  .ke-mk{ position:absolute; z-index:2; left:12px; top:31px; margin:0; padding:4px 0 8px; font-size:12.5px; line-height:16px; }
+  .ke-sum{ top:10px !important; }
+  .ke-panel{ height:180px; } .ke-m{ font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .ke-m .lg{ display:none; } .ke-m .sm{ display:inline; }
+  .ke-panel[data-tab="stilus"] .ke-im{ height:120px; } .ke-panel[data-tab="csempe"] .ke-im{ aspect-ratio:auto; height:68px; } .ke-panel[data-tab="csempe"] .ke-ch{ flex-basis:80px; }
+  .ke-makers{ padding-bottom:72px; } .ke-makers ul{ grid-template-columns:minmax(0,1fr); margin-top:28px; }
+}
+@media (min-width:901px) and (max-width:1100px){ .ke-makers ul{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:345px){ .ke-mk{ left:8px; font-size:12px; } }
+@media (max-width:900px){ .ke-toast{ top:auto; bottom:50px; font-size:13.5px; padding:8px 14px; } }
