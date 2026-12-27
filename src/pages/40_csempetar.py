@@ -8,46 +8,45 @@ def wm(name, w=500):
 def page_url(name):
     return 'https://commons.wikimedia.org/wiki/File:' + urllib.parse.quote(name.replace(' ', '_'))
 
-# (fájl, cím, hely és idő, megjegyzések, forrás, évszázad a játékhoz vagy None)
+# (fájl, cím, hely és idő, megjegyzések a kép alapján, forrás, nem használt)
 ERAS = [
   ('gotika', 'Gótika', '14–15. század', 'Mérművek, sárkányok, címerek. A csempe még kis szobor: mély dombormű, zöld vagy sárga máz.', [
-    ('OHM - Kachel Maßwerk.jpg', 'Mérműves csempe', 'Gótika', ['Áttört kőcsipke, mint egy katedrális ablakában.', 'A mélyedésekben sötétebb a máz.', 'Az áttörések mögött a kályha teste melegszik.'], 'Wolfgang Sauber · CC BY-SA 3.0', None),
-    ('OHM - Kachel Drachen 1.jpg', 'Sárkányos csempe', 'Gótika', ['Zöld mázas, áttört sárkány.', 'A test hullámai kitöltik a négyzetet.', 'A háttér kivágott: a fény átsüt rajta.'], 'Wolfgang Sauber · CC BY-SA 3.0', None),
-    ('OHM - Kachel Löwe mit Stern.jpg', 'Oroszlán csillaggal', 'Gótika', ['Lépő oroszlán, fölötte csillag.', 'Címerállat: a megrendelő rangját mutatja.', 'A máz a domborulatokon kikopott.'], 'Wolfgang Sauber · CC BY-SA 3.0', None),
-    ('KMO - Ofenkachel Mittelalter Hirsch.jpg', 'Szarvas', 'Középkor', ['Ugró szarvas élénkzöld mázzal.', 'Egyszerű, erős vonalak.', 'Vadászjelenetek kedvelt állata.'], 'Wolfgang Sauber · CC BY 3.0', None),
+    ('OHM - Kachel Maßwerk.jpg', 'Mérműves csempe', '15. század · Passau', ['Fent rózsaablak, mint egy katedrálison.', 'Alatta három csúcsíves nyílás.', 'A mélyedésekben sötétebb a máz.'], 'Wolfgang Sauber · CC BY-SA 3.0', None),
+    ('OHM - Kachel Drachen 1.jpg', 'Sárkányos csempe', '15. század · Passau', ['Zöld mázas, áttört sárkány.', 'Szárnya és farka kitölti a keretet.', 'Mögötte üreg van, ezért ilyen mély az árnyék.'], 'Wolfgang Sauber · CC BY-SA 3.0', None),
+    ('OHM - Kachel Löwe mit Stern.jpg', 'Oroszlán csillaggal', '15. század · Passau', ['Lépő oroszlán, fölötte hatágú csillag.', 'Fürtös sörény, nagy karmok.', 'Sötét, fénytelen felület.'], 'Wolfgang Sauber · CC BY-SA 3.0', None),
+    ('KMO - Ofenkachel Mittelalter Hirsch.jpg', 'Szarvas', 'Középkor · Obernzell', ['Ugró szarvas élénkzöld mázzal.', 'Szájában virágos ág.', 'Körben gyöngysor fut a kereten.'], 'Wolfgang Sauber · CC BY 3.0', None),
     ('Glazed tile with the coat of arms of Buda.jpg', 'Buda címere angyallal', 'Budai királyi palota', ['Angyal tartja a város címerét.', 'Fölötte gótikus baldachin.', 'Aranyló, sárga máz.'], 'Budapesti Történeti Múzeum · fotó: Szilas · CC0', None),
-    ('This stove tile depicts King Matthias from Buda castle 1480.jpg', 'Mátyás király', 'Budai vár, 1480', ['A király jogarral és országalmával.', 'Fölötte függöny, mint egy színpadon.', 'Zöld és barna máz, mély dombormű.'], 'Wikimedia Commons · CC BY-SA 4.0', 15),
+    ('This stove tile depicts King Matthias from Buda castle 1480.jpg', 'Mátyás király', 'Budai vár, 1480', ['A király jogarral és országalmával.', 'Fölötte függöny, mint egy színpadon.', 'Zöld és barna máz, mély dombormű.'], 'OrionNimrod · CC BY-SA 4.0', 15),
+    ('Kölner Kartause, Ofenkachel um 1500 - Motiv Maria Verkündigumg.jpg', 'Angyali üdvözlet', 'Köln, 1500 körül', ['Az angyali üdvözlet töredékes jelenete, egy fülkében.', 'Fölötte késő gótikus baldachin.', 'Zöld máz a domborművön.'], 'HOWI (Willy Horsch) · CC BY 3.0', None),
+    ('著競技盔甲騎士爐磚.jpg', 'Tornalovag', 'Csehország, 15. század második fele', ['Lovag tornapáncélban, lándzsával.', 'Előtte udvari bolond, felemelt kézzel.', 'Mázatlan, finom dombormű.'], '氏子 · CC0', None),
   ]),
   ('reneszansz', 'Reneszánsz', '16. század', 'Alakok, történetek, antik hősök. A csempe képeskönyv lesz, és megjelenik rajta a szín.', [
-    ('Kölner Kartause, Ofenkachel um 1500 - Motiv Maria Verkündigumg.jpg', 'Angyali üdvözlet', 'Köln, 1500 körül', ['Mária és az angyal egy fülkében.', 'Késő gótikus keret, reneszánsz alakok.', 'Zöld máz a domborművön.'], 'HOWI (Willy Horsch) · CC BY 3.0', None),
-    ('Ofenkachel Ludwig Pfau I.jpg', 'Festett csempe Winterthurból', 'Ludwig Pfau I., 1568–1597', ['Fehér alapra festett, színes jelenet.', 'Winterthur a svájci kályhafestés központja.', 'A kép körül festett keret.'], 'közkincs', 16),
-    ('Schloss Weinberg OÖ, Kachelofen 1591 - Alexander der Große.jpg', 'Nagy Sándor', 'Weinberg kastély, 1591', ['Az antik hadvezér lovagi páncélban.', 'A kilenc hős sorozat egyik alakja.', 'Egy egész kályha mesél történetet.'], 'Dieringer63 · CC BY-SA 4.0', 16),
-    ('Stadtmuseum Rapperswil - Wydenchlösterli - Ofenkacheln 2012-12-01 16-43-10 (P7700).JPG', 'Zöld mázas alakok', 'Rapperswil, kolostorkályha', ['Mély dombormű, csillogó zöld máz.', 'A máz a mélyedésekben összegyűlik.', 'Ettől olyan élő a felület.'], 'Roland zh · CC BY-SA 3.0', None),
-    ('著競技盔甲騎士爐磚.jpg', 'Tornalovag', 'Közép-Európa', ['Lovag tornapáncélban, lándzsával.', 'Mázatlan, finom dombormű.', 'A csempe mintáját fa- vagy gipszdúcba vésték.'], 'Wikimedia Commons · CC0', None),
+    ('Ofenkachel Ludwig Pfau I.jpg', 'Kályhafestő munka közben', 'Ludwig Pfau, Winterthur, 1568–1597 között', ['A csempén egy kályhafestő dolgozik.', 'A falon a műhely neve: Pfau.', 'Kék, sárga és barna festés fehér alapon.'], 'közkincs', 16),
+    ('Schloss Weinberg OÖ, Kachelofen 1591 - Alexander der Große.jpg', 'Nagy Sándor', 'Weinberg kastély, 1591', ['Az antik hadvezér lovagi páncélban.', 'Alatta a neve: Der gros Alexander.', 'Körben oszlopok, szőlőfürtök, puttók.'], 'Dieringer63 · CC BY-SA 4.0', 16),
+    ('Stadtmuseum Rapperswil - Wydenchlösterli - Ofenkacheln 2012-12-01 16-43-10 (P7700).JPG', 'Hosszú hajú nő', 'Rapperswil, városi múzeum', ['Mély dombormű, csillogó zöld máz.', 'A máz a mélyedésekben összegyűlik.', 'Pontos korát a forrás nem közli.'], 'Roland zh · CC BY-SA 3.0', None),
   ]),
   ('barokk', 'Barokk és fajansz', '17–18. század', 'Fehér ónmáz, kobaltkék festés, feliratok és tájképek. A kályha a szoba ékszere.', [
-    ('Ofenkachel Tell.jpg', 'Tell Vilmos', 'Heinrich Pfau, Winterthur, 1686–1700 körül', ['A svájci hős története egy csempén.', 'Sok színű festés: kék, sárga, zöld, mangánbarna.', 'Fölötte festett keretdísz.'], 'közkincs', 17),
-    ('KMO - Ofenkachel Wintherthur 3.jpg', 'Sárga ruhás alak', 'Winterthur', ['Festett figura, élénk sárga ruhában.', 'A fehér ónmáz adja a világos alapot.', 'Minden csempe egy kis kép.'], 'Wolfgang Sauber · CC BY-SA 4.0', None),
-    ('Uster - Schloss - Innenansicht - Rittersaal 2015-09-20 15-46-57.JPG', 'Festett kályha a lovagteremben', 'Uster kastély', ['Fülkében álló festett alak.', 'Kék, sárga és zöld díszítés.', 'Egy egész kályha egyetlen mű.'], 'Roland zh · CC BY-SA 3.0', None),
+    ('Ofenkachel Tell.jpg', 'Tell Vilmos', 'Heinrich Pfau, Winterthur, 1686–1700 körül', ['A svájci hős számszeríjjal céloz.', 'Jobbra a fia áll, a fa tövében.', 'A háttérben hegyek, várak, tó.'], 'közkincs', 17),
+    ('KMO - Ofenkachel Wintherthur 3.jpg', 'Június hónap', 'Winterthur, 1767', ['A felirat, Brachmonat, júniust jelent.', 'Pásztor viszi a bárányt a vállán.', 'Karján nyíróolló lóg.'], 'Wolfgang Sauber · CC BY-SA 4.0', None),
+    ('Uster - Schloss - Innenansicht - Rittersaal 2015-09-20 15-46-57.JPG', 'A Remény és az Igazság', 'Uster kastély, lovagterem', ['Balra a Remény, horgonnyal.', 'Jobbra az Igazság, karddal és mérleggel.', 'Alattuk vers magyarázza a képet.'], 'Roland zh · CC BY-SA 3.0', None),
     ('Homoródszentmártoni Bíró Imre (Kályhacsempe 1).jpg', 'Bíró Imre lovas csempéje', 'Székelyföld, 1637', ['Lovas, zászlós kopja, névbetűk.', 'Fazakas Mihály fazekas készítette.', 'Ásatáson került elő, rajz rögzíti.'], 'közkincs · rajz: Benkő–Ughy', 17),
-    ('Ortsmueum Dietikon 06.jpg', 'Feliratos csempe', '1770', ['A gazda és felesége neve, évszámmal.', 'Kék festés fehér alapon.', 'A kályha családi emlék is volt.'], 'Paebi · CC BY-SA 4.0', 18),
-    ('Ofenkacheln Bludenz 1771 VLM 02.jpg', 'Kék jelenet felirattal', 'Bludenz, 1771', ['Bibliai jelenet, alatta tanulság.', 'Csak kobaltkék, fehér ónmázon.', 'Az egész kályha egy képsorozat.'], 'fotó: Andreas Praefcke · közkincs', 18),
-    ('Schloss Oberhofen. Erlach-Zimmer. Kachelofen. 2018-10-07 13-21-37.jpg', 'Kék tájkép', 'Oberhofen kastély', ['Romantikus táj, fák, kis alak.', 'Lendületes, kagylós keret.', 'Rokokó könnyedség.'], 'Shesmax · CC BY-SA 4.0', None),
+    ('Ortsmueum Dietikon 06.jpg', 'Feliratos csempe', 'Dietikon, 1770', ['Jacob Biber és felesége, Elsbeth neve.', 'Kék festés fehér alapon.', 'A kályha családi emlék is volt.'], 'Paebi · CC BY-SA 4.0', 18),
+    ('Ofenkacheln Bludenz 1771 VLM 02.jpg', 'Fortuna', 'Bludenz, 1770-es évek', ['Középen a szerencse istennője.', 'A felirat szerint Fortuna hűtlen, mégis bíznak benne.', 'Csak kobaltkék, fehér ónmázon.'], 'fotó: Andreas Praefcke · közkincs', 18),
+    ('Schloss Oberhofen. Erlach-Zimmer. Kachelofen. 2018-10-07 13-21-37.jpg', 'Kék tájkép', 'Oberhofen kastély', ['Falusi táj, elöl puskás alak.', 'Kagylós, leveles keret.', 'Csak kék festés, fehér alapon.'], 'Shesmax · CC BY-SA 4.0', None),
   ]),
   ('szazadfordulo', '19. század és századforduló', '1800–1930', 'Gyárak, mintakönyvek, majolika. A kályha mindenkié lesz, és bármilyen stílusban rendelhető.', [
-    ('Kachlová kamna 1 Merkur.jpg', 'Merkúr', 'Klasszicizmus', ['Antik isten fehér domborművön.', 'Sötétbarna máz a háttérben.', 'A görög vázák stílusát idézi.'], 'Dobroš · CC BY-SA 4.0', None),
-    ('Ceramic stove - East Slovak Museum, 2018-05-24-2.jpg', 'Majolika díszkályha', 'Kassa, Kelet-szlovákiai Múzeum', ['Tornyos, kupolás kályhatest.', 'Csillag- és rozettaminta.', 'Lábakon áll, mint egy bútor.'], 'közkincs', None),
-    ('Vzorník dlaždic firmy Kasalovský a Sommerschuch.jpg', 'Mintalap', 'Kasalovský & Sommerschuch', ['Gyári mintakönyv lapja.', 'A vevő számozott mintákból választ.', 'A mintakönyv a kályhás katalógusa.'], 'CC BY-SA 4.0', None),
-    ('Tile stove Fortepan 73159.jpg', 'Kályha egy pesti lakásban', '1936', ['Sötét mázas, domborműves csempék.', 'Sarokba épített, magas kályha.', 'A fotó a Fortepan archívumából.'], 'Fortepan 73159 · CC BY-SA 3.0', None),
+    ('Kachlová kamna 1 Merkur.jpg', 'Merkúr', 'Prága, Vávra-malom', ['Fehér dombormű barna, márványos mázon.', 'Szárnyas sapka, szárnyas saru.', 'Kezében kígyós bot.'], 'Dobroš · CC BY-SA 4.0', None),
+    ('Ceramic stove - East Slovak Museum, 2018-05-24-2.jpg', 'Majolika díszkályha', 'Kassa, Kelet-szlovákiai Múzeum', ['Tornyos, kupolás kályhatest.', 'Csillag- és rozettaminta.', 'Karmos lábakon áll.'], 'fotó: Szilas · közkincs', None),
+    ('Tile stove Fortepan 73159.jpg', 'Kályha egy pesti lakásban', '1936', ['Sötét mázas, domborműves csempék.', 'Sarokba épített, magas kályha.', 'A fotó a Fortepan archívumából.'], 'Fortepan 73159, Lissák Tivadar · CC BY-SA 3.0', None),
   ]),
 ]
 
 PLATES = [('01-cimlap', 'Címlap', ['A gyár neve díszes keretben.', 'A keret maga is egy kályhahomlokzatot utánoz.', 'A mintakönyv 1879-ben, Frankfurtban jelent meg.']),
  ('02-korai-gotikus-kalyhak', 'Korai gótikus kályha', ['Domborműves csempesorok.', 'Csipkés, várfalszerű párkány.', 'A kályha falba épült fülkében áll.']),
- ('03-gotikus-kalyhak', 'Gótikus kályhák', ['Két kályha egymás mellett.', 'Mélyen tagolt, párnás csempék.', 'Alul az alaprajz és a méretléc.']),
+ ('03-gotikus-kalyhak', 'Gótikus kályhák', ['Két kályha egymás mellett.', 'Mélyen tagolt, párnás csempék.', 'Alul a rajz méretléce.']),
  ('04-nemet-reneszansz-kalyhak', 'Német reneszánsz kályhák', ['Rácsos, sűrű mintájú csempeburkolat.', 'Boltozott nyílások a lábazatban.', 'A díszítés felülről lefelé ritkul.']),
- ('05-onemet-kalyhak', 'Ónémet kályhák', ['Két emeletes, tornyos kályhatest.', 'A felső rész keskenyebb az alsónál.', 'Mintás falburkolat a háttérben.']),
- ('06-mor-kandallo', 'Mór kandalló', ['Nyílt tűzhely csempézett falon.', 'Mellette ülőkék.', 'A mennyezet is csempemintás.']),
+ ('05-onemet-kalyhak', 'Ónémet kályhák', ['Két emeletes, tornyos kályhatest.', 'A bal oldali felső része keskenyebb.', 'Mintás falburkolat a háttérben.']),
+ ('06-mor-kandallo', 'Mór kandalló', ['Nyílt tűzhely csempézett falon.', 'Mellette ülőkék.', 'A mennyezet is dúsan díszített.']),
  ('07-falburkolo-csempek', 'Falburkoló csempék', ['Egyedi csempék mintalapja.', 'Rozetták, csillagok, fonások.', 'Számozva, mint egy katalógusban.'])]
 
 
@@ -76,7 +75,7 @@ def build(g):
   <header class="page-head">
     <p class="label">Csempetár</p>
     <h1 class="h1">Hatszáz év<br><em>csempéi</em></h1>
-    <p class="lead">Mérművek, lovagok, festett tájak, gyári minták. Lapozz végig a korokon, koppints egy csempére, és nézd meg közelről. A végén kiderül, mennyit láttál meg.</p>
+    <p class="lead">Mérművek, lovagok, festett tájak, majolika. Lapozz végig a korokon, koppints egy csempére, és nézd meg közelről.</p>
   </header>
 </div>
 <nav class="chips" aria-label="Korszakok"><div class="chips-in">{chips}</div></nav>

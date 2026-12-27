@@ -1,7 +1,7 @@
 ART = [('Történet', 'A palotától a parasztházig', 'tudastar/a-palotatol-a-paraszthazig/', 'Hatszáz év, Visegrádtól Kalotaszegig.'),
  ('Működés', 'Hogyan működik a cserépkályha?', 'tudastar/hogyan-mukodik/', 'Menj végig a füsttel a tűztértől a kéményig, és nézd meg, mi marad bent.'),
  ('Tudás', 'Öt szabály a helyes fűtéshez', 'tudastar/ot-szabaly/', 'Egy este a kályha mellett, öt szabállyal.'),
- ('Csempetár', 'Hatszáz év csempéi', 'csempetar/', 'Gótikus mérművektől a gyári mintalapig és egy 1879-es mintakönyvvel.'),
+ ('Csempetár', 'Hatszáz év csempéi', 'csempetar/', 'Gótikus mérművektől egy 1879-es gyári mintakönyvig.'),
  ('Műhely', 'Tanoncnapló', 'tanoncnaplo/', 'Amit a képzésen és a műhelyben tanulok, hibákkal együtt.')]
 
 def build(g):

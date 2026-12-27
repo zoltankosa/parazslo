@@ -1,12 +1,12 @@
 import json
 G = [('zold-nappali', 'Zöld csempés kályha egy nagy ablakos nappaliban', 'zold', ['Zöld, sima csempék.', 'Nagy ablak, sok fény: a máz csillog.', 'A kályha a szoba közepe.']),
-     ('domboru-csempe', 'Domború mintás fehér csempe az égő tűztér mellett', 'feher', ['Domború, párnás csempe közelről.', 'Mellette látszik a tűz.', 'Fehér ónmáz, finom árnyékok.']),
+     ('domboru-csempe', 'Domború mintás fehér csempe az égő tűztér mellett', 'feher', ['Domború, párnás csempe közelről.', 'Mellette látszik a tűz.', 'Fényes, fehér máz.']),
      ('kekeszold-lepcso', 'Kékeszöld kályha lépcső alatt, égő tűzzel', 'kek', ['Kékeszöld máz.', 'A lépcső alatti hely is jó a kályhának.', 'Nagy üvegajtó: látszik a tűz.']),
      ('zold-mazas', 'Zöld mázas, régi formájú kályha egy világos szobában', 'zold', ['Régi forma, mai szobában.', 'Mélyzöld, változó máz.', 'Párkány és lábazat, mint régen.']),
      ('feher-domboru', 'Fehér, domború csempés kályha egy nappaliban', 'feher', ['Fehér, domború csempék.', 'Letisztult tömb.', 'Beleolvad a világos szobába.']),
-     ('bezs-magas', 'Bézs kályha egy magas belterű szobában', 'bezs', ['Meleg bézs máz.', 'Magas, karcsú test.', 'Magas belmagassághoz illik.']),
-     ('feher-sarkos', 'Fehér, sarkos kályha nagy ablakok előtt', 'feher', ['Éles sarkok, modern forma.', 'Fehér máz.', 'Az ablakok előtt is jól mutat.']),
-     ('lepcsozetes', 'Lépcsőzetes, világos kályha egy nappaliban', 'bezs', ['Lépcsőzetes, ülőpadkás forma.', 'Világos máz.', 'A padkán meleg ülőhely.'])]
+     ('bezs-magas', 'Bézs kályha egy magas belterű szobában', 'bezs', ['Bézs, kőhatású felület.', 'Magas, karcsú test.', 'Magas belmagassághoz illik.']),
+     ('feher-sarkos', 'Fehér, sarkos kályha nagy ablakok előtt', 'feher', ['Éles sarkok, modern forma.', 'Fehér, sima felület.', 'Az ablakok előtt is jól mutat.']),
+     ('lepcsozetes', 'Lépcsőzetes, világos kályha egy nappaliban', 'bezs', ['Lépcsőzetes, ülőpadkás forma.', 'Világos, matt felület.', 'A padkán meleg ülőhely.'])]
 COL = [('mind', 'Mind'), ('zold', 'Zöld'), ('feher', 'Fehér'), ('kek', 'Kék'), ('bezs', 'Bézs'), ('kedvenc', '♥ Kedvenceim')]
 NAME = dict(COL)
 

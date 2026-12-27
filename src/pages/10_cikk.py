@@ -1,10 +1,10 @@
 import re, pathlib, html
 
-SRC = pathlib.Path('/home/claude/prompt-I-a-palotatol-a-paraszthazig.txt').read_text(encoding='utf-8')
+SRC = (pathlib.Path(__file__).parent / 'cikk-palota.txt').read_text(encoding='utf-8')
 IDS = {'A fazékból csempe lesz': 'fazekbol-csempe', 'Királyi kályhák': 'kiralyi-kalyhak', 'Le a palotából': 'le-a-palotabol',
        'Erdély: habánok és dúcok': 'erdely', 'Ma': 'ma'}
 TL = [('1340–50', 'Visegrád', 'A palota egyik korai kályhája, az áttört liliomos kályha.', 'kiralyi-kalyhak'),
-      ('1458–1490', 'Mátyás udvara', 'Zöld mázas palotakályhák; egy roncsa 1991-ben került elő Visegrádon.', 'kiralyi-kalyhak'),
+      ('1458–1490', 'Mátyás udvara', 'Zöld mázas palotakályhák. Az egyik roncsai 1991-ben kerültek elő Visegrádon.', 'kiralyi-kalyhak'),
       ('15–16. sz.', 'A parasztházban', 'A kályhafűtés elterjed a paraszti közösségekben.', 'le-a-palotabol'),
       ('1621', 'Alvinc', 'Bethlen Gábor betelepíti a habán fazekasokat.', 'erdely'),
       ('18–19. sz.', 'Kalotaszeg', 'Fa dúcba faragott, tulipános csempék.', 'erdely'),
@@ -27,7 +27,7 @@ def _figs():
 
 def article_html():
     FIG = _figs()
-    body = SRC.split('Words between *stars* are italic.')[1].split('4. SOURCES')[0].strip()
+    body = SRC.split('=== FORRÁSOK ===')[0].strip()
     out = []
     for para in [p.strip() for p in body.split('\n\n') if p.strip()]:
         para = html.escape(para, quote=False)
@@ -46,7 +46,7 @@ def article_html():
 
 
 def sources_html():
-    block = SRC.split('4. SOURCES')[1].split('5. BOTTOM')[0]
+    block = SRC.split('=== FORRÁSOK ===')[1]
     items = []
     for line in block.splitlines():
         line = line.strip()
@@ -64,7 +64,7 @@ def build(g):
     body = f'''
 <div class="wrap">
   <header class="page-head">
-    <p class="label">Történet · Vezércikk</p>
+    <p class="label">Történet</p>
     <h1 class="h1">A palotától<br><em>a parasztházig</em></h1>
     <p class="intro">Hatszáz éve fűtenek nálunk mázas csempékből rakott kályhák. Ez a cikk végigköveti, hogyan jutott el a kályha a királyi palotától a falusi szobáig.</p>
     <p class="meta-line">Olvasási idő: kb. 5 perc</p>

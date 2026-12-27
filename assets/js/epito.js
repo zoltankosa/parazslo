@@ -58,7 +58,7 @@
   /* gyártók: f = csempeformátumok cm-ben [széles, magas, csak ezek a minták], m = mintacsaládok, amelyeket a saját oldalukon mutatnak, x = méretet nem közöl
      Források: a gyártók honlapja, 2026. december. */
   var MK = [
-    { n: 'Szentesi Cserépkályha', s: 'Szentesi', t: 'Szentes', u: 'https://www.szentesicserepkalyha.hu/', f: [[22.7, 22.7, [0, 1, 2, 18, 20, 21, 19]], [22.7, 34.05, [0, 19]], [22.7, 45.4, [0, 19]]], m: [18, 0, 1, 2, 20, 21, 19], p: 1 },
+    { n: 'Szentesi Cserépkályha', s: 'Szentesi', t: 'Szentes', u: 'https://www.szentesicserepkalyha.hu/', f: [[22.7, 22.7, [0, 1, 2, 18, 20, 21]], [22.7, 34.05, [0, 19]], [22.7, 45.4, [0, 19]]], m: [18, 0, 1, 2, 20, 21, 19], p: 1 },
     { n: 'Nádasd Kerámia', s: 'Nádasd', t: 'Borsodnádasd', u: 'https://www.nadasdkeramia.hu/', f: [[22.5, 25.5]], m: [18, 0, 23, 22, 24, 6, 17], p: 1 },
     { n: 'Kályhaház', s: 'Kályhaház', t: 'Bánd', u: 'https://www.kalyhahaz.hu/kalyhacsempe/', f: [[22, 22, [18, 0, 1]], [22, 25, [18, 0]]], m: [18, 0, 1], p: 1 },
     { n: 'Költőcsempe', s: 'Költő', t: 'Szada', u: 'https://www.koltocsempe.hu/', f: [[22.5, 22.5, [14, 18, 0, 1, 2, 3, 12]], [22.5, 27.5, [0, 18]], [22.5, 30, [0]], [22.5, 45.3, [0]]], m: [14, 18, 3, 2, 12, 1, 0] },
@@ -472,6 +472,10 @@
     for (i = L; i + 5 <= t.length; i += 5) { if (!/[a-i]/.test(t[i])) return null; var m = t[i + 3] === '_' ? null : parseInt(t[i + 3], 36), c = t[i + 4] === '_' ? null : parseInt(t[i + 4], 36); if ((m === null || m <= 25) && (c === null || c <= 23)) o.o[t[i] + parseInt(t[i + 1], 36) + '.' + parseInt(t[i + 2], 36)] = [m, c]; }
     if (ver < 3) { var z = OLD[o.s]; if (o.s !== 1) o.o = {}; o.w = Math.round(o.w * z / 11.35); o.d = Math.round(o.d * z / 11.35); o.h = Math.round(o.h * z / 22.7); o.s = 0; } // korábbi linkek
     for (k in REP) if (REP[k][o[k]]) o[k] = REP[k][o[k]]; // kivezetett díszek helyett a legközelebbi, amit gyártanak
+    if (o.mk === 0 && o.s === 0 && o.up !== KER) { // gyűrt csempe csak 34 és 45,4 cm magasban van az árlistán
+      if (o.m === 19) { o.s = 1; o.h = Math.max(1, Math.round(o.h * 22.7 / 34.05)); } if (o.m2 === 19 && !o.s) o.m2 = 0;
+      if (!o.s) for (k in o.o) if (o.o[k][0] === 19) o.o[k][0] = null; if (o.s) o.o = {};
+    }
     return norm(o);
   }
   function fromHash() { var h = location.hash.match(/^#k([2345]?)=(.+)$/); return h && dec(h[2], +(h[1] || 1)); }
@@ -632,16 +636,17 @@
       if (k === 'm') { if (round) return g.W < 80 ? (m === 19 || m === 16 ? 2.5 : 1.7) : (m === 19 || m === 16 ? 2.6 : 1.8); if (v3) return [0, 1.5, 2][v3] + (m === 16 || m === 19 ? .8 : 0); return PLAIN[m] ? 1 : PAINT[m] ? 2.7 : 1.8; }
       return { fel: [.8, 1.2, 1.6][v3], sa: [1.5, 2.5, 3.5][v3], fr: 1.5, fs: 1.8, pk: round ? 2 : q.top === 0 ? 2 : 2.5, ps: q.top === 0 ? 2.5 : 3, fd: round ? 2 : .8, lb: round ? 2.5 : q.base === 5 ? 2 : 1.5, ls: 2, tc: 1.2, td: .5 }[k];
     }
-    var KIND = { fr: 'fr', fs: 'fr', pk: topK(q), ps: topK(q), lb: baseK(q), ls: baseK(q) }, used = {};
+    var KIND = { fr: 'fr', fs: 'fr', pk: topK(q), ps: topK(q), lb: baseK(q), ls: baseK(q) }, used = {}, felar = {};
     function from(k) { return KIND[k] ? el(q, KIND[k]) : { i: q.mk, own: 1 }; }
     function cash(k, m, i) {
+      if (k === 'm' && !makers(m).length) return null; // egyedi minta: egyedi ár
       if (i === 0) return unit(k, m) * CU;
       if (i === 1) return k === 'm' ? (m === 0 || m === 18 ? 4465 : 8848) : k === 'tc' ? 6663 : k === 'td' ? 2268 : null;
       if (i === 2) { var hi = q.mk === 2 ? q.s : 0; if (k === 'm') return m === 0 || m === 1 || m === 18 ? [3366, 3556][hi] : null; return { fel: [3366, 3556][hi], sa: [6731, 7112][hi], fr: 3556, fs: 6223, pk: q.top === 0 ? 7112 : 8890, ps: 10668, lb: q.base === 5 ? null : 5334, ls: 7112, tc: 5334, td: 2845 }[k] || null; }
       return null;
     }
     function shade(c, i) { return i === 0 ? (RED[c] ? 1.1 : 1) : i === 2 ? 1 + ({ 3: 0, 9: 0, 10: 0, 1: 10, 2: 12, 5: 12, 6: 5, 0: 15, 7: 15, 11: 15, 12: 15, 13: 15, 14: 15 }[c] === undefined ? 20 : { 3: 0, 9: 0, 10: 0, 1: 10, 2: 12, 5: 12, 6: 5, 0: 15, 7: 15, 11: 15, 12: 15, 13: 15, 14: 15 }[c]) / 100 : 1; }
-    function add(k, name, n, col, m) { var key = k === 'm' ? 'm' + m : k, e = L[key] = L[key] || { t: name, n: 0, s: 0, x: 0, r: 0 }, w = from(k), p = cash(k, m, w.i), f0 = shade(col, w.i); if (KIND[k]) used[KIND[k]] = w; if (!w.own) e.t = name + ' (' + MK[w.i].s + ')'; e.n += n; if (p === null) e.q = 1; else e.s += n * p * f0; e.r += n * unit(k, m) * CU; if (f0 > 1) e.x = 1; }
+    function add(k, name, n, col, m) { var key = k === 'm' ? 'm' + m : k, e = L[key] = L[key] || { t: name, n: 0, s: 0, x: 0, r: 0 }, w = from(k), p = cash(k, m, w.i), f0 = shade(col, w.i); if (f0 > 1 && p !== null) felar[w.i] = 1; if (KIND[k]) used[KIND[k]] = w; if (!w.own) e.t = name + ' (' + MK[w.i].s + ')'; e.n += n; if (p === null) e.q = 1; else e.s += n * p * f0; e.r += n * unit(k, m) * CU; if (f0 > 1) e.x = 1; }
     var back = M.m.indexOf(0) >= 0 ? 0 : q.m, dim = round ? ', 34 cm' : tall ? ', ' + String(Math.round(g.v * 10) / 10).replace('.', ',') + ' cm' : '';
     function whole(a, n) { var m = tall || round ? (TALL[a[0]] ? a[0] : 0) : a[0]; add('m', MOT[m][0] + (round ? ' íves' : '') + ' csempe' + dim, n, a[1], m); }
     // egy fal n fél csempe széles; a két szélét a sarokcsempe adja
@@ -680,7 +685,7 @@
     ms.forEach(function (k) { if (L[k].n < 0 && ms[0] !== k) { var b = L[ms[0]], f1 = (b.n + L[k].n) / b.n; b.n += L[k].n; b.s *= f1; b.r *= f1; L[k].n = 0; } });
     ms.concat('fel').forEach(function (k) { var e = L[k]; if (!e) return; if (e.n <= 0) { delete L[k]; return; } var n = Math.ceil(e.n * 1.05); e.s *= n / e.n; e.r *= n / e.n; e.n = n; }); // 5% tartalék
     var order = ms.concat(['fel', 'sa', 'fr', 'fs', 'pk', 'ps', 'fd', 'lb', 'ls', 'tc', 'td']).filter(function (k) { return L[k]; }), miss = 0, tiles1 = order.map(function (k) {
-      var e = L[k], t = null; ref += e.r; if (e.q) { miss++; if (q.mk === 9 && /^m/.test(k)) t = String(e.n * 82).replace(/\B(?=(\d{3})+$)/g, '\u00a0') + '\u00a0lei-től'; }
+      var e = L[k], t = null; ref += e.r; if (e.q) { miss++; if (q.mk === 9 && /^m/.test(k) && makers(+k.slice(1)).length) t = String(e.n * 82).replace(/\B(?=(\d{3})+$)/g, '\u00a0') + '\u00a0lei-től'; }
       return [e.t, e.n + ' db', e.q ? null : e.s, t];
     });
     // belső anyagok: a mintakályha fala 4,69 m², térfogata 0,82 m³
@@ -698,7 +703,7 @@
     });
     if (q.bl || q.br) own.push('a padka fedlapja'); if (q.base === 1) own.push('kályhalábak (Költő) és vaskeret');
     var G = [['Kályhacsempe', tiles1], ['Belső anyagok', inner], ['Ajtó és szerelvények', iron]].map(function (x) { return { t: x[0], r: x[1], s: x[1].reduce(function (m, y) { return m + y[2]; }, 0) }; });
-    return { used: used, g: G, own: own, miss: miss, all: miss === order.length, ref: refOK && miss > 2 ? ref : 0, red: order.some(function (k) { return L[k].x && !L[k].q; }), s: G.reduce(function (m, x) { return m + x.s; }, 0) };
+    return { felar: felar, used: used, g: G, own: own, miss: miss, all: miss === order.length, ref: refOK && miss > 2 ? ref : 0, red: order.some(function (k) { return L[k].x && !L[k].q; }), s: G.reduce(function (m, x) { return m + x.s; }, 0) };
   }
   function ft(n, to) { to = to || 100; return String(Math.round(n / to) * to).replace(/\B(?=(\d{3})+$)/g, '\u00a0') + '\u00a0Ft'; }
   var D = document.querySelector('.ke-calc'), last = null;
@@ -722,7 +727,7 @@
       (r.own.length ? '<p class="ke-own"><b>Nincs az összegben, erre kérj ajánlatot:</b> ' + r.own.join(', ') + '.</p>' : '');
     $('.ke-cb', D).insertAdjacentHTML('beforeend', fits(r)); var don = Object.keys(r.used).map(function (k) { return r.used[k]; }).filter(function (e) { return !e.own && SRC[e.i]; }).map(function (e) { return e.i; }).filter(function (i, n, a) { return a.indexOf(i) === n; }).map(function (i) { return ' ' + SRC[i].replace('Csempe:', MK[i].s + ' idomok:'); }).join('');
     $('.ke-src', D).innerHTML = SRC[q.mk] || M.n + ' honlapján nem találtunk árat.'; $('.ke-src', D).innerHTML += don;
-    $('.ke-red', D).textContent = q.mk !== 0 ? 'A színfelárat beleszámoltuk. Ahol a szín nincs a Kályhaház listáján, a legmagasabb, 20%-os felárral számoltunk.' : 'A vörös, terrakotta és mályva mázak 10% felárával számoltunk.';
+    $('.ke-red', D).textContent = [r.felar[0] ? 'A Szentesi vörös, terrakotta és mályva mázát 10%-os felárral számoltuk.' : '', r.felar[2] ? 'A Kályhaház színfelárát beleszámoltuk. Ahol a szín nincs a listájukon, a legmagasabb, 20%-os felárral számoltunk.' : ''].filter(Boolean).join(' ');
     $('.ke-red', D).hidden = !r.red; if (D.showModal) D.showModal(); else D.setAttribute('open', ''); D.scrollTop = 0; $('.ke-cs', D).scrollTop = 0;
   }
   function plain() { return 'Kályhám anyagára: kb. ' + ft(last.s, 10000) + (last.all ? ' csempe nélkül' : last.miss ? ' az ajánlatra váró tételek nélkül' : '') + '\nCsempe: ' + MK[q.mk].n + ', ' + MK[q.mk].t + '\n' + $('.ke-dimt').textContent + '\n' + last.g.map(function (x) { return '\n' + x.t + ': ' + (x.s ? ft(x.s, 1000) : 'ajánlatra') + '\n' + x.r.map(function (y) { return '- ' + y[0] + ': ' + y[1] + ', ' + cell(y); }).join('\n'); }).join('\n') + (last.own.length ? '\n\nNincs benne: ' + last.own.join(', ') : '') + '\n\nBecslés, nem ajánlat. Munkadíj, szállítás és kémény nélkül.\n' + link(); }

@@ -9,7 +9,7 @@ ALLOMAS = [
     ('550 °C', 'Az első fordulónál.', 'A samott terelőlap útját állja. A füst visszafordul, a lap pedig átveszi a hője egy részét.', 'Tovább'),
     ('', 'A kályha közepén.', 'Lapról lapra hűl a füst, és lapról lapra melegszik a samott. Ez a tömeg tárolja el a tüzet.', 'Tovább'),
     ('', 'A csempék mögött.', 'A hő lassan átvándorol a falon. A csempe adja tovább a szobának, órákkal később is.', 'Ki a kéménybe'),
-    ('200 °C', 'Kint, a kémény tetején.', 'Ha jól fűtesz, a hőnek csak 15–18 százaléka megy el a füsttel. A többi veled marad.', 'Még egyszer'),
+    ('200 °C', 'Kint, a kémény tetején.', 'Ha jól fűtesz, a hőnek csak 15–18 százaléka megy el a füsttel. A nagyobb része veled marad.', 'Még egyszer'),
 ]
 
 

@@ -54,7 +54,7 @@ def build(g):
       <div class="ke-cn">
         <p><b>Becslés, nem árajánlat.</b> Nincs benne a munkadíj, a szállítás, a kémény és az alap.</p>
         <p class="ke-red">A vörös, terrakotta és mályva mázak 10% felárával számoltunk.</p>
-        <p>A csempe mind a négy oldalra elég, hátul simával. A sima, mintás és feles csempéhez 5% tartalékot adtunk, ez a mi feltevésünk. A belső anyagokat egy 4 × 2,5 × 7 csempés kályha listájából arányosítottuk, a füstjárat miatt a valódi mennyiség eltérhet.</p>
+        <p>A csempe mind a négy oldalra elég, hátul simával, ha a gyártó készít ilyet. A sima, mintás és feles csempéhez 5% tartalékot adtunk, ez a mi feltevésünk. A belső anyagokat egy 4 × 2,5 × 7 csempés kályha listájából arányosítottuk, a füstjárat miatt a valódi mennyiség eltérhet.</p>
         <p><span class="ke-src"></span> Samott, agyag, habarcs: <a href="https://www.szentesicserepkalyha.hu/termekek/SEGEDANYAGOK/ARLISTA-345" rel="noopener">Szentesi segédanyag-lista</a>, 2022. ősz, ma több lehet. Ajtó, cső, tégla, cserép és homok: magyar boltok listaárai, 2026. december. Mennyiség: <a href="https://tuzvarazslo.ewk.hu/cserepkalyha-felepitese" rel="noopener">tuzvarazslo.ewk.hu</a>. Egyik céggel sem állunk kapcsolatban.</p>
       </div>
     </div>
@@ -66,7 +66,7 @@ def build(g):
   <div><h2>Mit jelent a gyártó neve?</h2><p>Azt, hogy kinek a csempéjéből rakható ki hasonló kályha. A csempék méretét és fajtáját a gyártók oldaláról vettük, a rajz a miénk. A díszek közül csak azok maradtak, amilyet valamelyik gyártó készít. Az „Egyedi” csempemintához nem találtunk gyártót.</p></div>
   <div><h2>Hogyan illenek össze a méretek?</h2><p>Ha gyártót váltasz, a kályha nagyjából akkora marad, a csempesorokat újraszámoljuk. Ha egy gyártónál nem találtunk frízt, párkányt vagy lábazatot, a szélességben legközelebbi gyártóét illesztjük hozzá. Az anyagárnál látod, kell-e vágni rajta.</p></div>
   <div><h2>Honnan jönnek az ajtók?</h2><p>Az öt méret magyar boltokban kapható öntvény kályhaajtók külső mérete. A falban hagyott nyílás ennél kisebb, és típusonként más.</p></div>
-  <div><h2>Mennyire pontos az anyagár?</h2><p>Nagyságrendet mutat, nem árajánlat. Csempeárat három magyar gyártónál találtunk, a többi ajánlatra ad árat. A belső anyagok egy része 2022-es listáról való. A pontos anyaglistát a kályhás írja meg.</p></div>
+  <div><h2>Mennyire pontos az anyagár?</h2><p>Nagyságrendet mutat, nem árajánlat. Csempeárat három magyar gyártónál és a medgyesi Teracotánál találtunk, a többi ajánlatra ad árat. A belső anyagok egy része 2022-es listáról való. A pontos anyaglistát a kályhás írja meg.</p></div>
   <p class="ke-lk"><a class="link" href="{{P}}tudastar/hogyan-mukodik/">Mi van a csempék mögött? {A}</a><a class="link" href="{{P}}csempetar/">Csempék hatszáz évből {A}</a></p>
 </section>
 <section class="wrap ke-makers" id="gyartok"><h2>Kályhacsempe-gyártók</h2><p class="ke-mi">Tizenkét műhely, akinek a csempéit ki tudod próbálni a kályhán. A legtöbb honlap ritkán frissül, indulás előtt telefonálj.</p><ul>{makers}</ul></section>
