@@ -2,7 +2,6 @@ import json
 import os
 from PIL import Image
 SO, CE, GY = 'Gyártói referenciafotó: Sommerhuber, engedéllyel', 'Gyártói referenciafotó: Cerampiù, engedéllyel', 'A Parázsló képgyűjtéséből, engedéllyel'
-AI = 'A Parázsló képgyűjtéséből, engedéllyel. Mesterséges intelligenciával készült kép.'
 # fájl, cím, szín, mit látsz, forrás
 G = [
  ('majolika-barna', 'Díszes barna kályha faragott faburkolat között', 'barna', ['Kerek közepű, színes szélű csempék.', 'Fent virágváza, két oldalán nőalakok.', 'Az egész gömbölyű lábakon áll.'], GY),
@@ -34,7 +33,6 @@ G = [
  ('freskos-kek', 'Kékes, kerek kályha egy festett fal előtt', 'kek', ['Vízszintesen hullámzó felület.', 'Karcsú, kerek test.', 'Mögötte régi falfestés.'], SO),
  ('bezs-magas', 'Bézs kályha egy magas belterű szobában', 'bezs', ['Bézs, kőhatású felület.', 'Magas, karcsú test.', 'Magas belmagassághoz illik.'], CE),
  ('kovirag', 'Kőkandalló kövekből kirakott virágcsokorral', 'tegla', ['Kövekből kirakott váza és ágak.', 'A virágok kerek kavicsok.', 'Ez kandalló, nem cserépkályha.'], GY),
- ('parasztszoba', 'Fehér, áttört csempés kályha parasztszobában', 'feher', ['Áttört, virágos csempék.', 'Hullámos sarokelemek.', 'Fekete vasállványon áll.'], AI),
  ('zold-reszlet', 'Zöld, folyatott máz közelről', 'zold', ['A máz sávokban futott le.', 'Az éleken sárgásabb, a mélyben sötétebb.', 'Párkány, nyak és lábazat ugyanabban a mázban.'], SO),
  ('barna-kerekes', 'Barna mázas kályhák kerekeken', 'barna', ['Két kisebb kályha, gurítható kerettel.', 'Balra virágos, jobbra téglamintás csempék.', 'Öntött ajtók: lófej és tölgylevél.'], GY),
  ('kagylos-ablak', 'Fehér, kerek kályha kagylódíszes ablakoknál', 'feher', ['Apró domborulatok az egész felületen.', 'Kerek test, kerek párkány.', 'Elöl üveglap védi a parkettát.'], SO),
