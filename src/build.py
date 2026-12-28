@@ -1,6 +1,9 @@
 # Parázsló – oldalak összerakása közös fejléccel és lábléccel
 import os, html, pathlib
 ROOT = pathlib.Path(__file__).parent
+SITE = 'https://parazslo.hu/'
+GOOGLE = ''  # a Google Search Console igazoló kódja (content="...")
+PAGES = []  # ezek kerülnek a sitemap.xml-be
 BUILD = ROOT.parent  # a kész oldal a repó gyökerébe kerül
 
 NAV = [('Tudástár', 'tudastar/'), ('Csempetár', 'csempetar/'), ('Kályhaépítő', 'kalyhaepito/'), ('Galéria', 'galeria/'), ('Napló', 'tanoncnaplo/'), ('Kapcsolat', 'kapcsolat/')]
@@ -90,6 +93,14 @@ def page(path, title, desc, body, css=(), js=(), dark_header=False, current='', 
     css_links = ''.join(f'<link rel="stylesheet" href="{p}assets/css/{c}?v={ver("css/" + c)}">' for c in ('site.css',) + tuple(css))
     js_tags = ''.join(f'<script src="{p}assets/js/{j}?v={ver("js/" + j)}" defer></script>' for j in ('site.js',) + tuple(js))
     head = '' if header_inside else f'<div class="wrap">{header(p, dark_header, current)}</div>'
+    url = SITE + (path.strip('/') + '/' if path else '')
+    PAGES.append(url)
+    seo = f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">\n<meta property="og:type" content="website">\n<meta property="og:locale" content="hu_HU">'
+    if not path:
+        import json
+        seo += '\n<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Parázsló', 'url': SITE, 'inLanguage': 'hu', 'description': desc}, ensure_ascii=False) + '</script>'
+        if GOOGLE:
+            seo += f'\n<meta name="google-site-verification" content="{GOOGLE}">'
     doc = f'''<!doctype html>
 <html lang="hu">
 <head>
@@ -97,11 +108,12 @@ def page(path, title, desc, body, css=(), js=(), dark_header=False, current='', 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
+{seo}
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="https://parazslo.hu/assets/img/tuz-hatter-allokep.jpg">
 <meta name="theme-color" content="#0F0C0A">
-<link rel="icon" href="{p}assets/img/logo-vilagos-hatterre.png">
+<link rel="icon" type="image/png" sizes="96x96" href="{p}assets/img/favicon-96.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300&amp;family=Inter+Tight:wght@300;400;500&amp;display=swap" rel="stylesheet">
 {css_links}
@@ -128,7 +140,7 @@ def redirect(path, target):
     p = '../' * (path.count('/') + 1)
     out = BUILD / path / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(f'<!doctype html><meta charset="utf-8"><title>Átirányítás</title><meta http-equiv="refresh" content="0; url={p}{target}"><link rel="canonical" href="{p}{target}"><a href="{p}{target}">Tovább</a>', encoding='utf-8')
+    out.write_text(f'<!doctype html><meta charset="utf-8"><title>Átirányítás</title><meta http-equiv="refresh" content="0; url={p}{target}"><link rel="canonical" href="{SITE}{target.split("#")[0]}"><a href="{p}{target}">Tovább</a>', encoding='utf-8')
 
 
 def not_found():
@@ -147,6 +159,8 @@ if __name__ == '__main__':
         m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
         m.build(globals())
         print('built', mod.stem)
+    (BUILD / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in PAGES) + '</urlset>\n', encoding='utf-8')
+    (BUILD / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n', encoding='utf-8')
     # A CNAME fájl (parazslo.hu) csak a domain átállításakor kerül be,
     # különben a teszt cím a még Hostingerre mutató domainre irányítana.
     (BUILD / '.nojekyll').write_text('')
