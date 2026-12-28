@@ -126,7 +126,7 @@ def build(g):
       <div class="t-side">
         <a class="link" href="{{P}}csempetar/">Még több csempe a Csempetárban {ARROW}</a>
         <a class="link" href="{{P}}kalyhaepito/">Rakd össze a sajátod {ARROW}</a>
-        <a class="link" href="{{P}}galeria/">Mai kályhák a Galériában {ARROW}</a>
+        <a class="link" href="{{P}}galeria/">Kályhák a Galériában {ARROW}</a>
       </div>
     </div>
     <a class="next-line" href="#tanonc"><span>Végül</span>Aki a füzetet írja <i aria-hidden="true">↓</i></a>

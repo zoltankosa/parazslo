@@ -102,14 +102,17 @@
       load(i, function () {
         if (vi !== i) return;
         vimg.src = plates[i].src; vstage.classList.remove('loading');
-        load(i + 1); load(i - 1);
+        var o = order(), k = o.indexOf(i); load(o[(k + 1) % o.length]); load(o[(k - 1 + o.length) % o.length]);
       });
     };
+    // a galériában a lapozás a szűrt, éppen látható képeken megy végig, a mostani sorrendben
+    var order = function () { return $('.gallery2') ? $$('.gcard:not([hidden]) .plate').map(function (b) { return +b.dataset.i; }) : plates.map(function (_, i) { return i; }); };
+    var step = function (d) { var o = order(), k = o.indexOf(vi); if (o.length) show(o[(k + d + o.length) % o.length]); };
     var show = function (i) {
       vi = (i + plates.length) % plates.length; z = 1; tx = 0; ty = 0;
       var pl = plates[vi];
       setPic(vi);
-      $('.count', viewer).textContent = (vi + 1) + ' / ' + plates.length;
+      $('.count', viewer).textContent = (order().indexOf(vi) + 1) + ' / ' + order().length;
       $('h2', viewer).textContent = pl.title;
       var sub = $('.v-sub', viewer), cr = $('.v-cred', viewer);
       if (sub) sub.textContent = pl.sub || '';
@@ -125,14 +128,14 @@
       b.addEventListener('click', function (e) { if (Math.abs(e.clientX - sx) > 8 || Math.abs(e.clientY - sy) > 8) return; open(k); });
     });
     $('.v-close', viewer).addEventListener('click', close);
-    $('[data-prev]', viewer).addEventListener('click', function () { show(vi - 1); });
-    $('[data-next]', viewer).addEventListener('click', function () { show(vi + 1); });
+    $('[data-prev]', viewer).addEventListener('click', function () { step(-1); });
+    $('[data-next]', viewer).addEventListener('click', function () { step(1); });
     $('[data-zin]', viewer).addEventListener('click', function () { z = Math.min(5, z * 1.4); apply(); });
     $('[data-zout]', viewer).addEventListener('click', function () { z = Math.max(1, z / 1.4); if (z === 1) { tx = ty = 0; } apply(); });
     viewer.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') close();
-      if (e.key === 'ArrowRight') show(vi + 1);
-      if (e.key === 'ArrowLeft') show(vi - 1);
+      if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'ArrowLeft') step(-1);
       if (e.key === '+' || e.key === '=') { z = Math.min(5, z * 1.4); apply(); }
       if (e.key === '-') { z = Math.max(1, z / 1.4); apply(); }
       if (e.key === 'Tab') { // fókusz bent tartása
@@ -158,7 +161,7 @@
     vstage.addEventListener('pointerdown', function (e) { sw0 = { x: e.clientX, y: e.clientY }; });
     var up = function (e) {
       delete pts[e.pointerId]; last = null;
-      if (sw0 && z === 1 && e.type === 'pointerup') { var dx = e.clientX - sw0.x; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - sw0.y)) show(vi + (dx < 0 ? 1 : -1)); }
+      if (sw0 && z === 1 && e.type === 'pointerup') { var dx = e.clientX - sw0.x; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - sw0.y)) step(dx < 0 ? 1 : -1); }
       sw0 = null;
     };
     vstage.addEventListener('pointerup', up); vstage.addEventListener('pointercancel', up);
