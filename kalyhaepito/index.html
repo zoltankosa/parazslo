@@ -16,8 +16,8 @@
 <link rel="icon" type="image/png" sizes="96x96" href="../assets/img/favicon-96.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300&amp;family=Inter+Tight:wght@300;400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css?v=889f2e01"><link rel="stylesheet" href="../assets/css/epito.css?v=8de76f27">
-<script src="../assets/js/site.js?v=a9b1e2ff" defer></script><script src="../assets/js/epito.js?v=6b723609" defer></script>
+<link rel="stylesheet" href="../assets/css/site.css?v=889f2e01"><link rel="stylesheet" href="../assets/css/epito.css?v=a21892b2">
+<script src="../assets/js/site.js?v=a9b1e2ff" defer></script><script src="../assets/js/epito.js?v=08317664" defer></script>
 </head>
 <body>
 <a class="skip" href="#tartalom">Ugrás a tartalomhoz</a>
@@ -40,6 +40,7 @@
   <div class="ke-stage">
     <svg class="ke-svg" role="img" aria-label="A te kályhád"></svg>
     <div class="ke-zoom" role="group" aria-label="Nagyítás"><button type="button" data-a="zi" aria-label="Közelebb">+</button><button type="button" data-a="zo" aria-label="Távolabb" disabled>−</button></div>
+    <button type="button" class="ke-cl" aria-label="Beállítások becsukása"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
     <p class="ke-hint" aria-live="polite"></p>
     <p class="ke-toast" role="status"></p>
   </div>
@@ -51,10 +52,14 @@
     <div class="ke-tabs" role="tablist" aria-label="Mit változtatsz?"><button type="button" role="tab" data-tab="stilus" aria-selected="true" aria-controls="ke-panel">Stílus</button><button type="button" role="tab" data-tab="meret" aria-selected="false" aria-controls="ke-panel">Méret</button><button type="button" role="tab" data-tab="csempe" aria-selected="false" aria-controls="ke-panel">Csempe</button><button type="button" role="tab" data-tab="szin" aria-selected="false" aria-controls="ke-panel">Szín</button><button type="button" role="tab" data-tab="reszek" aria-selected="false" aria-controls="ke-panel">Részek</button><button type="button" role="tab" data-tab="disz" aria-selected="false" aria-controls="ke-panel">Díszek</button></div>
     <div class="ke-panel" id="ke-panel" role="tabpanel" data-tab=""></div>
     <div class="ke-act">
-      <button type="button" data-a="undo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4L3 8l4 4M3 8h9a5 5 0 0 1 0 9H8"/></svg>Vissza</button>
-      <button type="button" data-a="dice"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2.5"/><path d="M7 7h.01M13 7h.01M10 10h.01M7 13h.01M13 13h.01" stroke-width="2.4"/></svg>Lepj meg</button>
-      <button type="button" data-a="img"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4M3 17h14"/></svg>Kép</button>
-      <button type="button" data-a="link"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 12l5-5M9 5l2-2a4 4 0 0 1 6 6l-2 2M11 15l-2 2a4 4 0 0 1-6-6l2-2"/></svg>Küldés</button>
+     <div class="ke-a1">
+      <button type="button" data-a="undo" aria-label="Vissza"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4L3 8l4 4M3 8h9a5 5 0 0 1 0 9H8"/></svg><span>Vissza</span></button>
+      <button type="button" class="ke-zt" data-a="zt" aria-label="Nagyítás"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L18 18M6.5 9h5"/><path class="ke-zp" d="M9 6.5v5"/></svg></button>
+      <button type="button" data-a="dice" aria-label="Lepj meg: véletlen kályha"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2.5"/><path d="M7 7h.01M13 7h.01M10 10h.01M7 13h.01M13 13h.01" stroke-width="2.4"/></svg><span>Lepj meg</span></button>
+     </div><div class="ke-a2">
+      <button type="button" data-a="img"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4M3 17h14"/></svg><span>Kép</span></button>
+      <button type="button" data-a="link"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 12l5-5M9 5l2-2a4 4 0 0 1 6 6l-2 2M11 15l-2 2a4 4 0 0 1-6-6l2-2"/></svg><span>Küldés</span></button>
+     </div>
     </div>
   </div>
 </section>

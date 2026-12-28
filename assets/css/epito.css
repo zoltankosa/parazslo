@@ -87,11 +87,11 @@
 .ke-cn{ margin-top:20px; font-size:14px; line-height:1.5; color:var(--grey2); } .ke-cn p{ margin:8px 0 0; } .ke-cn b{ font-weight:500; color:var(--ink); } .ke-cn a{ color:var(--ink); text-decoration:underline; text-underline-offset:2px; }
 .ke-cf{ display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:12px 32px 20px; border-top:1px solid var(--line); } .ke-cf button{ min-height:48px; padding:0 8px; border:1px solid var(--ink); background:none; font-size:15px; cursor:pointer; } .ke-cf button:last-child{ background:var(--ink); color:#fff; }
 @media (max-width:900px){
-  .ke-price{ position:absolute; z-index:2; right:12px; top:8px; margin:0; min-height:40px; padding:0 12px; font-size:13.5px; } .ke-cnt{ display:none; } .ke-sum{ top:18px !important; }
+  .ke-price{ position:absolute; z-index:2; right:12px; top:8px; margin:0; min-height:40px; padding:0 12px; font-size:13.5px; } .ke-cnt{ display:none; } 
   .ke-calc{ width:100vw; margin:auto 0 0; max-height:92vh; max-height:92svh; } .ke-ci{ max-height:92vh; max-height:92svh; } .ke-calc[open]{ animation:keup .28s cubic-bezier(.2,.7,.25,1); } @keyframes keup{ from{ transform:translateY(40px); opacity:0; } }
   .ke-ch1{ padding:10px 8px 6px var(--m); } .ke-cs{ padding:0 var(--m) 20px; } .ke-cf{ padding:10px var(--m) calc(10px + env(safe-area-inset-bottom)); } .ke-tot strong{ font-size:34px; } .ke-calc table{ font-size:14.5px; }
 }
-@media (max-width:345px){ .ke-sum{ font-size:12px !important; left:8px !important; } .ke-price{ right:8px; padding:0 9px; font-size:12.5px; } .ke-cf button{ font-size:14px; } }
+@media (max-width:345px){ .ke-sum{ font-size:12px !important; } .ke-price{ right:8px; padding:0 9px; font-size:12.5px; } .ke-cf button{ font-size:14px; } }
 @media (max-width:900px){ .ke.zl .ke-zoom{ right:auto; left:12px; } }
 
 /* gyártók */
@@ -103,7 +103,6 @@
 .ke-csum a{ color:inherit; text-underline-offset:3px; }
 @media (max-width:900px){
   .ke-mk{ position:absolute; z-index:2; left:12px; top:31px; margin:0; padding:4px 0 8px; font-size:12.5px; line-height:16px; }
-  .ke-sum{ top:10px !important; }
   .ke-panel{ height:180px; } .ke-m{ font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .ke-m .lg{ display:none; } .ke-m .sm{ display:inline; }
   .ke-panel[data-tab="stilus"] .ke-im{ height:120px; } .ke-panel[data-tab="csempe"] .ke-im{ aspect-ratio:auto; height:68px; } .ke-panel[data-tab="csempe"] .ke-ch{ flex-basis:80px; }
   .ke-makers{ padding-bottom:72px; } .ke-makers ul{ grid-template-columns:minmax(0,1fr); margin-top:28px; }
@@ -113,3 +112,29 @@
 @media (max-width:900px){ .ke-toast{ top:auto; bottom:50px; font-size:13.5px; padding:8px 14px; } }
 .ke-fit{ margin-top:28px; } .ke-fit h3{ margin:0; padding-bottom:8px; border-bottom:1.5px solid var(--ink); font-family:var(--sans); font-size:16px; font-weight:500; } .ke-fit ul{ list-style:none; margin:0; padding:0; font-size:14.5px; line-height:1.4; } .ke-fit li{ padding:8px 0; border-bottom:1px solid var(--line); }
 @media (max-width:900px){ .ke-panel .ke-sub + .ke-rail .ke-ch{ flex-basis:100px; } .ke-panel .ke-sub + .ke-rail .ke-im{ aspect-ratio:auto; height:88px; } }
+
+/* telefon: a kályha a főszereplő. Fent egy sor adat, lent a fülek, a beállítások fiókja csak kérésre nyílik. */
+.ke-a1,.ke-a2{ display:contents; } .ke-zt,.ke-cl{ display:none !important; }
+@media (max-width:900px){
+  .site-header{ padding-top:0; padding-bottom:0; height:56px; min-height:0; }
+  .ke{ display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto minmax(0,1fr) auto auto; grid-template-areas:"inf a1" "st st" "pr a2" "tb tb"; height:calc(100vh - 57px); height:calc(100svh - 57px); min-height:480px; max-height:960px; background:linear-gradient(to top,var(--fl) 130px,var(--bg) 130px); }
+  .ke.open{ grid-template-areas:"inf a1" "st st" "pn pn" "tb tb"; }
+  .ke-side,.ke-act{ display:contents; }
+  .ke-stage{ grid-area:st; }
+  .ke-sum,.ke-mk{ grid-area:inf; position:static; margin:0; padding:0 0 0 var(--m); font-size:14px; line-height:20px; }
+  .ke-sum{ align-self:start; padding-top:4px; white-space:nowrap; } .ke-mk{ align-self:end; justify-self:start; padding-top:22px; padding-bottom:4px; margin-top:0; font-size:13px; line-height:20px; color:var(--grey2); text-decoration-color:currentColor; text-decoration-thickness:1px; }
+  .ke-act button{ min-height:48px; }
+  .ke-a1{ grid-area:a1; display:flex; padding-right:calc(var(--m) - 11px); } .ke-a1 button{ width:42px; } .ke-a1 span{ display:none; } .ke-a1 svg{ width:21px; height:21px; } .ke-a1 button:disabled{ visibility:hidden; }
+  .ke-zt{ display:flex !important; } .ke.zoomed .ke-zp{ display:none; } .ke-zoom{ display:none; }
+  .ke-price{ grid-area:pr; position:static; justify-self:start; align-self:center; min-height:44px; margin:6px 0 6px var(--m); padding:0 16px; font-size:15px; }
+  .ke-a2{ grid-area:a2; display:flex; align-items:center; padding-right:calc(var(--m) - 8px); } .ke-a2 button{ width:56px; }
+  .ke.open .ke-price,.ke.open .ke-a2{ display:none; }
+  .ke-panel{ grid-area:pn; display:none; height:178px; background:#fff; border-top:1px solid var(--line); } .ke.open .ke-panel{ display:block; animation:kepn .26s cubic-bezier(.2,.7,.25,1); } @keyframes kepn{ from{ transform:translateY(24px); opacity:0; } }
+  .ke-tabs{ grid-area:tb; position:relative; margin:0; border-top:1px solid var(--line); border-bottom:0; background:#fff; } .ke-tabs button{ min-height:50px; margin:-1px 0 0; border-bottom:0; border-top:2px solid transparent; color:var(--ink); }
+  .ke.open .ke-tabs button{ color:var(--grey2); } .ke.open .ke-tabs [aria-selected="true"]{ color:#B0102A; border-color:#B0102A; }
+  .ke.open .ke-cl{ display:flex !important; } .ke-cl{ position:absolute; z-index:1; right:0; bottom:0; align-items:flex-end; justify-content:center; width:80px; height:44px; padding:0; border:0; background:none; cursor:pointer; } .ke-cl svg{ box-sizing:border-box; width:56px; height:24px; padding:3px 0; background:#fff; border:1px solid var(--line); border-bottom:0; fill:none; stroke:var(--ink); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .ke.paint .ke-cl{ bottom:32px; }
+  .ke:not(.dimon) .ke-dm,.ke:not(.dimon) .ke-kn{ display:none; }
+  .ke-toast{ bottom:32px; }
+}
+@media (max-width:345px){ .ke-sum{ padding-left:var(--m) !important; font-size:13px !important; } .ke-mk{ font-size:12.5px; } .ke-a1 button{ width:38px; } .ke-price{ font-size:14px; padding:0 12px; } .ke-a2 button{ width:48px; } }

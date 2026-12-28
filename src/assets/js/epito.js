@@ -419,8 +419,16 @@
 
   /* ---------- színpad: nézet, méretvonalak ---------- */
   var q, g, lit = false, vb = null, raf = 0, hist = [], tab = 'stilus', mode = 0, paint = false, grp = { reszek: 'up', disz: 'cor' }, brush = [5, 1], drag = null, Z = 1, C = null, pts = {}, pinch = null, tapT = 0;
-  function fit() {
-    var r = stage.getBoundingClientRect(), pw = r.width, ph = r.height, big = pw > 700, L = big ? 84 : 50, R = big ? 24 : 0, T = big ? 28 : 54, B = big ? 64 : 42, e = Math.max(g.cx + (big ? 26 : 13), g.k ? 0 : g.xr + (g.brc ? g.D * KX + 3 : 0));
+  // telefonon a kályha tölti ki a képernyőt, a beállítások fiókja csak kérésre nyílik ki
+  var small = matchMedia('(max-width:900px)'), opened = false, waitT = 0, size = null;
+  function dimOn() { return !small.matches || opened && tab === 'meret'; }
+  function drawer(on) { opened = on; if (!on && paint) setMode(0); K.classList.toggle('open', on); panel(); if (small.matches) resized(); }
+  function resized() { // a rajz a helyéről indul, nem ugrik
+    var r = stage.getBoundingClientRect(); if (vb && size && Math.abs(size[0] - r.width) < 2 && size[1] !== r.height) vb = [vb[0], vb[1], vb[2], vb[3] * r.height / size[1]]; else if (!size || size[1] !== r.height || Math.abs(size[0] - r.width) >= 2) vb = null;
+    size = [r.width, r.height]; render();
+  }
+  function fit(out) {
+    var r = stage.getBoundingClientRect(), pw = r.width, ph = r.height, big = !small.matches, dm = dimOn(), L = big ? 84 : out || dm ? 50 : 14, R = big ? 24 : out ? 0 : dm ? 4 : 14, T = big ? 28 : out ? 54 : 12, B = big ? 64 : out || dm ? 42 : paint ? 50 : 24, e = Math.max(g.cx + (big ? 26 : 13), g.k ? 0 : g.xr + (g.brc ? g.D * KX + 3 : 0));
     var w = e - g.xl, h = Math.max(130, g.T + 2), u = Math.max(w / (pw - L - R), h / (ph - T - B));
     var x0 = (g.xl + e) / 2 - (pw + L - R) / 2 * u;
     return { v: [x0, -(ph - B) * u, pw * u, ph * u], u: u };
@@ -454,7 +462,7 @@
     S.setAttribute('style', vars(q.c)); S.classList.toggle('grow', !!anim && !calm);
     $('.ke-body').innerHTML = draw(q, g, lit); $('.ke-dm').innerHTML = dims(t.u);
     S.setAttribute('aria-label', 'A te kályhád: ' + sum());
-    glide(view(t.v)); zoomUI(); K.classList.toggle('zl', (g.W - t.v[0]) / t.u > stage.clientWidth - 118);
+    K.classList.toggle('dimon', dimOn()); glide(view(t.v)); zoomUI(); K.classList.toggle('zl', (g.W - t.v[0]) / t.u > stage.clientWidth - 118);
     K.classList.toggle('paint', paint && (tab === 'csempe' || tab === 'szin'));
     $('.ke-dimt').textContent = (g.k ? 'ø ' + g.W : Math.round(g.W) + ' × ' + Math.round(g.D)) + ' × ' + Math.round(g.H) + ' cm' + (q.bl || q.br ? ' + padka' : ''); $('.ke-cnt').textContent = ' · kb. ' + count(q, g) + ' csempe';
     $('.ke-mk').textContent = 'Csempe: ' + MK[q.mk].n;
@@ -542,12 +550,12 @@
     }
     P.innerHTML = h; P.dataset.tab = tab; P.dataset.key = key; var ra = $('.ke-rail', P); if (ra) { ra.scrollLeft = sx || 0; var on = fresh && !(tab === 'csempe' && mode === 1) && $('[aria-pressed="true"]', ra); if (on) ra.scrollLeft = on.offsetLeft - ra.clientWidth / 2 + on.offsetWidth / 2; }
     if (foc) { var e = P.querySelector('[data-f="' + foc + '"]'); if (e) e.focus({ preventScroll: true }); }
-    $$('.ke-tabs button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === tab); });
+    $$('.ke-tabs button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === tab && (opened || !small.matches)); });
     hint();
   }
   function hint() { $('.ke-hint').textContent = !paint ? '' : tab === 'csempe' ? 'Válassz mintát, aztán húzd az ujjad a csempéken.' : tab === 'szin' ? 'Válassz színt, aztán húzd az ujjad a csempéken.' : ''; }
   function setMode(m) { mode = m; paint = m === 3 && (tab === 'csempe' || tab === 'szin'); K.classList.toggle('paint', paint); }
-  function open(t, g1) { tab = t; if (g1) grp[t] = g1; setMode(t !== 'csempe' && mode === 4 || t === 'csempe' && mode === 2 || t !== 'csempe' && t !== 'szin' ? 0 : mode); panel(); }
+  function open(t, g1) { tab = t; if (g1) grp[t] = g1; setMode(t !== 'csempe' && mode === 4 || t === 'csempe' && mode === 2 || t !== 'csempe' && t !== 'szin' ? 0 : mode); if (small.matches) drawer(true); else panel(); }
   var toastT = 0; function toast(t) { var e = $('.ke-toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { e.classList.remove('on'); }, 2600); }
 
   P.addEventListener('click', function (e) {
@@ -555,7 +563,7 @@
     if (d.sty) return change(function () { q = copy(STY[+d.sty][1]); Z = 1; C = null; }, true);
     if (d.n) return change(function () { q[d.n] += +d.v; });
     if (d.s) { if (+d.s === q.s) return; return change(function () { resize(q, function () { q.s = +d.s; }); clean(q); if (sv(q) > 50 && (g.bl || g.brc)) toast('Ilyen magas csempéből padkát nem rajzolunk.'); }, true); }
-    if (d.mode) { setMode((tab === 'csempe' ? [4, 0, 1, 3] : [0, 1, 2, 3])[+d.mode]); return panel(); }
+    if (d.mode) { setMode((tab === 'csempe' ? [4, 0, 1, 3] : [0, 1, 2, 3])[+d.mode]); if (small.matches) render(); return panel(); }
     if (d.g) { grp[tab] = d.g; return panel(); }
     if (d.k) { if (+d.k === q.mk) return; return change(function () { var r = g.k; setMk(q, +d.k); toast(MK[q.mk].n + ', ' + MK[q.mk].t + (r && !q.up ? '. Kerek kályhához nem találtunk náluk csempét.' : '')); }, true); }
     if (d.pat) return change(function () { q.pat = +d.pat; if (q.pat && q.m2 === q.m && q.c2 === q.c) { var a = allow(q).filter(function (m) { return m !== q.m; }); if (a.length) q.m2 = a.indexOf(0) >= 0 ? 0 : a[0]; else q.c2 = q.c === 3 ? 0 : 3; } });
@@ -577,8 +585,9 @@
     });
   });
   function wipe(i) { Object.keys(q.o).forEach(function (k) { q.o[k][i] = null; if (q.o[k][0] === null && q.o[k][1] === null) delete q.o[k]; }); }
-  $('.ke-mk').addEventListener('click', function () { tab = 'csempe'; setMode(4); panel(); });
-  $('.ke-tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) open(b.dataset.tab); });
+  $('.ke-mk').addEventListener('click', function () { tab = 'csempe'; setMode(4); if (small.matches) drawer(true); else panel(); });
+  $('.ke-cl').addEventListener('click', function () { drawer(false); });
+  $('.ke-tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (small.matches && opened && b.dataset.tab === tab) drawer(false); else open(b.dataset.tab); });
   $('.ke-tabs').addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; var a = $$('.ke-tabs button'), i = (a.indexOf(document.activeElement) + d + a.length) % a.length; a[i].focus(); open(a[i].dataset.tab); });
 
   /* ---------- kéz a rajzon ---------- */
@@ -618,9 +627,10 @@
     if (d.did) { hist.push(d.b); keep(); render(); return; }
     if (e.type !== 'pointerup' || d.t !== 'tap' || Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y) > 10) return;
     var r = stage.getBoundingClientRect(), now = performance.now(); // dupla koppintás: közelebb, majd vissza
-    if (now - tapT < 320) { tapT = 0; return zoomAt(Z > 1.01 ? 1 : 2.6, e.clientX - r.left, e.clientY - r.top, true); } tapT = now;
-    var p = d.el.closest('[data-p]'); if (!p) return; p = p.getAttribute('data-p');
-    if (p === 'tile') { if (tab !== 'csempe' && tab !== 'szin') open('csempe'); } else open(/^(cor|cap|fin|belt|ni)$/.test(p) ? 'disz' : 'reszek', p);
+    clearTimeout(waitT); if (now - tapT < 320) { tapT = 0; return zoomAt(Z > 1.01 ? 1 : 2.6, e.clientX - r.left, e.clientY - r.top, true); } tapT = now;
+    var p = d.el.closest('[data-p]'); if (!p) { if (small.matches && opened && !paint && Z <= 1.01) drawer(false); return; } p = p.getAttribute('data-p');
+    var go = function () { if (p === 'tile') { if (tab !== 'csempe' && tab !== 'szin' || small.matches && !opened) open(tab === 'szin' ? 'szin' : 'csempe'); } else open(/^(cor|cap|fin|belt|ni)$/.test(p) ? 'disz' : 'reszek', p); };
+    if (small.matches && !opened) waitT = setTimeout(go, 330); else go(); // a dupla koppintás nagyít, ne nyissa ki a fiókot
   }
   S.addEventListener('pointerup', up); S.addEventListener('pointercancel', up);
 
@@ -745,6 +755,7 @@
     var b = e.target.closest('[data-a]'); if (!b) return; var a = b.dataset.a;
     if (a === 'undo' && hist.length) { q = JSON.parse(hist.pop()); render(); panel(); keep(); }
     if (a === 'zi' || a === 'zo') zoomAt(a === 'zi' ? Z * 1.7 : Z / 1.7, stage.clientWidth / 2, stage.clientHeight * (Z > 1.01 ? .5 : .55), true);
+    if (a === 'zt') zoomAt(Z > 1.01 ? 1 : 2.2, stage.clientWidth / 2, stage.clientHeight * .5, true);
     if (a === 'dice') change(function () {
       var R = function (n) { return Math.floor(Math.random() * n); }, some = function (n, p) { return Math.random() < p ? 1 + R(n) : 0; }, n = mk({}), k; n.mk = R(12); n.s = R(MK[n.mk].f.length); k = 22.7 / sv(n); var pk = function () { var a = allow(n); return a[R(a.length)]; };
       n.w = 6 + R(8); n.d = 4 + R(4); n.h = Math.round((6 + R(4)) * k); n.up = some(5, .6); if (n.up === KER) { if (n.mk !== 0 && n.mk !== 11) n.up = 1; else n.h = 4 + R(2); } n.c = R(24); n.m = pk(); n.m2 = pk(); n.c2 = R(2) ? n.c : R(24); n.dc = R(2) ? n.c2 : R(24); n.pat = some(7, .5);
@@ -757,7 +768,7 @@
     if (a === 'img') save();
   });
   function save() {
-    var r = stage.getBoundingClientRect(), k = 1600 / Math.max(r.width, r.height), W = Math.round(r.width * k), H = Math.round(r.height * k), t = fit(), c = S.cloneNode(true);
+    var r = stage.getBoundingClientRect(), k = 1600 / Math.max(r.width, r.height), W = Math.round(r.width * k), H = Math.round(r.height * k), t = fit(true), c = S.cloneNode(true);
     $$('.ke-dim,.ke-kn', c).forEach(function (n) { n.remove(); }); c.classList.remove('grow');
     var fc = lit ? '#241B16' : '#EFE8DC', lc = lit ? 'rgba(243,232,214,.3)' : 'rgba(22,20,18,.35)';
     $$('.ke-floor', c).forEach(function (n) { n.setAttribute('fill', fc); }); $$('.ke-line', c).forEach(function (n) { n.setAttribute('stroke', lc); });
@@ -783,5 +794,6 @@
   q = fromHash() || saved || copy(STY[0][1]); norm(q);
   render(true); panel();
   addEventListener('hashchange', function () { var n = fromHash(); if (n) { q = n; render(true); panel(); } });
-  if ('ResizeObserver' in window) new ResizeObserver(function () { vb = null; render(); }).observe(stage); else addEventListener('resize', function () { vb = null; render(); });
+  if ('ResizeObserver' in window) new ResizeObserver(function () { var r = stage.getBoundingClientRect(); if (!size || size[0] !== r.width || size[1] !== r.height) resized(); }).observe(stage); else addEventListener('resize', resized);
+  small.addEventListener && small.addEventListener('change', function () { vb = null; drawer(false); render(); });
 })();

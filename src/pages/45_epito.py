@@ -28,6 +28,7 @@ def build(g):
   <div class="ke-stage">
     <svg class="ke-svg" role="img" aria-label="A te kályhád"></svg>
     <div class="ke-zoom" role="group" aria-label="Nagyítás"><button type="button" data-a="zi" aria-label="Közelebb">+</button><button type="button" data-a="zo" aria-label="Távolabb" disabled>−</button></div>
+    <button type="button" class="ke-cl" aria-label="Beállítások becsukása">{ic('<path d="M5 8l5 5 5-5"/>')}</button>
     <p class="ke-hint" aria-live="polite"></p>
     <p class="ke-toast" role="status"></p>
   </div>
@@ -39,10 +40,14 @@ def build(g):
     <div class="ke-tabs" role="tablist" aria-label="Mit változtatsz?">{tabs}</div>
     <div class="ke-panel" id="ke-panel" role="tabpanel" data-tab=""></div>
     <div class="ke-act">
-      <button type="button" data-a="undo">{ic('<path d="M7 4L3 8l4 4M3 8h9a5 5 0 0 1 0 9H8"/>')}Vissza</button>
-      <button type="button" data-a="dice">{ic('<rect x="3" y="3" width="14" height="14" rx="2.5"/><path d="M7 7h.01M13 7h.01M10 10h.01M7 13h.01M13 13h.01" stroke-width="2.4"/>')}Lepj meg</button>
-      <button type="button" data-a="img">{ic('<path d="M10 3v10M6 9l4 4 4-4M3 17h14"/>')}Kép</button>
-      <button type="button" data-a="link">{ic('<path d="M8 12l5-5M9 5l2-2a4 4 0 0 1 6 6l-2 2M11 15l-2 2a4 4 0 0 1-6-6l2-2"/>')}Küldés</button>
+     <div class="ke-a1">
+      <button type="button" data-a="undo" aria-label="Vissza">{ic('<path d="M7 4L3 8l4 4M3 8h9a5 5 0 0 1 0 9H8"/>')}<span>Vissza</span></button>
+      <button type="button" class="ke-zt" data-a="zt" aria-label="Nagyítás">{ic('<circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L18 18M6.5 9h5"/><path class="ke-zp" d="M9 6.5v5"/>')}</button>
+      <button type="button" data-a="dice" aria-label="Lepj meg: véletlen kályha">{ic('<rect x="3" y="3" width="14" height="14" rx="2.5"/><path d="M7 7h.01M13 7h.01M10 10h.01M7 13h.01M13 13h.01" stroke-width="2.4"/>')}<span>Lepj meg</span></button>
+     </div><div class="ke-a2">
+      <button type="button" data-a="img">{ic('<path d="M10 3v10M6 9l4 4 4-4M3 17h14"/>')}<span>Kép</span></button>
+      <button type="button" data-a="link">{ic('<path d="M8 12l5-5M9 5l2-2a4 4 0 0 1 6 6l-2 2M11 15l-2 2a4 4 0 0 1-6-6l2-2"/>')}<span>Küldés</span></button>
+     </div>
     </div>
   </div>
 </section>
