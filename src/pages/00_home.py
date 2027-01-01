@@ -2,11 +2,11 @@
 NAP = [('Este hét', 'Begyújtok.', 'Egy-két óra nagy láng, aztán kialszik. Többet nem kell rátenni.'),
        ('Éjfél', 'Már nem ég.', 'A csempe mégis most a legmelegebb. A tűz melege a falakban van.'),
        ('Reggel hét', 'Még mindig fűt.', 'A kályha lassan adja vissza, amit este kapott. Ennyi az egész titka.')]
-# A látogató helyzetéből indul, nem az oldal menüjéből: (amit magáról mond, mit kap, a gomb, link, kép, leírás, képhelyzet)
+# A látogató válasza a kérdésre: (rövid válasz, mit szeretne, link, kép, leírás, képhelyzet telefonon, asztalon)
 HELYZET = [
-    ('Van, és jól akarok fűteni vele', 'Öt szabály, hogy a meleg ne a kéményen menjen el.', 'Mutasd', 'tudastar/ot-szabaly/', 'naplo/barna-kalyha-nappaliban.jpg', 'Barna cserépkályha egy nappaliban', '50% 38%'),
-    ('Nincs, de szeretnék egyet', 'Válassz formát és csempét. Azt is látod, nagyjából mennyi az anyaga.', 'Összerakom', 'kalyhaepito/', 'almodo.jpg', 'Rajzolt zöld cserépkályha', '50% 45%'),
-    ('Nincs, csak szeretem nézni', 'Régi csempék és mai kályhák, közelről.', 'Nézelődöm', 'csempek-es-kalyhak/', 'galeria/zold-mazas.jpg', 'Zöld mázas, régi formájú kályha egy világos szobában', '50% 50%'),
+    ('Van.', 'Mutasd, hogyan fűtsek vele jól', 'tudastar/ot-szabaly/', 'kalyha-tuz.jpg', 'Ég a tűz egy domború csempés kályhában', '50% 52%', '50% 50%'),
+    ('Még nincs.', 'Kitalálnám, milyen legyen', 'kalyhaepito/', 'galeria/barokk-zold.jpg', 'Zöld mázas cserépkályha egy könyvespolcos szobában, mellette pad és tűzifa', '40% 40%', '40% 50%'),
+    ('Csak csodálom.', 'Mutass szép kályhákat', 'csempek-es-kalyhak/', 'galeria/fischer-cimer.jpg', 'Kézzel festett kék-fehér kályhacsempe, közepén madaras címer', '50% 50%', '50% 50%'),
 ]
 
 def build(g):
@@ -15,7 +15,7 @@ def build(g):
     _sp = _iu.spec_from_file_location('kalyha_svg', _pl.Path(__file__).parent.parent / 'kalyha_svg.py'); _m = _iu.module_from_spec(_sp); _sp.loader.exec_module(_m)
     tabs = ''.join(f'<button type="button" data-d="{i}" aria-pressed="{"true" if i == 0 else "false"}">{t}</button>' for i, (t, _, _) in enumerate(NAP))
     txts = ''.join(f'<div{" class=on" if i == 0 else ""}><h3>{h}</h3><p>{x}</p></div>' for i, (_, h, x) in enumerate(NAP))
-    helyzet = ''.join(f'<li><a href="{{P}}{u}"><img src="{{P}}assets/img/{im}" alt="{alt}" loading="lazy" decoding="async" style="object-position:{pos}"><span class="hq-x"><b>{t}</b><span>{x}</span><i>{go} {ARROW}</i></span></a></li>' for t, x, go, u, im, alt, pos in HELYZET)
+    helyzet = ''.join(f'<li><a href="{{P}}{u}"><img src="{{P}}assets/img/{im}" alt="{alt}" loading="lazy" decoding="async" style="--pm:{pm};--pd:{pd}"><span class="hq-x"><b>{t}</b><span>{x}</span></span>{ARROW}</a></li>' for t, x, u, im, alt, pm, pd in HELYZET)
     body = f'''
 <section class="hero on-dark" aria-labelledby="hero-title">
   <div class="hero-media" aria-hidden="true">
@@ -46,10 +46,8 @@ def build(g):
 </section>
 
 <section class="hq" aria-labelledby="hq-t">
-  <div class="wrap">
-    <h2 class="h2" id="hq-t">Van otthon <em>kályhád?</em></h2>
-    <ul class="hq-l">{helyzet}</ul>
-  </div>
+  <h2 class="h2 wrap" id="hq-t">Van otthon <em>kályhád?</em></h2>
+  <ul class="hq-l">{helyzet}</ul>
 </section>
 
 <section class="hs" aria-labelledby="hs-t">
