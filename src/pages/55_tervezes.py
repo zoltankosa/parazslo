@@ -34,7 +34,7 @@ def build(g):
     body = f'''
 <div class="wrap kt kt-page">
   <header class="page-head">
-    <p class="label">Műhely</p>
+    {g['sub_label']('{P}', 'kalyha-tervezes/')}
     <h1 class="h1">Újra<em>rakás</em></h1>
     <p class="lead">Egy bontott kályha csempéiből tervezek újat Andornaktályán. Görgess, és darabról darabra összeáll.</p>
   </header>
@@ -53,7 +53,7 @@ def build(g):
     <div style="grid-column:8 / 13">
       <h2 class="h2" id="kt-4">Ebből <em>építem</em></h2>
       <div class="kt-tx"><p>A csempék egy hatvani kályhából valók, amit magam bontottam szét. Kiraktam a darabokat a földre, megszámoltam és lemértem őket.</p>
-        <p><a class="link" href="{{P}}tanoncnaplo/#hatvan">A bontás a naplóban {g['ARROW']}</a></p></div>
+        <p><a class="link" href="{{P}}muhely/#hatvan">A bontás a naplóban {g['ARROW']}</a></p></div>
       <dl class="kt-num">{nums}</dl>
       <p class="kt-note">A számokból kijön az eredeti méret: négy csempe széles, két és fél csempe mély, hét sor magas. Két sarok hiányzik.</p>
     </div>
@@ -69,7 +69,7 @@ def build(g):
     <p>Az én készletemmel indul. Írd át a számokat, és a te csempéidből is tervez.</p></div>
     <div class="kt-tool"><iframe src="tervezo/?v=2#osszerakas" title="Cserépkályha-tervező" loading="lazy" allow="clipboard-write"></iframe></div>
     <p style="margin-top:12px"><a class="link" href="tervezo/#osszerakas">Megnyitom teljes képernyőn {g['ARROW']}</a></p>
-    <p class="kt-note">A tervező számításai közelítések, nem kiviteli terv. Tanonc vagyok: mielőtt egy ilyen kályhában tűz gyullad, szakképzett kályhásnak és kéményseprőnek is látnia kell.</p>
+    <p class="kt-note">A tervező számításai közelítések, nem kiviteli terv. Mielőtt egy ilyen kályhában tűz gyullad, szakképzett kályhásnak és kéményseprőnek is látnia kell.</p>
   </section>
 
   <section class="kt-ch" aria-labelledby="kt-6">
@@ -81,7 +81,7 @@ def build(g):
     </ul>
   </section>
 </div>
-{g['issue_foot']('{P}', 'kalyha-tervezes/')}
+{g['next_step']('{P}', 'kalyha-tervezes/')}
 <script src="tervezo/engine.js" defer></script><script src="tervezo/view3d.js" defer></script><script src="tervezo/guide.js" defer></script><script src="tervezo/defaults.js" defer></script><script src="{{P}}assets/js/tervezes.js" defer></script>
 '''
     g['page']('kalyha-tervezes', 'Újrarakás: bontott cserépkályha 3D-ben, darabról darabra – Parázsló', 'Egy bontott cserépkályha újjáépítésének terve: görgetve összeálló 3D-s kályha, készlet és cserépkályha-tervező.',

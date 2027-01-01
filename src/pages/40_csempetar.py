@@ -73,7 +73,7 @@ def build(g):
     body = f'''
 <div class="wrap">
   <header class="page-head">
-    <p class="label">Csempetár</p>
+    {g['sub_label']('{P}', 'csempetar/')}
     <h1 class="h1">Hatszáz év<br><em>csempéi</em></h1>
     <p class="lead">Mérművek, lovagok, festett tájak, majolika. Lapozz végig a korokon, koppints egy csempére, és nézd meg közelről.</p>
   </header>
@@ -85,7 +85,7 @@ def build(g):
   <div class="plates">{pcards}</div></div>
 </section>
 <div class="wrap"><div class="sources"><h2>Képek</h2><p class="cap">A csempefotók a Wikimedia Commonsból valók, a fotósok nevével és licencével (a nagy nézetben a forrásra is kattinthatsz). A mintakönyv táblái közkincsek.</p></div>
-<p style="margin-top:40px"><a class="next-ch big" href="{{P}}galeria/"><span>Következő</span><b>Galéria: kályhák képekben</b>{g['ARROW']}</a></p></div>
+</div>
 <div class="viewer" role="dialog" aria-modal="true" aria-label="Csempe nagyban">
   <div class="v-stage"><img src="" alt=""></div>
   <div class="v-side">
@@ -98,7 +98,7 @@ def build(g):
   <button class="v-close" type="button" aria-label="Bezárás">✕</button>
 </div>
 <script type="application/json" id="plates-data">{json.dumps(items, ensure_ascii=False)}</script>
-{g['issue_foot']('{P}', 'csempetar/')}
+{g['next_step']('{P}', 'csempetar/')}
 '''
     g['page']('csempetar', 'Csempetár: hatszáz év csempéi – Parázsló',
               'Gótikus, reneszánsz, barokk és századfordulós kályhacsempék, egy 1879-es mintakönyv.',

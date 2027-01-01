@@ -59,12 +59,12 @@ def svg(play=True, extra=''):
     return f'<svg class="kl-svg" viewBox="0 0 390 520" preserveAspectRatio="xMidYMax meet" role="group" aria-label="Félbevágott cserépkályha, amelyet te építesz fel">{o}</svg>'
 
 
-def html(arrow):
+def html(arrow, label):
     return f'''<section class="kl-sec" id="kalyha" aria-labelledby="act2-title">
   <div class="wrap">
     <div class="act-head grid">
-      <p class="label ink">Hogyan működik</p>
-      <div class="act2-title"><h2 class="h2" id="act2-title">Felépül,<br><em>aztán befűt.</em></h2>
+      {label}
+      <div class="act2-title"><h1 class="h2" id="act2-title">Felépül,<br><em>aztán befűt.</em></h1>
       <p class="sub">Egy este és egy reggel a kályha mellett. A végén tudni fogod, miért fűt még másnap is.</p></div>
     </div>
   </div>
@@ -85,6 +85,5 @@ def html(arrow):
       </div>
     </div>
   </div>
-  <div class="wrap"><p class="kl-note"><span class="k1"></span>a tűz <span class="k2"></span>a csempe melege · Szemléltető görbe, nem mérés.</p>
-  <a class="next-line" href="#hatszaz-ev"><span>Következik</span>Honnan jön a kályha? <i aria-hidden="true">↓</i></a></div>
+  <div class="wrap"><p class="kl-note"><span class="k1"></span>a tűz <span class="k2"></span>a csempe melege · Szemléltető görbe, nem mérés.</p></div>
 </section>'''

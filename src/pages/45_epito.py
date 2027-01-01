@@ -75,6 +75,7 @@ def build(g):
   <p class="ke-lk"><a class="link" href="{{P}}tudastar/hogyan-mukodik/">Mi van a csempék mögött? {A}</a><a class="link" href="{{P}}csempetar/">Csempék hatszáz évből {A}</a></p>
 </section>
 <section class="wrap ke-makers" id="gyartok"><h2>Kályhacsempe-gyártók</h2><p class="ke-mi">Tizenkét műhely, akinek a csempéit ki tudod próbálni a kályhán. A legtöbb honlap ritkán frissül, indulás előtt telefonálj.</p><ul>{makers}</ul></section>
+{g['next_step']('{P}', 'kalyhaepito/')}
 '''
     g['page']('kalyhaepito', 'Kályhaálmodó: milyen legyen a cserépkályhád? – Parázsló', 'Rakd össze a saját cserépkályhád: válassz stílust, csempét, színt, méretet és díszeket, aztán küldd el a képét.',
               body, css=('epito.css',), js=('epito.js',), current='kalyhaepito/')

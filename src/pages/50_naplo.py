@@ -90,24 +90,22 @@ def build(g):
         end = e['vege']() if e.get('vege') else ''
         aid = f' id="{e["id"]}"' if e.get('id') else ''
         rows += f'''<article class="nentry entry"{aid} data-tags="{','.join(e['cimkek'])}">{date}<h2>{e['cim']}</h2>{lead}{text}{media(e.get('videok', []), e['kepek'])}{parts}{end}</article>'''
+    two = g['doors'](g['KETTO'], 'h3')
     body = f'''
 <div class="wrap">
   <header class="page-head">
-    <p class="label">Műhely</p>
-    <h1 class="h1">Tanonc<em>napló</em></h1>
-    <p class="lead">Amit a képzésen és a műhelyben tanulok, hétről hétre. Hibákkal együtt.</p>
+    <p class="label">Napló</p>
+    <h1 class="h1">Mű<em>hely</em></h1>
+    <p class="lead">Itt követheted, mit szedek szét, mit építek, és mit rontok el.</p>
   </header>
-  <section class="progress" data-start="2026-09-01" data-end="2028-04-30" aria-label="A képzés állása">
-    <p class="label ink">A képzés</p>
-    <p class="now" style="margin-top:16px"></p>
-    <div class="bar"><span class="done"></span><span class="dot"></span></div>
-    <div class="ends"><span>2026. szeptember</span><span>2028. április</span></div>
-  </section>
+  <section class="two" aria-labelledby="two-t"><h2 class="h2" id="two-t">Egy kályha, <em>két fejezet</em></h2>{two}</section>
+  <h2 class="h2 n-h">A <em>napló</em></h2>
   {tags}
   <div class="entries">{rows}</div>
   {tools}
 </div>
-{g['issue_foot']('{P}', 'tanoncnaplo/')}
+{g['next_step']('{P}', 'muhely/')}
 '''
-    g['page']('tanoncnaplo', 'Tanoncnapló – Parázsló', 'Egy kályhás tanonc naplója: amit a képzésen és a műhelyben tanulok, hibákkal együtt.',
-              body, css=('pages.css', 'tervezes.css'), js=('pages.js',), current='tanoncnaplo/')
+    g['page']('muhely', 'Műhely: kályhabontás és újrarakás – Parázsló', 'Kályhabontás Hatvanban, újrarakás Andornaktályán, és napló a munkáról, hibákkal együtt.',
+              body, css=('pages.css', 'tervezes.css'), js=('pages.js',), current='muhely/')
+    g['redirect']('tanoncnaplo', 'muhely/')

@@ -146,7 +146,7 @@
 .sn-m{ position:absolute; left:0; width:1px; height:1px; pointer-events:none; }
 @media (max-width:900px) and (min-height:520px){
   html.snap{ scroll-snap-type:y proximity; }
-  html.snap .sn-m,html.snap #hatszaz-ev{ scroll-snap-align:start; scroll-snap-stop:always; }
+  html.snap .sn-m,html.snap #tovabb{ scroll-snap-align:start; scroll-snap-stop:always; }
   #kalyha{ padding-top:0; }
   #kalyha > .wrap:first-child{ position:absolute; width:1px; height:1px; padding:0; margin:0; overflow:hidden; clip-path:inset(50%); }
   #kalyha > .wrap:last-child{ display:none; }

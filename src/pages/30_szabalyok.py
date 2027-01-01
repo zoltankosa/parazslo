@@ -33,7 +33,7 @@ def build(g):
     body = f'''
 <div class="wrap">
   <header class="page-head">
-    <p class="label">Tudás</p>
+    {g['sub_label']('{P}', 'tudastar/ot-szabaly/')}
     <h1 class="h1">Öt szabály,<br><em>amit a kályha meghálál</em></h1>
     <p class="lead">Rosszul fűteni nagyjából kétszer annyi pazarlás. Húsz hasábból ennyinek a melege megy ki a kéményen:</p>
   </header>
@@ -56,7 +56,7 @@ def build(g):
   <section class="ev-list" aria-labelledby="ev-lt"><h2 class="h2" id="ev-lt">Az öt szabály <em>röviden</em></h2><ol>{ol}</ol></section>
   <div class="sources"><h2>Források</h2><ul>{src}</ul></div>
 </div>
-{g['issue_foot']('{P}', 'tudastar/ot-szabaly/')}
+{g['next_step']('{P}', 'tudastar/ot-szabaly/')}
 '''
     g['page']('tudastar/ot-szabaly', 'Öt szabály a helyes fűtéshez – Parázsló',
               'Egy este a cserépkályha mellett, öt szabállyal: melyik fát, mennyit, hogyan.', body, css=('pages.css', 'kalyha.css'), js=('scrolly.js', 'este.js'), current='tudastar/')

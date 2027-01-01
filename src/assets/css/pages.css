@@ -145,11 +145,6 @@
 .tcard:hover .tc-img img{ transform:scale(1.05); }
 .tc-t{ margin-top:12px; font-family:var(--serif); font-weight:300; font-size:21px; line-height:1.2; color:var(--ink); }
 .tc-s{ margin-top:4px; font-size:12px; color:var(--grey3); }
-.next-ch{ display:flex; flex-direction:column; gap:4px; padding:24px; border:1px solid var(--ink); transition:background .2s, color .2s; position:relative; }
-.next-ch span{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--grey); }
-.next-ch b{ font-family:var(--serif); font-weight:300; font-size:28px; }
-.next-ch .arr{ position:absolute; right:24px; top:50%; transform:translateY(-50%); font-size:22px; }
-.next-ch:hover{ background:var(--ink); color:#fff; } .next-ch:hover span{ color:#B8AA97; }
 .v-sub{ margin-top:8px; font-size:13px; color:#B8AA97; }
 .v-cred{ margin-top:24px; font-size:11px; line-height:1.5; color:#8A847B; }
 .v-cred a{ text-decoration:underline; text-underline-offset:3px; }
@@ -177,7 +172,6 @@
   .g-box{ grid-template-columns:minmax(0,1fr); gap:20px; }
   .g-img{ aspect-ratio:1 / 1; }
   .g-q{ font-size:24px; }
-  .next-ch b{ font-size:22px; padding-right:28px; }
 }
 
 /* galéria */
@@ -283,13 +277,6 @@
 
 
 /* következő fejezet, sötét kártya */
-.next-ch.big{ margin:96px 0 0; padding:40px 88px 40px 40px; background:#14110E; color:#EFE6D8; border:0; }
-.next-ch.big span{ color:#F2A65A; }
-.next-ch.big b{ font-size:clamp(28px,4vw,44px); line-height:1.1; margin-top:8px; }
-.next-ch.big i{ font-style:normal; font-size:15px; font-weight:300; color:rgba(239,230,216,.7); margin-top:8px; }
-.next-ch.big .arr{ right:40px; font-size:28px; color:#F2A65A; transition:transform .3s; }
-.next-ch.big:hover{ background:#1F1A15; } .next-ch.big:hover .arr{ transform:translate(8px,-50%); }
-@media (max-width:600px){ .next-ch.big{ margin-top:64px; padding:28px 64px 28px 24px; } .next-ch.big .arr{ right:24px; } }
 
 .nvids{ display:grid; grid-auto-flow:column; grid-auto-columns:240px; gap:16px; margin-top:24px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; }
 .nvids figure{ min-width:0; margin:0; scroll-snap-align:start; }
@@ -299,3 +286,11 @@
 .nentry .npart{ margin-top:40px; }
 .nentry .npart h3{ margin:0; font-family:var(--serif); font-weight:300; font-size:23px; line-height:1.2; color:var(--ink); }
 .npart .nvids,.npart .npics{ margin-top:16px; }
+
+/* műhely */
+.two{ margin-bottom:96px; } .two .doors{ margin-top:32px; } .n-h{ margin-top:96px; } @media (max-width:900px){ .two{ margin-bottom:64px; } .n-h{ margin-top:64px; } }
+
+/* rólam */
+.me{ display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:72px; align-items:center; margin-top:56px; } .me img{ width:100%; height:auto; } .me .page-head{ padding:0; } .me .h1{ font-size:clamp(38px,6vw,84px); } .me .lead + .lead{ margin-top:16px; }
+.me-k{ margin-top:104px; } .me-k > p{ margin-top:16px; max-width:600px; font-size:18px; line-height:1.55; font-weight:300; color:var(--body); } .me-k .progress{ margin-top:40px; } .me-k .progress p{ max-width:none; }
+@media (max-width:900px){ .me{ grid-template-columns:minmax(0,1fr); gap:28px; margin-top:24px; } .me img{ aspect-ratio:1 / 1; object-fit:cover; object-position:50% 20%; } .me-k{ margin-top:64px; } }

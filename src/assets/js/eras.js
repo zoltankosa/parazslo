@@ -1,4 +1,4 @@
-// Főoldal: időgép (I.), műhely (II.), fejezetsáv
+// Hatszáz év, hét kép: lapozható korszakok
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -8,6 +8,7 @@
   /* ---------- II. fejezet: korszak-kártyák ---------- */
   var track = $('.era-track'), eras = $$('.era'), dots = $$('.era-dot'), efill = $('.era-fill');
   var prevB = $('[data-prev]'), nextB = $('[data-next]'), eCur = 0;
+  if (!track) return;
   function eraSet(i) {
     eCur = i;
     eras.forEach(function (e, k) { e.classList.toggle('on', k === i); });
@@ -46,28 +47,4 @@
   });
   track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   eraSet(0);
-
-  /* ---------- a tanonc: hol tart a képzés ---------- */
-  var tp = $('.tan-prog');
-  if (tp) {
-    var s0 = new Date(tp.dataset.start), e0 = new Date(tp.dataset.end), now = new Date();
-    var tot = (e0.getFullYear() - s0.getFullYear()) * 12 + e0.getMonth() - s0.getMonth() + 1;
-    var m = Math.max(1, Math.min(tot, (now.getFullYear() - s0.getFullYear()) * 12 + now.getMonth() - s0.getMonth() + 1));
-    $('i', tp).style.width = (m / tot * 100) + '%';
-    $('.tp-txt', tp).textContent = 'A kályhásképzés ' + m + '. hónapja a ' + tot + '-ból';
-  }
-
-  /* ---------- fejezetsáv ---------- */
-  var CH = [['kalyha', 'Hogyan működik'], ['hatszaz-ev', 'Honnan jön'], ['csempe', 'Milyen szép lehet'], ['tanonc', 'A szerző']];
-  var nav = document.createElement('nav'); nav.className = 'chap'; nav.setAttribute('aria-label', 'Oldalrészek');
-  nav.innerHTML = CH.map(function (c) { return '<a href="#' + c[0] + '"><span>' + c[1] + '</span><i aria-hidden="true"></i></a>'; }).join('');
-  document.body.appendChild(nav);
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (en) { nav.classList.toggle('show', !en[0].isIntersecting); }).observe($('.hero'));
-    var links = $$('a', nav);
-    var ob = new IntersectionObserver(function (en) {
-      en.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.hash === '#' + e.target.id); }); });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    CH.forEach(function (c) { var s = document.getElementById(c[0]); s && ob.observe(s); });
-  }
 })();

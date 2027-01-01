@@ -30,7 +30,7 @@ def build(g):
     body = f'''
 <div class="wrap">
   <header class="page-head">
-    <p class="label">Működés</p>
+    {g['sub_label']('{P}', 'tudastar/hogyan-mukodik/')}
     <h1 class="h1">Hogyan működik<br><em>a cserépkályha?</em></h1>
     <p class="lead">A titok nem a tűzben van, hanem abban, amerre a füst jár. Menj végig vele.</p>
   </header>
@@ -61,7 +61,7 @@ def build(g):
     <p class="kl-note">Szemléltető ábra. A kandalló kb. 5 perc, a cserépkályha kb. egy óra után kezd melegíteni, és 12–24 órán át tartja a meleget. Forrás: <a href="{PENZ}" rel="noopener">Pénzcentrum, 2022</a></p>
   </section>
 </div>
-{g['issue_foot']('{P}', 'tudastar/hogyan-mukodik/')}
+{g['next_step']('{P}', 'tudastar/hogyan-mukodik/')}
 '''
     g['page']('tudastar/hogyan-mukodik', 'Hogyan működik a cserépkályha? – Parázsló',
               'Menj végig a füsttel a tűztértől a kéményig, és nézd meg, hogyan marad bent a hő. Kandalló vagy cserépkályha?',

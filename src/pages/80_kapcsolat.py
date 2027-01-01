@@ -28,10 +28,10 @@ def build(g):
       <h2 id="k-mail-t">Vagy írj bármi másról</h2>
       <a class="k-addr" href="mailto:{MAIL}">{MAIL}</a>
       <button class="k-copy" type="button" data-copy="{MAIL}"><span aria-live="polite">Cím másolása</span></button>
-      <p class="k-note">Kályhás tanonc vagyok. Kályhát még nem vállalok.</p>
+      <p class="k-note">Kályhát még nem vállalok.</p>
     </div>
   </section>
 </div>
 '''
-    g['page']('kapcsolat', 'Kapcsolat – Parázsló', 'Tudsz egy régi kályháról, csempéről vagy mesterről? Írj Zoltánnak, a Parázsló kályhás tanoncának.',
+    g['page']('kapcsolat', 'Kapcsolat – Parázsló', 'Tudsz egy régi kályháról, csempéről vagy mesterről? Írj Zoltánnak.',
               body, css=('pages.css',), js=('pages.js',), current='kapcsolat/')

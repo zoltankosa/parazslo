@@ -64,7 +64,7 @@ def build(g):
     body = f'''
 <div class="wrap">
   <header class="page-head">
-    <p class="label">Galéria</p>
+    {g['sub_label']('{P}', 'galeria/')}
     <h1 class="h1">Kályhák <em>képekben</em></h1>
     <p class="lead">Régi díszkályhák, mai formák, tégla és kő: {len(G)} kép. Szűrj színre, jelöld meg a kedvenceidet, és nézd meg őket közelről. Melyiket vinnéd haza?</p>
   </header>
@@ -75,7 +75,6 @@ def build(g):
   <p class="gempty" hidden>Még nincs kedvenced. Koppints a szívre egy kép sarkában.</p>
   <div class="gallery2">{cards}</div>
   <p class="cap" style="margin-top:16px">Gyártói referenciafotók (Sommerhuber, Cerampiù) és képek a Parázsló gyűjtéséből, engedéllyel. A forrást a nagy kép mellett találod. A régi csempék a <a href="{{P}}csempetar/" style="text-decoration:underline">Csempetárban</a> vannak.</p>
-  <p style="margin-top:40px"><a class="next-ch big" href="{{P}}tanoncnaplo/"><span>Következő</span><b>Tanoncnapló</b>{g['ARROW']}</a></p>
 </div>
 <div class="viewer" role="dialog" aria-modal="true" aria-label="Kép nagyban">
   <div class="v-stage"><img src="" alt=""></div>
@@ -84,7 +83,7 @@ def build(g):
   <button class="v-close" type="button" aria-label="Bezárás">✕</button>
 </div>
 <script type="application/json" id="plates-data">{json.dumps(items, ensure_ascii=False)}</script>
-{g['issue_foot']('{P}', '')}
+{g['next_step']('{P}', 'galeria/')}
 '''
     g['page']('galeria', 'Galéria: kályhák képekben – Parázsló', 'Régi és mai cserépkályhák képekben: szűrj színre, jelöld a kedvenceidet, nézd meg közelről.',
               body, css=('pages.css',), js=('pages.js',), current='galeria/')

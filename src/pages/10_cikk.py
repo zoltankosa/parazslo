@@ -13,7 +13,7 @@ TL = [('1340–50', 'Visegrád', 'A palota egyik korai kályhája, az áttört l
 
 def _figs():
     import importlib.util as _iu
-    sp = _iu.spec_from_file_location('home', pathlib.Path(__file__).parent / '00_home.py'); h = _iu.module_from_spec(sp); sp.loader.exec_module(h)
+    sp = _iu.spec_from_file_location('home', pathlib.Path(__file__).parent / '35_csempek.py'); h = _iu.module_from_spec(sp); sp.loader.exec_module(h)
     E = {e[0]: e for e in h.ERAS}
     loc = lambda f, alt, cred: ('{P}assets/img/' + f, alt, cred, '')
     return {
@@ -64,7 +64,7 @@ def build(g):
     body = f'''
 <div class="wrap">
   <header class="page-head">
-    <p class="label">Történet</p>
+    {g['sub_label']('{P}', 'tudastar/a-palotatol-a-paraszthazig/')}
     <h1 class="h1">A palotától<br><em>a parasztházig</em></h1>
     <p class="intro">Hatszáz éve fűtenek nálunk mázas csempékből rakott kályhák. Ez a cikk végigköveti, hogyan jutott el a kályha a királyi palotától a falusi szobáig.</p>
     <p class="meta-line">Olvasási idő: kb. 5 perc</p>
@@ -78,7 +78,7 @@ def build(g):
 {sources_html()}
   </article>
 </div>
-{g['issue_foot']('{P}', 'tudastar/a-palotatol-a-paraszthazig/')}
+{g['next_step']('{P}', 'tudastar/a-palotatol-a-paraszthazig/')}
 '''
     g['page']('tudastar/a-palotatol-a-paraszthazig', 'A palotától a parasztházig – Parázsló',
               'Hatszáz év cserépkályha: Visegrád, Mátyás udvara, a parasztház, a habán fazekasok és a kalotaszegi dúcos csempék.',

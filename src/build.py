@@ -6,26 +6,51 @@ GOOGLE = ''  # a Google Search Console igazoló kódja (content="...")
 PAGES = []  # ezek kerülnek a sitemap.xml-be
 BUILD = ROOT.parent  # a kész oldal a repó gyökerébe kerül
 
-NAV = [('Tudástár', 'tudastar/'), ('Csempetár', 'csempetar/'), ('Kályhaálmodó', 'kalyhaepito/'), ('Újrarakás', 'kalyha-tervezes/'), ('Galéria', 'galeria/'), ('Napló', 'tanoncnaplo/'), ('Kapcsolat', 'kapcsolat/')]
-ISSUE = [
-    ('I.', 'A palotától a parasztházig', 'tudastar/a-palotatol-a-paraszthazig/', 'Hatszáz év, Visegrádtól Kalotaszegig.'),
-    ('II.', 'Hogyan működik a cserépkályha?', 'tudastar/hogyan-mukodik/', 'Menj végig a füsttel a tűztértől a kéményig.'),
-    ('III.', 'Öt szabály a helyes fűtéshez', 'tudastar/ot-szabaly/', 'Egy este a kályha mellett, öt szabállyal.'),
-    ('IV.', 'Csempetár', 'csempetar/', 'Hatszáz év csempéi, közelről.'),
-    ('V.', 'Tanoncnapló', 'tanoncnaplo/', 'Amit a műhelyben tanulok, hétről hétre.'),
+# A menü a látogató útját követi: megérti, megnézi, kipróbálja, aztán velem tart a műhelyben.
+# (név, cím, az alatta lévő oldalak)
+NAV = [
+    ('Tudástár', 'tudastar/', [('Építés', 'tudastar/epits-fel/'), ('Működés', 'tudastar/hogyan-mukodik/'), ('Öt szabály', 'tudastar/ot-szabaly/'), ('Történet', 'tudastar/a-palotatol-a-paraszthazig/')]),
+    ('Csempék és kályhák', 'csempek-es-kalyhak/', [('Csempetár', 'csempetar/'), ('Galéria', 'galeria/')]),
+    ('Kályhaálmodó', 'kalyhaepito/', []),
+    ('Műhely', 'muhely/', [('Hatvani bontás', 'muhely/#hatvan'), ('Újrarakás', 'kalyha-tervezes/')]),
+]
+# Minden oldal végén egyetlen következő lépés: honnan -> (hová, cím, egy mondat)
+NEXT = {
+    'tudastar/epits-fel/': ('tudastar/hogyan-mukodik/', 'Hogyan működik belülről?', 'Menj végig a füsttel a tűztértől a kéményig.'),
+    'rolam/': ('muhely/', 'Nézd meg, min dolgozom', 'Egy kályha, két fejezet: szétszedem, aztán újrarakom.'),
+    'tudastar/hogyan-mukodik/': ('tudastar/ot-szabaly/', 'Öt szabály a helyes fűtéshez', 'Egy este a kályha mellett, öt szabállyal.'),
+    'tudastar/ot-szabaly/': ('tudastar/a-palotatol-a-paraszthazig/', 'A palotától a parasztházig', 'Hatszáz év, Visegrádtól Kalotaszegig.'),
+    'tudastar/a-palotatol-a-paraszthazig/': ('csempetar/', 'Hatszáz év csempéi', 'Amiről eddig olvastál, most közelről.'),
+    'csempetar/': ('galeria/', 'Kályhák képekben', 'A csempék után az egész kályha, régi és mai.'),
+    'galeria/': ('kalyhaepito/', 'Álmodj meg egy kályhát', 'Formát, csempét és színt te választasz.'),
+    'kalyhaepito/': ('muhely/', 'Most nézd meg, hogyan készül', 'A műhelyben egy igazi kályhát szedek szét és tervezek újra.'),
+    'muhely/': ('kapcsolat/', 'Van egy régi kályhád?', 'Írd meg, hol áll, és mit tudsz róla.'),
+    'kalyha-tervezes/': ('kapcsolat/', 'Van két ilyen sarokcsempéd?', 'Ennyi hiányzik. Ha láttál hasonlót, írj nekem.'),
+}
+# Egy kályha története két fejezetben: a főoldalon és a Műhelyben is ez látszik
+KETTO = [
+    ('Szétszedem', 'Kályhabontás Hatvanban: mi volt a csempék mögött, és merre ment a füst.', 'muhely/#hatvan', 'naplo/hatvan-bontas.jpg', 'Okkersárga cserépkályha bontás közben', '50% 60%'),
+    ('Újrarakom', 'Andornaktályára tervezem, ugyanezekből a csempékből. Darabról darabra összeáll.', 'kalyha-tervezes/', 'tervezes/ujrarakas.jpg', 'Félig összerakott kályha 3D-s terve, felülről látszanak a füstjáratok', '50% 50%'),
 ]
 ARROW = '<span class="arr" aria-hidden="true">→</span>'
 MENU_ICON = '<svg aria-hidden="true" width="20" height="10" viewBox="0 0 20 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 1h20M6 9h14"/></svg>'
 
 
-def nav_href(p, href):
-    return (p + 'index.html' + href) if href.startswith('#') else p + href
+def sub_label(p, href):
+    """Az oldal fölötti kis felirat: melyik részben vagy, koppintva oda visz."""
+    t, h = next((t, h) for t, h, sub in NAV if any(href == c for _, c in sub))
+    return f'<p class="label"><a href="{p}{h}">{t}</a></p>'
+
+
+def doors(items, h='h2'):
+    """Nagy képes ajtók: (cím, szöveg, link, kép, leírás, képhelyzet)"""
+    return '<ul class="doors">' + ''.join(f'<li><a href="{{P}}{u}"><img src="{im if im.startswith("http") else "{P}assets/img/" + im}" alt="{alt}" loading="lazy" decoding="async" style="object-position:{pos}"><span class="d-t"><{h}>{t}</{h}>{ARROW}</span><span class="d-p">{x}</span></a></li>' for t, x, u, im, alt, pos in items) + '</ul>'
 
 
 def header(p, dark=False, current=''):
     logo = 'logo-sotet-hatterre.png' if dark else 'logo-vilagos-hatterre.png'
     links = ''.join(
-        f'<a href="{nav_href(p, h)}"' + (' aria-current="page"' if h == current else '') + f'>{t}</a>' for t, h in NAV)
+        f'<a href="{p}{h}"' + (' aria-current="page"' if h == current else ' aria-current="true"' if any(c == current for _, c in sub) else '') + f'>{t}</a>' for t, h, sub in NAV + [('Rólam', 'rolam/', [])])
     return f'''<header class="site-header{' dark' if dark else ''}">
   <a class="brand" href="{p or './'}" aria-label="Parázsló – főoldal"><img src="{p}assets/img/{logo}" alt="" width="23" height="30"><span>Parázsló</span></a>
   <nav class="nav" aria-label="Fő menü">{links}</nav>
@@ -34,55 +59,45 @@ def header(p, dark=False, current=''):
 
 
 def menu_panel(p):
-    links = ''.join(f'<a href="{nav_href(p, h)}">{t}</a>' for t, h in NAV)
+    links = ''.join(f'<div class="mp-g"><a href="{p}{h}">{t}</a>' + (f'<div class="mp-s">{"".join(f"""<a href="{p}{c}">{n}</a>""" for n, c in sub)}</div>' if sub else '') + '</div>' for t, h, sub in NAV)
     return f'''<div class="menu-panel" id="menu" role="dialog" aria-modal="true" aria-label="Menü">
   <div class="site-header dark">
     <a class="brand" href="{p or './'}" aria-label="Parázsló – főoldal"><img src="{p}assets/img/logo-sotet-hatterre.png" alt="" width="23" height="30"><span>Parázsló</span></a>
     <button class="menu-btn" style="display:flex" type="button" data-menu-close>Bezár <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
   </div>
-  <nav aria-label="Menü"><a href="{p or './'}">Főoldal</a>{links}</nav>
+  <nav aria-label="Menü">{links}</nav>
+  <p class="mp-f"><a href="{p or './'}">Főoldal</a><a href="{p}rolam/">Rólam</a><a href="{p}kapcsolat/">Kapcsolat</a></p>
 </div>'''
 
 
 def footer(p):
+    main = ''.join(f'<li><a href="{p}{h}">{t}</a></li>' for t, h, _ in NAV)
     return f'''<footer class="site-footer">
   <div class="wrap">
     <div class="grid">
       <div style="grid-column:1 / 5">
         <a class="f-brand" href="{p or './'}" aria-label="Parázsló – főoldal"><img src="{p}assets/img/logo-sotet-hatterre.png" alt="" width="31" height="40"><span>Parázsló</span></a>
-        <p class="f-desc">Füzetek a cserépkályháról: történet, működés, minták, és egy kályhás tanonc jegyzetei.</p>
+        <p class="f-desc">A cserépkályháról, egyszerűen: hogyan működik, milyen szép lehet, és hogyan készül.</p>
       </div>
       <p class="f-line" style="grid-column:5 / 10">Lassan ad,<br>sokáig emlékezik.</p>
       <nav class="f-nav" aria-label="Lábléc" style="grid-column:10 / 13">
-        <div><p>Füzet</p><ul><li><a href="{p}tudastar/">Tudástár</a></li><li><a href="{p}csempetar/">Csempetár</a></li><li><a href="{p}kalyhaepito/">Kályhaálmodó</a></li><li><a href="{p}kalyha-tervezes/">Újrarakás</a></li><li><a href="{p}tanoncnaplo/">Napló</a></li></ul></div>
-        <div><p>Parázsló</p><ul><li><a href="{p}galeria/">Galéria</a></li><li><a href="{p}kapcsolat/">Kapcsolat</a></li></ul></div>
+        <div><p>Parázsló</p><ul>{main}</ul></div>
+        <div><p>Közvetlenül</p><ul><li><a href="{p}csempetar/">Csempetár</a></li><li><a href="{p}galeria/">Galéria</a></li><li><a href="{p}kalyha-tervezes/">Újrarakás</a></li><li><a href="{p}rolam/">Rólam</a></li><li><a href="{p}kapcsolat/">Kapcsolat</a></li></ul></div>
       </nav>
     </div>
     <div class="f-bar grid">
       <p style="grid-column:1 / 5">© 2026 Parázsló</p>
       <p style="grid-column:5 / 10">A régi metszetek közkincsek: Hausleiter &amp; Eisenbeis, Frankfurt, 1879.</p>
-      <p style="grid-column:10 / 13">Kályhás tanonc füzete</p>
+      <p style="grid-column:10 / 13">Kósa-Szánthó Zoltán</p>
     </div>
   </div>
 </footer>
 <button class="to-top" type="button" aria-label="Vissza a tetejére"><svg class="tt-ring" aria-hidden="true" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24.5"/><circle class="tt-p" cx="26" cy="26" r="24.5" pathLength="100"/></svg><svg class="tt-a" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14V2M3 7l5-5 5 5"/></svg></button>'''
 
 
-def issue_foot(p, current_href):
-    items = ''.join(
-        f'<li><a href="{p}{h}"' + (' aria-current="page"' if h == current_href else '') + f'><span class="t">{t}</span>{ARROW}</a></li>'
-        for n, t, h, _ in ISSUE)
-    idx = next((i for i, it in enumerate(ISSUE) if it[2] == current_href), None)
-    nxt = ''
-    if idx is not None and idx < 3:
-        n, t, h, d = ISSUE[idx + 1]
-        nxt = f'<div class="wrap"><a class="next-ch big" href="{p}{h}"><span>Következő</span><b>{t}</b><i>{d}</i>{ARROW}</a></div>'
-    return nxt + f'''<section class="issue-foot" aria-labelledby="issue-foot-title">
-  <div class="wrap grid">
-    <p class="label ink" style="grid-column:1 / 5; margin-top:8px" id="issue-foot-title">Ebben a számban</p>
-    <ul class="issue-list" style="grid-column:5 / 13">{items}</ul>
-  </div>
-</section>'''
+def next_step(p, here):
+    h, t, d = NEXT[here]
+    return f'<div class="wrap"><a class="next-ch big" href="{p}{h}"><span>Következő</span><b>{t}</b><i>{d}</i>{ARROW}</a></div>'
 
 
 def page(path, title, desc, body, css=(), js=(), dark_header=False, current='', header_inside=False):
@@ -140,7 +155,7 @@ def redirect(path, target):
     p = '../' * (path.count('/') + 1)
     out = BUILD / path / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(f'<!doctype html><meta charset="utf-8"><title>Átirányítás</title><meta http-equiv="refresh" content="0; url={p}{target}"><link rel="canonical" href="{SITE}{target.split("#")[0]}"><a href="{p}{target}">Tovább</a>', encoding='utf-8')
+    out.write_text(f'<!doctype html><meta charset="utf-8"><title>Átirányítás</title><script>location.replace("{p}{target}"+location.hash)</script><meta http-equiv="refresh" content="0; url={p}{target}"><link rel="canonical" href="{SITE}{target.split("#")[0]}"><a href="{p}{target}">Tovább</a>', encoding='utf-8')
 
 
 def not_found():
