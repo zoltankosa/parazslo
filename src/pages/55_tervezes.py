@@ -67,7 +67,7 @@ def build(g):
     <h2 class="h2" id="kt-5">Újra összerakom, <em>először képernyőn</em></h2>
     <div class="kt-tx"><p>Andornaktályán tervezem az újjáépítést, ugyanezekből a darabokból. Ehhez készült ez a cserépkályha-tervező. Darabonként mutatja, mi hova kerül, és merre megy majd a füst.</p>
     <p>Az én készletemmel indul. Írd át a számokat, és a te csempéidből is tervez.</p></div>
-    <div class="kt-tool"><iframe src="tervezo/#osszerakas" title="Cserépkályha-tervező" loading="lazy" allow="clipboard-write"></iframe></div>
+    <div class="kt-tool"><iframe src="tervezo/?v=2#osszerakas" title="Cserépkályha-tervező" loading="lazy" allow="clipboard-write"></iframe></div>
     <p style="margin-top:12px"><a class="link" href="tervezo/#osszerakas">Megnyitom teljes képernyőn {g['ARROW']}</a></p>
     <p class="kt-note">A tervező számításai közelítések, nem kiviteli terv. Tanonc vagyok: mielőtt egy ilyen kályhában tűz gyullad, szakképzett kályhásnak és kéményseprőnek is látnia kell.</p>
   </section>
