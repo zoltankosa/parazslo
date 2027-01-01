@@ -1,13 +1,19 @@
-# Főoldal: gyors áttekintés. 1. a kérdés és a válasz  2. egy este a kályhával  3. a látogató helyzete  4. a kályha, amit újrarakok
+# Főoldal: gyors áttekintés. 1. a kérdés és a válasz  2. egy este a kályhával  3. kályhasor  4. a kályha, amit újrarakok
 NAP = [('Este hét', 'Begyújtok.', 'Egy-két óra nagy láng, aztán kialszik. Többet nem kell rátenni.'),
        ('Éjfél', 'Már nem ég.', 'A csempe mégis most a legmelegebb. A tűz melege a falakban van.'),
        ('Reggel hét', 'Még mindig fűt.', 'A kályha lassan adja vissza, amit este kapott. Ennyi az egész titka.')]
-# A látogató válasza a kérdésre: (rövid válasz, mit szeretne, link, kép, leírás, képhelyzet telefonon, asztalon)
-HELYZET = [
-    ('Van.', 'Mutasd, hogyan fűtsek vele jól', 'tudastar/ot-szabaly/', 'kalyha-tuz.jpg', 'Ég a tűz egy domború csempés kályhában', '50% 52%', '50% 50%'),
-    ('Még nincs.', 'Kitalálnám, milyen legyen', 'kalyhaepito/', 'galeria/barokk-zold.jpg', 'Zöld mázas cserépkályha egy könyvespolcos szobában, mellette pad és tűzifa', '40% 40%', '40% 50%'),
-    ('Csak csodálom.', 'Mutass szép kályhákat', 'csempek-es-kalyhak/', 'galeria/fischer-cimer.jpg', 'Kézzel festett kék-fehér kályhacsempe, közepén madaras címer', '50% 50%', '50% 50%'),
+# Kályhasor: a Kályhaálmodó kész stílusai, valódi méretarányban. (fájl, név, egy mondat, falszín, a kályha linkje, képszélesség 1160 magasnál)
+SOR = [
+    ('szecesszios', 'Szecessziós', 'Alul pipacsok, fölül búzavirágok.', '#DDE8DC', '#k5=08681000o940726900000245', 634),
+    ('barokk', 'Barokk', 'Kék oszlopok, a tetején kis vázák.', '#F3DFBE', '#k5=08681000834070832353g2b5', 639),
+    ('falusi', 'Falusi', 'Meleg padka körben. Egy hely már foglalt.', '#CCDFDB', '#k5=08671220210572i100091135', 1229),
+    ('gotikus', 'Gótikus', 'Csúcsívek és gyémántminta, mélyzöldben.', '#F3DCCD', '#k5=0a681000300022e001000235', 735),
+    ('kerek', 'Kerek', 'Fehér, sima, és nincs egyetlen sarka sem.', '#C6D5C4', '#k5=086550000342700300069105', 561),
+    ('kuckos', 'Kuckós', 'Piros-fehér kockák, mellette meleg ülőhely.', '#D3E1E8', '#k5=08672020i3330108000a8225', 854),
+    ('bordas', 'Bordás', 'Zsályazöld, sűrű bordákkal. A legcsendesebb.', '#F2DDD3', '#k5=28520000gd4200gd0000d1a5', 623),
+    ('art-deco', 'Art deco', 'Sötétkék és sárga, a tetején kupola.', '#E9E4D6', '#k5=186640000h42440n0000n3a5', 639),
 ]
+ELSO = 1  # ez áll középen betöltéskor
 
 def build(g):
     ARROW = g['ARROW']
@@ -15,7 +21,8 @@ def build(g):
     _sp = _iu.spec_from_file_location('kalyha_svg', _pl.Path(__file__).parent.parent / 'kalyha_svg.py'); _m = _iu.module_from_spec(_sp); _sp.loader.exec_module(_m)
     tabs = ''.join(f'<button type="button" data-d="{i}" aria-pressed="{"true" if i == 0 else "false"}">{t}</button>' for i, (t, _, _) in enumerate(NAP))
     txts = ''.join(f'<div{" class=on" if i == 0 else ""}><h3>{h}</h3><p>{x}</p></div>' for i, (_, h, x) in enumerate(NAP))
-    helyzet = ''.join(f'<li><a href="{{P}}{u}"><img src="{{P}}assets/img/{im}" alt="{alt}" loading="lazy" decoding="async" style="--pm:{pm};--pd:{pd}"><span class="hq-x"><b>{t}</b><span>{x}</span></span>{ARROW}</a></li>' for t, x, u, im, alt, pm, pd in HELYZET)
+    sor = ''.join(f'<li data-n="{n}" data-t="{t}" data-w="{w}"><a href="{{P}}kalyhaepito/{h}" aria-label="{n} kályha: {t} Megnyitás a Kályhaálmodóban"><img src="{{P}}assets/img/kalyhasor/{f}.webp" alt="" width="{b}" height="1160" decoding="async" draggable="false"></a></li>' for f, n, t, w, h, b in SOR)
+    _f, kn, kt, kw, kh, _b = SOR[ELSO]
     body = f'''
 <section class="hero on-dark" aria-labelledby="hero-title">
   <div class="hero-media" aria-hidden="true">
@@ -45,9 +52,19 @@ def build(g):
   </div>
 </section>
 
-<section class="hq" aria-labelledby="hq-t">
-  <h2 class="h2 wrap" id="hq-t">Van otthon <em>kályhád?</em></h2>
-  <ul class="hq-l">{helyzet}</ul>
+<section class="ks" aria-labelledby="ks-t" data-i="{ELSO}" style="--w:{kw}">
+  <h2 class="h2 wrap" id="ks-t">Melyik mellé <em>ülnél le?</em></h2>
+  <div class="ks-room"><ul class="ks-row" tabindex="0" aria-label="Nyolc kályha egymás mellett, oldalra lapozható">{sor}</ul></div>
+  <div class="wrap ks-cap">
+    <button type="button" class="ks-b" data-d="-1" aria-label="Előző kályha">←</button>
+    <div aria-live="polite"><h3>{kn}</h3><p>{kt}</p></div>
+    <button type="button" class="ks-b" data-d="1" aria-label="Következő kályha">→</button>
+    <a class="ks-go" href="{{P}}kalyhaepito/{kh}">Ezt átalakítom magamnak</a>
+  </div>
+  <ul class="wrap ks-more">
+    <li><a href="{{P}}tudastar/ot-szabaly/"><span>Már van kályhád?</span><b>Öt szabály, hogy jól fűts vele</b>{ARROW}</a></li>
+    <li><a href="{{P}}csempetar/"><span>Régi csempék érdekelnek?</span><b>Hatszáz év, közelről</b>{ARROW}</a></li>
+  </ul>
 </section>
 
 <section class="hs" aria-labelledby="hs-t">
@@ -66,4 +83,4 @@ def build(g):
 '''
     g['page']('', 'Parázsló: a cserépkályháról, egyszerűen',
               'Miért fűt a cserépkályha még másnap is? Hogyan működik, milyen szép lehet, és hogyan készül: rajzok, képek, kályhatervező és műhelynapló.',
-              body, css=('home.css', 'kalyha.css'), js=('egy-este.js',), header_inside=True)
+              body, css=('home.css', 'kalyha.css'), js=('egy-este.js', 'kalyhasor.js'), header_inside=True)
