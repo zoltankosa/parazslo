@@ -452,11 +452,27 @@
 .dy-tabs button[aria-pressed="true"]{ background:#F2A65A; border-color:#F2A65A; color:#161412; }
 .dy-tx{ display:grid; margin-top:24px; } .dy-tx > div{ grid-area:1 / 1; visibility:hidden; opacity:0; } .dy-tx > .on{ visibility:visible; opacity:1; transition:opacity .5s; }
 .dy-tx h3{ font-family:var(--sans); font-weight:500; font-size:26px; line-height:1.2; } .dy-tx p{ margin-top:8px; max-width:440px; font-size:17px; line-height:1.5; } .dy .link{ margin-top:24px; color:inherit; border-color:currentColor; }
-.hm-d{ padding:104px 0; } .hm-me{ padding:0 0 104px; }
-.hm-me-in{ display:grid; grid-template-columns:200px minmax(0,1fr); gap:40px; align-items:center; } .hm-me img{ width:100%; height:auto; aspect-ratio:4 / 5; object-fit:cover; object-position:50% 20%; } .hm-me p{ margin-top:16px; max-width:560px; font-size:18px; line-height:1.55; font-weight:300; color:var(--body); } .hm-me .hm-l{ display:flex; gap:32px; margin-top:24px; }
 @media (max-width:900px){
   .dy-in{ display:flex; flex-direction:column; height:100svh; min-height:600px; max-height:860px; padding:28px 24px 20px; } .dy .h2{ align-self:flex-start; } .dy-sc{ flex:1 1 0; min-height:0; height:auto; margin:8px -24px 0; } .dy-side{ margin-top:16px; }
   .dy-tx{ margin-top:16px; } .dy-tx h3{ font-size:21px; } .dy-tx p{ margin-top:6px; font-size:16px; line-height:1.45; } .dy .link{ margin-top:12px; }
-  .hm-d{ padding:64px 0; } .hm-me{ padding-bottom:72px; } .hm-me-in{ grid-template-columns:112px minmax(0,1fr); gap:20px; align-items:start; } .hm-me .h2{ font-size:28px; } .hm-me p{ margin-top:10px; font-size:16px; } .hm-me .hm-l{ gap:24px; margin-top:16px; }
 }
-@media (max-width:600px){ .hm-d .doors{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 14px; } .hm-d .doors img{ aspect-ratio:1 / 1; } .hm-d .d-t{ margin-top:10px; } .hm-d .d-t h3{ font-size:21px; } .hm-d .d-t .arr{ display:none; } .hm-d .d-p{ font-size:14px; line-height:1.4; } }
+
+/* „Van otthon kályhád?”: három teljes szélességű válasz, egyetlen oszlopban olvasható */
+.hq{ padding:104px 0; }
+.hq-l{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--g); margin-top:40px; }
+.hq-l a{ display:flex; flex-direction:column; height:100%; background:#fff; border:1px solid var(--line); transition:border-color .2s; } .hq-l a:hover,.hq-l a:focus-visible{ border-color:var(--ink); } .hq-l a:active{ background:#F1EFEA; }
+.hq-l img{ width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; background:#E9E5DD; }
+.hq-x{ display:flex; flex-direction:column; flex:1; padding:24px; } .hq-x b{ font-family:var(--serif); font-weight:300; font-size:28px; line-height:1.15; } .hq-x > span{ margin-top:10px; font-size:17px; line-height:1.5; color:var(--body); }
+.hq-x i{ margin-top:auto; padding-top:20px; font-style:normal; font-weight:500; font-size:16px; color:var(--red); } .hq-x .arr{ display:inline-block; margin-left:6px; transition:transform .25s; } .hq-l a:hover .arr{ transform:translateX(5px); }
+/* a kályha, amit újrarakok */
+.hs{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); background:#F1EFEA; }
+.hs-i{ width:100%; height:100%; min-height:640px; object-fit:cover; object-position:50% 55%; } .hs-b{ align-self:center; max-width:600px; padding:72px var(--m); }
+.hs-p{ margin-top:20px; font-size:18px; line-height:1.55; color:var(--body); }
+.hs-s{ margin:32px 0 24px; } .hs-s li{ position:relative; padding-left:36px; } .hs-s li::before{ content:""; position:absolute; z-index:1; left:0; top:22px; width:16px; height:16px; border-radius:50%; border:2px solid var(--ink); background:#F1EFEA; } .hs-s li:not(:last-child)::after{ content:""; position:absolute; left:7px; top:38px; bottom:-22px; width:2px; background:#CFC9C0; }
+.hs-s .ok::before{ background:var(--ink); } .hs-s .ok::after{ background:var(--ink) !important; } .hs-s .now::before{ background:var(--red); border-color:var(--red); box-shadow:0 0 0 5px rgba(176,16,42,.16); }
+.hs-s li > *{ display:grid; grid-template-columns:minmax(0,1fr) 24px; align-items:center; min-height:72px; padding:14px 0; } .hs-s b{ grid-column:1; font-weight:500; font-size:19px; line-height:1.3; } .hs-s span:not(.arr){ grid-column:1; font-size:16px; line-height:1.45; color:var(--grey2); } .hs-s .arr{ grid-column:2; grid-row:1 / 3; font-size:20px; color:var(--red); } .hs-s li div b{ color:var(--grey2); } .hs-s span a{ color:var(--ink); text-decoration:underline; text-underline-offset:4px; display:inline-block; padding:12px 0; margin:-12px 0; }
+@media (max-width:900px){
+  .hq{ padding:48px 0 56px; } .hq-l{ grid-template-columns:minmax(0,1fr); gap:12px; margin-top:24px; }
+  .hq-l a{ flex-direction:row; } .hq-l img{ flex:none; width:104px; height:0; min-height:100%; aspect-ratio:auto; } .hq-x{ padding:14px 16px; } .hq-x b{ font-size:22px; } .hq-x > span{ margin-top:6px; font-size:16px; line-height:1.4; } .hq-x i{ padding-top:8px; }
+  .hs{ display:block; } .hs-i{ min-height:0; height:auto; aspect-ratio:1 / 1; } .hs-b{ max-width:none; padding:32px 24px 56px; } .hs-p{ margin-top:14px; font-size:17px; } .hs-s{ margin:20px 0 16px; }
+}

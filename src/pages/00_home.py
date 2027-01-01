@@ -1,12 +1,13 @@
-# Főoldal: gyors áttekintés. 1. a kérdés és a válasz  2. egy este a kályhával  3. négy ajtó  4. ki vagyok
+# Főoldal: gyors áttekintés. 1. a kérdés és a válasz  2. egy este a kályhával  3. a látogató helyzete  4. a kályha, amit újrarakok
 NAP = [('Este hét', 'Begyújtok.', 'Egy-két óra nagy láng, aztán kialszik. Többet nem kell rátenni.'),
        ('Éjfél', 'Már nem ég.', 'A csempe mégis most a legmelegebb. A tűz melege a falakban van.'),
        ('Reggel hét', 'Még mindig fűt.', 'A kályha lassan adja vissza, amit este kapott. Ennyi az egész titka.')]
-AJTOK = [('Tudástár', 'Hogyan működik, hogyan kell befűteni, honnan jön.', 'tudastar/', 'kalyha-belul.jpg', 'Félbevágott kályha rajza, belül kanyarog a füst', '50% 60%'),
-         ('Csempék és kályhák', 'Hatszáz év mintái és mai kályhák, közelről.', 'csempek-es-kalyhak/', 'galeria/zold-nappali.jpg', 'Zöld csempés kályha egy nappaliban', '40% 50%'),
-         ('Kályhaálmodó', 'Rakd össze a sajátod: forma, csempe, szín.', 'kalyhaepito/', 'almodo.jpg', 'Rajzolt zöld cserépkályha, mellette alvó macska', '50% 40%'),
-         ('Műhely', 'Szétszedtem egy kályhát. A csempéiből újat tervezek.', 'muhely/', 'naplo/hatvan-bontas.jpg', 'Okkersárga cserépkályha bontás közben', '50% 60%')]
-
+# A látogató helyzetéből indul, nem az oldal menüjéből: (amit magáról mond, mit kap, a gomb, link, kép, leírás, képhelyzet)
+HELYZET = [
+    ('Van, és jól akarok fűteni vele', 'Öt szabály, hogy a meleg ne a kéményen menjen el.', 'Mutasd', 'tudastar/ot-szabaly/', 'naplo/barna-kalyha-nappaliban.jpg', 'Barna cserépkályha egy nappaliban', '50% 38%'),
+    ('Nincs, de szeretnék egyet', 'Válassz formát és csempét. Azt is látod, nagyjából mennyi az anyaga.', 'Összerakom', 'kalyhaepito/', 'almodo.jpg', 'Rajzolt zöld cserépkályha', '50% 45%'),
+    ('Nincs, csak szeretem nézni', 'Régi csempék és mai kályhák, közelről.', 'Nézelődöm', 'csempek-es-kalyhak/', 'galeria/zold-mazas.jpg', 'Zöld mázas, régi formájú kályha egy világos szobában', '50% 50%'),
+]
 
 def build(g):
     ARROW = g['ARROW']
@@ -14,6 +15,7 @@ def build(g):
     _sp = _iu.spec_from_file_location('kalyha_svg', _pl.Path(__file__).parent.parent / 'kalyha_svg.py'); _m = _iu.module_from_spec(_sp); _sp.loader.exec_module(_m)
     tabs = ''.join(f'<button type="button" data-d="{i}" aria-pressed="{"true" if i == 0 else "false"}">{t}</button>' for i, (t, _, _) in enumerate(NAP))
     txts = ''.join(f'<div{" class=on" if i == 0 else ""}><h3>{h}</h3><p>{x}</p></div>' for i, (_, h, x) in enumerate(NAP))
+    helyzet = ''.join(f'<li><a href="{{P}}{u}"><img src="{{P}}assets/img/{im}" alt="{alt}" loading="lazy" decoding="async" style="object-position:{pos}"><span class="hq-x"><b>{t}</b><span>{x}</span><i>{go} {ARROW}</i></span></a></li>' for t, x, go, u, im, alt, pos in HELYZET)
     body = f'''
 <section class="hero on-dark" aria-labelledby="hero-title">
   <div class="hero-media" aria-hidden="true">
@@ -43,21 +45,24 @@ def build(g):
   </div>
 </section>
 
-<section class="hm-d" aria-labelledby="hm-d-t">
+<section class="hq" aria-labelledby="hq-t">
   <div class="wrap">
-    <h2 class="h2" id="hm-d-t">Merre <em>indulsz?</em></h2>
-    {g['doors'](AJTOK, 'h3')}
+    <h2 class="h2" id="hq-t">Van otthon <em>kályhád?</em></h2>
+    <ul class="hq-l">{helyzet}</ul>
   </div>
 </section>
 
-<section class="hm-me" aria-labelledby="hm-me-t">
-  <div class="wrap hm-me-in">
-    <img src="{{P}}assets/img/zoltan.jpg" alt="Zoltán" width="480" height="600" loading="lazy" decoding="async">
-    <div>
-      <h2 class="h2" id="hm-me-t">Zoltán <em>vagyok</em></h2>
-      <p>Huszonöt éve tervezek márkákat és digitális felületeket. Most a cserépkályha érdekel: régit bontok, újat tervezek, és leírom, amit közben megértek.</p>
-      <p class="hm-l"><a class="link" href="{{P}}rolam/">Rólam {ARROW}</a><a class="link" href="{{P}}kapcsolat/">Írj nekem {ARROW}</a></p>
-    </div>
+<section class="hs" aria-labelledby="hs-t">
+  <img class="hs-i" src="{{P}}assets/img/naplo/hatvan-bontas.jpg" alt="Zoltán porvédő maszkban szétszedi az okkersárga cserépkályhát" loading="lazy" decoding="async">
+  <div class="hs-b">
+    <h2 class="h2" id="hs-t">Szétszedtem egy kályhát, <em>hogy újra összerakjam</em></h2>
+    <p class="hs-p">Zoltán vagyok, huszonöt éve tervező. Hatvanban bontottam le életem első kályháját. 73 csempe megmaradt belőle. Ezekből építek újat, és itt végignézheted.</p>
+    <ol class="hs-s">
+      <li class="ok"><a href="{{P}}muhely/#hatvan"><b>Szétszedtem</b><span>Hatvan. Mi volt a csempék mögött?</span>{ARROW}</a></li>
+      <li class="now"><a href="{{P}}kalyha-tervezes/"><b>Most tervezem</b><span>Darabról darabra, 3D-ben.</span>{ARROW}</a></li>
+      <li><div><b>Megépítem</b><span>Andornaktályán. Két sarokcsempe még hiányzik. <a href="{{P}}kapcsolat/">Van ilyened?</a></span></div></li>
+    </ol>
+    <p><a class="link" href="{{P}}rolam/">Ki vagyok? {ARROW}</a></p>
   </div>
 </section>
 '''
