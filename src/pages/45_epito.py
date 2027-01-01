@@ -33,7 +33,7 @@ def build(g):
     <p class="ke-toast" role="status"></p>
   </div>
   <div class="ke-side">
-    <h1 class="ke-title" id="ke-t">Rakj össze <em>egy kályhát</em></h1>
+    <h1 class="ke-title" id="ke-t">Álmodj meg <em>egy kályhát</em></h1>
     <p class="ke-sum" aria-live="polite"><span class="ke-dimt"></span><span class="ke-cnt"></span></p>
     <button type="button" class="ke-mk" title="Gyártó választása"></button>
     <button type="button" class="ke-price">Anyagár kiszámítása</button>
@@ -76,5 +76,5 @@ def build(g):
 </section>
 <section class="wrap ke-makers" id="gyartok"><h2>Kályhacsempe-gyártók</h2><p class="ke-mi">Tizenkét műhely, akinek a csempéit ki tudod próbálni a kályhán. A legtöbb honlap ritkán frissül, indulás előtt telefonálj.</p><ul>{makers}</ul></section>
 '''
-    g['page']('kalyhaepito', 'Kályhaépítő – Parázsló', 'Rakd össze a saját cserépkályhád: válassz stílust, csempét, színt, méretet és díszeket, aztán küldd el a képét.',
+    g['page']('kalyhaepito', 'Kályhaálmodó: milyen legyen a cserépkályhád? – Parázsló', 'Rakd össze a saját cserépkályhád: válassz stílust, csempét, színt, méretet és díszeket, aztán küldd el a képét.',
               body, css=('epito.css',), js=('epito.js',), current='kalyhaepito/')

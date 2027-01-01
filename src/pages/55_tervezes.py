@@ -35,7 +35,7 @@ def build(g):
 <div class="wrap kt kt-page">
   <header class="page-head">
     <p class="label">Műhely</p>
-    <h1 class="h1">Kályha<em>tervezés</em></h1>
+    <h1 class="h1">Újra<em>rakás</em></h1>
     <p class="lead">Egy bontott kályha csempéiből tervezek újat Andornaktályán. Görgess, és darabról darabra összeáll.</p>
   </header>
 
@@ -84,7 +84,7 @@ def build(g):
 {g['issue_foot']('{P}', 'kalyha-tervezes/')}
 <script src="tervezo/engine.js" defer></script><script src="tervezo/view3d.js" defer></script><script src="tervezo/guide.js" defer></script><script src="tervezo/defaults.js" defer></script><script src="{{P}}assets/js/tervezes.js" defer></script>
 '''
-    g['page']('kalyha-tervezes', 'Kályhatervezés: cserépkályha 3D-ben, darabról darabra – Parázsló', 'Egy bontott cserépkályha újjáépítésének terve: görgetve összeálló 3D-s kályha, készlet és cserépkályha-tervező.',
+    g['page']('kalyha-tervezes', 'Újrarakás: bontott cserépkályha 3D-ben, darabról darabra – Parázsló', 'Egy bontott cserépkályha újjáépítésének terve: görgetve összeálló 3D-s kályha, készlet és cserépkályha-tervező.',
               body, css=('tervezes.css',), current='kalyha-tervezes/')
     src = pathlib.Path(__file__).parent.parent / 'tervezo'
     out = g['BUILD'] / 'kalyha-tervezes' / 'tervezo'

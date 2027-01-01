@@ -125,7 +125,7 @@ def build(g):
       <div class="t-img"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/This_stove_tile_depicts_King_Matthias_from_Buda_castle_1480.jpg/500px-This_stove_tile_depicts_King_Matthias_from_Buda_castle_1480.jpg" alt="Királyt ábrázoló, zöld és barna mázas kályhacsempe" loading="lazy"><span class="cap">Budai vár · OrionNimrod, CC BY-SA 4.0</span></div>
       <div class="t-side">
         <a class="link" href="{{P}}csempetar/">Még több csempe a Csempetárban {ARROW}</a>
-        <a class="link" href="{{P}}kalyhaepito/">Rakd össze a sajátod {ARROW}</a>
+        <a class="link" href="{{P}}kalyhaepito/">Álmodd meg a sajátod {ARROW}</a>
         <a class="link" href="{{P}}galeria/">Kályhák a Galériában {ARROW}</a>
       </div>
     </div>
