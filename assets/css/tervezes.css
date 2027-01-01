@@ -1,15 +1,10 @@
 /* Kályhatervezés */
-.kt-hero{ grid-column:1 / 8; } .kt-hero img{ width:100%; height:auto; aspect-ratio:4 / 5; object-fit:cover; object-position:50% 60%; }
-.kt-side{ grid-column:8 / 13; align-self:end; }
 .kt-ch{ padding:104px 0 0; }
 .kt .h2{ margin-bottom:24px; }
 .kt-tx{ max-width:620px; font-size:17px; line-height:1.7; font-weight:300; color:var(--body); }
 .kt-tx p + p{ margin-top:16px; }
 .kt figcaption{ margin-top:12px; font-size:14px; line-height:1.5; color:var(--grey); max-width:560px; }
 .kt figcaption b{ color:var(--ink); font-weight:500; }
-.kt-v video{ display:block; width:100%; max-height:78svh; aspect-ratio:9 / 16; object-fit:contain; background:#14110E; }
-.kt-down{ margin-top:48px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--g); counter-reset:k; }
-.kt-down img{ width:100%; aspect-ratio:4 / 5; object-fit:cover; }
 .kt-map{ margin-top:48px; } .kt-map div{ position:relative; } .kt-map img{ width:100%; height:auto; } .kt-map svg{ position:absolute; inset:0; width:100%; height:100%; }
 .kt-way{ margin-top:24px; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; }
 .kt-way li{ border-top:1px solid var(--ink); padding-top:12px; font-size:15px; line-height:1.45; }
@@ -24,10 +19,30 @@
 .kt-open{ margin-top:8px; margin-bottom:104px; max-width:760px; }
 @media (max-width:900px){
   .kt-ch{ padding-top:72px; }
-  .kt-down{ grid-template-columns:repeat(3,82%); overflow-x:auto; scroll-snap-type:x mandatory; margin-right:calc(-1 * var(--m)); padding-right:var(--m); }
-  .kt-down figure{ scroll-snap-align:start; }
   .kt-way{ grid-template-columns:minmax(0,1fr); gap:0; } .kt-way li{ display:flex; gap:16px; align-items:baseline; border-top-color:var(--line); padding:10px 0; } .kt-way b{ width:28px; flex:none; font-size:28px; }
   .kt-map{ margin-left:calc(-1 * var(--m)); margin-right:calc(-1 * var(--m)); } .kt-map figcaption{ padding:0 var(--m); }
   .kt-tool{ margin-left:calc(8px - var(--m)); margin-right:calc(8px - var(--m)); } .kt-tool iframe{ height:82svh; }
   .kt-open{ margin-bottom:72px; }
 }
+
+/* görgetős összerakás */
+.kt-page .page-head{ padding-bottom:32px; }
+.kt-build{ position:relative; margin:0 calc(-1 * var(--m)); background:#F1EFEA; }
+.kt-build .kt-stage{ display:none; }
+.kt-build.on{ height:850svh; }
+.kt-build.on .kt-stage{ position:sticky; top:0; height:100svh; display:grid; grid-template-rows:minmax(0,1fr) auto; overflow:hidden; }
+.kt-build canvas{ display:block; width:100%; height:100%; pointer-events:none; }
+.kt-cap{ position:relative; padding:20px var(--m) calc(24px + env(safe-area-inset-bottom,0px)); min-height:216px; background:var(--bg); }
+.kt-cap h2{ font-family:var(--serif); font-weight:300; font-size:clamp(30px,3.4vw,46px); line-height:1.08; letter-spacing:-.015em; margin:0; }
+.kt-cap p{ margin-top:10px; max-width:560px; font-size:17px; line-height:1.5; font-weight:300; color:var(--body); }
+.kt-cnt{ display:block; min-height:20px; margin-bottom:6px; font-size:13px; color:var(--grey); }
+.kt-bar{ position:absolute; left:0; right:0; top:0; height:2px; background:var(--line); } .kt-bar i{ display:block; height:100%; background:var(--red); transform-origin:0 50%; transform:scaleX(0); }
+.kt-skip{ position:absolute; right:var(--m); top:12px; min-height:44px; display:flex; align-items:center; font-size:13px; color:var(--grey2); border-bottom:0; }
+.kt-steps{ padding:24px var(--m); } .kt-steps li{ padding:12px 0; border-top:1px solid var(--line); font-size:16px; } .kt-steps b{ display:block; font-weight:500; }
+.kt-build.on .kt-steps{ position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); }
+@media (max-width:900px){ @media (min-width:901px){ .kt-build.on .kt-stage{ grid-template-rows:none; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); } .kt-cap{ display:flex; flex-direction:column; justify-content:center; padding-left:56px; } }
+
+/* naplóban */
+.nentry{ scroll-margin-top:16px; }
+.npart .np{ margin-top:12px; max-width:640px; font-size:16px; line-height:1.65; }
+.npart .kt-map{ margin-top:24px; }
